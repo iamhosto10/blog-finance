@@ -63,6 +63,14 @@ describe("Lead Magnets y /api/files/[slug]", () => {
     expect(csvDeudas).toContain("TARJETAS DE CRÉDITO");
     expect(csvDeudas).toContain("BOLA DE NIEVE");
 
+    const cdtVsCuenta = getLeadMagnetBySlug("comparativa-cdt-vs-cuenta-remunerada-colombia");
+    expect(cdtVsCuenta).toBeDefined();
+    const csvCdt = cdtVsCuenta!.buildContent();
+    expect(csvCdt.startsWith("\uFEFF")).toBe(true);
+    expect(csvCdt).toContain("CDT");
+    expect(csvCdt).toContain("Cuenta Remunerada");
+    expect(csvCdt).toContain("4x1000");
+
     expect(getLeadMagnetBySlug("slug-que-no-existe")).toBeUndefined();
   });
 
@@ -97,6 +105,15 @@ describe("Lead Magnets y /api/files/[slug]", () => {
     expect(okResponse.headers.get("content-disposition")).toContain(".csv");
     const body = await okResponse.text();
     expect(body).toContain("MONOPOLOMBIANO.COM");
+
+    const cdtResponse = await getFileRoute(
+      new Request("https://monopolombiano.com/api/files/comparativa-cdt-vs-cuenta-remunerada-colombia"),
+      { params: Promise.resolve({ slug: "comparativa-cdt-vs-cuenta-remunerada-colombia" }) },
+    );
+    expect(cdtResponse.status).toBe(200);
+    expect(cdtResponse.headers.get("content-disposition")).toContain(
+      "comparador-cdt-vs-cuenta-remunerada-colombia.csv",
+    );
 
     const notFoundResp = await getFileRoute(new Request("https://monopolombiano.com/api/files/no-existe"), {
       params: Promise.resolve({ slug: "no-existe" }),

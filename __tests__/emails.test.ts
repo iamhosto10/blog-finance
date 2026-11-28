@@ -78,6 +78,14 @@ describe("Correos automáticos de bienvenida y confirmación (Resend)", () => {
     const presupuesto = resolveLeadMagnetForSource("footer_newsletter");
     expect(presupuesto.isCalculatorLead).toBe(false);
     expect(presupuesto.leadMagnet.slug).toBe("guia-presupuesto-50-30-20-colombia");
+
+    const cdt = resolveLeadMagnetForSource("calc_inversion_lead");
+    expect(cdt.isCalculatorLead).toBe(true);
+    expect(cdt.leadMagnet.slug).toBe("comparativa-cdt-vs-cuenta-remunerada-colombia");
+
+    const ahorro = resolveLeadMagnetForSource("calc_ahorro_lead");
+    expect(ahorro.isCalculatorLead).toBe(true);
+    expect(ahorro.leadMagnet.slug).toBe("comparativa-cdt-vs-cuenta-remunerada-colombia");
   });
 
   it("escapa HTML en las plantillas de confirmación de /recursos y /anunciate", () => {

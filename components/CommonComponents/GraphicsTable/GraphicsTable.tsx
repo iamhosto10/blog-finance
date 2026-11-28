@@ -1,6 +1,7 @@
 "use client";
 
 import { ChevronDown } from "lucide-react";
+import Image from "next/image";
 import React from "react";
 
 import { Line } from "react-chartjs-2";
@@ -123,8 +124,12 @@ const GraphicsTable = () => {
         <h3 className="text-sm lg:text-lg font-agrandir font-bold text-tertiary py-1">
           ¿CUANTO QUIERES AHORRAR?
         </h3>
-        <img
+        <Image
           src="/assets/graphicsTable/savings.png"
+          alt=""
+          aria-hidden="true"
+          width={56}
+          height={56}
           className="hidden lg:block lg:size-14 -mt-1"
         />
       </div>
@@ -149,8 +154,12 @@ const GraphicsTable = () => {
         </div>
       </div>
       <div className="w-full flex flex-row items-center justify-center bg-primary-foreground lg:max-h-8 gap-2">
-        <img
+        <Image
           src="/assets/graphicsTable/calendar.png"
+          alt=""
+          aria-hidden="true"
+          width={56}
+          height={56}
           className="hidden lg:block lg:size-14 -mt-1"
         />
 
@@ -204,8 +213,12 @@ const GraphicsTable = () => {
         <h3 className="text-sm lg:text-lg font-agrandir font-bold text-tertiary text-center py-1">
           ¿CUANTO VAS A APORTAR ? (PERIODICAMENTE)
         </h3>
-        <img
+        <Image
           src="/assets/graphicsTable/savings.png"
+          alt=""
+          aria-hidden="true"
+          width={56}
+          height={56}
           className="hidden lg:block lg:size-14 -mt-1"
         />
       </div>

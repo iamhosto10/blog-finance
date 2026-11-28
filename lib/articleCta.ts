@@ -16,7 +16,8 @@ export type ArticleTopicKey =
 export type LeadMagnetSlug =
   | "guia-presupuesto-50-30-20-colombia"
   | "checklist-vivienda-vis-colombia"
-  | "plan-salida-deudas-y-tarjetas-colombia";
+  | "plan-salida-deudas-y-tarjetas-colombia"
+  | "comparativa-cdt-vs-cuenta-remunerada-colombia";
 
 export interface ArticleCtaRecommendation {
   topicKey: ArticleTopicKey;
@@ -126,12 +127,12 @@ const TOPIC_TEMPLATES: Record<ArticleTopicKey, TopicTemplate> = {
     calculatorHref: "/calculadoras/simulador-de-inversion",
     calculatorDescription:
       "Simula aportes mensuales e interés compuesto en COP para proyectar cuánto crecerá tu capital a mediano y largo plazo.",
-    headline: "Estructura tus aportes con la Plantilla 50/30/20 gratuita",
+    headline: "Descarga gratis el Comparador CDT vs. Cuenta Remunerada",
     description:
-      "Define cuánto destinar cada mes a inversión sin desproteger tu fondo de emergencia ni pagar 4x1000 de más.",
-    leadMagnetSlug: "guia-presupuesto-50-30-20-colombia",
+      "Compara retención (4% vs. 7%), liquidez y efecto del 4x1000 en Excel o Google Sheets antes de invertir tu dinero en Colombia.",
+    leadMagnetSlug: "comparativa-cdt-vs-cuenta-remunerada-colombia",
     sourceTag: "inversion",
-    buttonLabel: "Descargar plantilla (.CSV)",
+    buttonLabel: "Descargar comparador CDT (.CSV)",
     proProductId: "plantilla-finanzas-colombia",
     proHref: "/recursos#plantilla-finanzas-colombia",
     proLabel: "Plantilla Maestra Finanzas PRO ($39.000 COP)",
@@ -337,4 +338,14 @@ export function resolveSubcategoryCta(
     `category_${sectionPath}_${template.sourceTag}_lead`,
     overrideCalculator,
   );
+}
+
+export const MIN_BODY_SECTIONS_FOR_STICKY_BAR = 3;
+
+/**
+ * Determina si un artículo es lo suficientemente extenso para mostrar la micro-barra
+ * contextual flotante de acceso rápido a su calculadora recomendada.
+ */
+export function shouldShowArticleStickyBar(bodySectionsCount?: number): boolean {
+  return (bodySectionsCount ?? 0) >= MIN_BODY_SECTIONS_FOR_STICKY_BAR;
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { urlFor } from "@/lib/sanityImage";
+import SanityImage from "@/components/CommonComponents/SanityImage";
 import React, { useState } from "react";
 import {
   Listbox,
@@ -96,10 +96,13 @@ const ClientPage = ({ banks, franchieses, cards }: ComparadorProps) => {
             <div className="relative">
               <ListboxButton className="flex items-center gap-2 border px-3 py-2 rounded cursor-pointer w-full bg-white">
                 {selectedBank.asset && (
-                  <img
-                    src={urlFor(selectedBank.asset).width(48).height(48).fit("max").auto("format").url()}
+                  <SanityImage
+                    image={selectedBank.asset}
                     alt={selectedBank.title}
-                    className="w-6 h-6 rounded"
+                    width={24}
+                    height={24}
+                    sizes="24px"
+                    className="w-6 h-6 rounded object-contain shrink-0"
                   />
                 )}
                 <span className="flex-1 text-left">{selectedBank.title}</span>
@@ -113,10 +116,13 @@ const ClientPage = ({ banks, franchieses, cards }: ComparadorProps) => {
                     className="flex items-center gap-2 px-3 py-2 hover:bg-gray-100 cursor-pointer"
                   >
                     {bank.asset && (
-                      <img
-                        src={urlFor(bank.asset).width(48).height(48).fit("max").auto("format").url()}
+                      <SanityImage
+                        image={bank.asset}
                         alt={bank.title}
-                        className="w-6 h-6 rounded"
+                        width={24}
+                        height={24}
+                        sizes="24px"
+                        className="w-6 h-6 rounded object-contain shrink-0"
                       />
                     )}
                     {bank.title}
@@ -141,10 +147,13 @@ const ClientPage = ({ banks, franchieses, cards }: ComparadorProps) => {
             <div className="relative">
               <ListboxButton className="flex items-center gap-2 border px-3 py-2 rounded cursor-pointer w-full bg-white">
                 {selectedFranchiese.image && (
-                  <img
-                    src={urlFor(selectedFranchiese.image).width(48).height(48).fit("max").auto("format").url()}
+                  <SanityImage
+                    image={selectedFranchiese.image}
                     alt={selectedFranchiese.name}
-                    className="w-6 h-6 rounded"
+                    width={24}
+                    height={24}
+                    sizes="24px"
+                    className="w-6 h-6 rounded object-contain shrink-0"
                   />
                 )}
                 <span className="flex-1 text-left">
@@ -160,10 +169,13 @@ const ClientPage = ({ banks, franchieses, cards }: ComparadorProps) => {
                     className="flex items-center gap-2 px-3 py-2 hover:bg-gray-100 cursor-pointer"
                   >
                     {franchiese.image && (
-                      <img
-                        src={urlFor(franchiese.image).width(48).height(48).fit("max").auto("format").url()}
+                      <SanityImage
+                        image={franchiese.image}
                         alt={franchiese.name}
-                        className="w-6 h-6 rounded"
+                        width={24}
+                        height={24}
+                        sizes="24px"
+                        className="w-6 h-6 rounded object-contain shrink-0"
                       />
                     )}
                     {franchiese.name}
@@ -183,10 +195,13 @@ const ClientPage = ({ banks, franchieses, cards }: ComparadorProps) => {
                 {selectedCard ? (
                   <>
                     {selectedCard.image && (
-                      <img
-                        src={urlFor(selectedCard.image).width(48).height(48).fit("max").auto("format").url()}
+                      <SanityImage
+                        image={selectedCard.image}
                         alt={selectedCard.name}
-                        className="w-6 h-6 rounded"
+                        width={24}
+                        height={24}
+                        sizes="24px"
+                        className="w-6 h-6 rounded object-contain shrink-0"
                       />
                     )}
                     <span className="flex-1 text-left">
@@ -214,10 +229,13 @@ const ClientPage = ({ banks, franchieses, cards }: ComparadorProps) => {
                       className="flex items-center gap-2 px-3 py-2 hover:bg-gray-100 cursor-pointer"
                     >
                       {card.image && (
-                        <img
-                          src={urlFor(card.image).width(48).height(48).fit("max").auto("format").url()}
+                        <SanityImage
+                          image={card.image}
                           alt={card.name}
-                          className="w-6 h-6 rounded"
+                          width={24}
+                          height={24}
+                          sizes="24px"
+                          className="w-6 h-6 rounded object-contain shrink-0"
                         />
                       )}
                       {card.name}
@@ -237,10 +255,13 @@ const ClientPage = ({ banks, franchieses, cards }: ComparadorProps) => {
             onClick={() => DeleteCards(card._id)}
           >
             {card.image && (
-              <img
-                src={urlFor(card.image).width(48).height(48).fit("max").auto("format").url()}
+              <SanityImage
+                image={card.image}
                 alt={card.name}
-                className="w-6 h-6 rounded my-auto"
+                width={24}
+                height={24}
+                sizes="24px"
+                className="w-6 h-6 rounded object-contain my-auto shrink-0"
               />
             )}
             <p>{card?.name}</p>
@@ -267,11 +288,14 @@ const ClientPage = ({ banks, franchieses, cards }: ComparadorProps) => {
             VALORACIÓN:
           </p>
           <div className="flex flex-col items-center gap-3">
-            {selectedCards[0] && (
-              <img
-                src={urlFor(selectedCards[0]?.image)?.width(320).auto("format").url()}
-                alt={selectedCards[0]?.name}
-                className="w-[160px] h-[90px] rounded-md"
+            {selectedCards[0]?.image && (
+              <SanityImage
+                image={selectedCards[0].image}
+                alt={selectedCards[0]?.name || "Tarjeta seleccionada 1"}
+                width={160}
+                height={90}
+                sizes="160px"
+                className="w-[160px] h-[90px] rounded-md object-contain"
               />
             )}
             <div className="flex flex-col items-center md:items-start md:flex-row gap-1">
@@ -284,11 +308,14 @@ const ClientPage = ({ banks, franchieses, cards }: ComparadorProps) => {
             </div>
           </div>
           <div className="flex flex-col items-center gap-3">
-            {selectedCards[1] && (
-              <img
-                src={urlFor(selectedCards[1]?.image)?.width(320).auto("format").url()}
-                alt={selectedCards[1]?.name}
-                className="w-[160px] h-[90px] rounded-md"
+            {selectedCards[1]?.image && (
+              <SanityImage
+                image={selectedCards[1].image}
+                alt={selectedCards[1]?.name || "Tarjeta seleccionada 2"}
+                width={160}
+                height={90}
+                sizes="160px"
+                className="w-[160px] h-[90px] rounded-md object-contain"
               />
             )}
             <div className="flex  flex-col items-center md:items-start md:flex-row gap-1">
