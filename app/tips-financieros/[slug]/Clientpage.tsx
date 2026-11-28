@@ -12,6 +12,7 @@ import AdBanner from "@/components/CommonComponents/Adsense/AdBanner";
 import React from "react";
 import AdInfeed from "@/components/CommonComponents/Adsense/AdInfeed";
 import ArticleConversionCta from "@/components/CommonComponents/ArticleConversionCta";
+import ArticleFloatingCalculatorBar from "@/components/CommonComponents/ArticleFloatingCalculatorBar";
 
 // wavesurfer.js solo se descarga en los artículos que tienen audio.
 const AudioPlayer = dynamic(
@@ -168,6 +169,7 @@ export default function BlogArticle({ post }: { post: Blog }) {
           ))}
       </div>
       <ArticleConversionCta post={data} sectionPath="tips-financieros" />
+      <ArticleFloatingCalculatorBar post={data} sectionPath="tips-financieros" />
       {data?.relatedNews && (
         <News title="Articulos relacionados" data={data?.relatedNews} />
       )}

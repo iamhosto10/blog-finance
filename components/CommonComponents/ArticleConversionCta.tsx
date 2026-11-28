@@ -71,6 +71,7 @@ export default function ArticleConversionCta({
 
   return (
     <aside
+      id="article-conversion-cta"
       aria-label="Herramienta y plantilla recomendada"
       className="my-10 rounded-2xl border-2 border-primary/40 bg-primary-foreground p-5 md:p-7 shadow-md"
     >

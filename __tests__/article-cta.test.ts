@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { resolveArticleCta, resolveSubcategoryCta } from "../lib/articleCta";
+import {
+  MIN_BODY_SECTIONS_FOR_STICKY_BAR,
+  resolveArticleCta,
+  resolveSubcategoryCta,
+  shouldShowArticleStickyBar,
+} from "../lib/articleCta";
 import { resolveLeadMagnetForSource } from "../lib/emails";
 import { getLeadMagnetBySlug } from "../lib/leadMagnets";
 import { findRecursoById } from "../lib/recursos";
@@ -89,8 +94,11 @@ describe("CTA contextual para artículos del blog (resolveArticleCta)", () => {
       title: "Invertir en CDT o ETF desde Colombia",
       categories: [{ _id: "6", title: "Inversión", slug: { current: "inversion" } }],
     });
-    expect(resolveArticleCta(invPost, "finanzas-personales").calculatorHref).toBe(
-      "/calculadoras/simulador-de-inversion",
+    const invCta = resolveArticleCta(invPost, "finanzas-personales");
+    expect(invCta.calculatorHref).toBe("/calculadoras/simulador-de-inversion");
+    expect(invCta.leadMagnetSlug).toBe("comparativa-cdt-vs-cuenta-remunerada-colombia");
+    expect(resolveLeadMagnetForSource(invCta.subscribeSource).leadMagnet.slug).toBe(
+      "comparativa-cdt-vs-cuenta-remunerada-colombia",
     );
 
     const defaultPost = makePost({
@@ -134,5 +142,15 @@ describe("CTA contextual para artículos del blog (resolveArticleCta)", () => {
       "Cripto y Nuevas Tecnologías",
     );
     expect(cripto.calculatorHref).toBe("/calculadoras/simulador-de-inversion");
+    expect(cripto.leadMagnetSlug).toBe("comparativa-cdt-vs-cuenta-remunerada-colombia");
+  });
+
+  it("activa la micro-barra flotante únicamente en artículos extensos con al menos 3 secciones", () => {
+    expect(MIN_BODY_SECTIONS_FOR_STICKY_BAR).toBe(3);
+    expect(shouldShowArticleStickyBar(undefined)).toBe(false);
+    expect(shouldShowArticleStickyBar(0)).toBe(false);
+    expect(shouldShowArticleStickyBar(2)).toBe(false);
+    expect(shouldShowArticleStickyBar(3)).toBe(true);
+    expect(shouldShowArticleStickyBar(8)).toBe(true);
   });
 });

@@ -29,14 +29,37 @@
    - Confirmar y ajustar en Sanity Studio las tasas exactas vigentes de Nu, Lulo, Pibank, Global66, Bold, Rappi y Banco Popular, y poblar `applyUrl` en los 20 documentos `cards` o variables `NEXT_PUBLIC_AFFILIATE_*_URL`.
 2. **Exp #10 — Pasarela de pago automática con tarjeta/PSE en `/recursos` (complemento a Bre-B)**:
    - Activar links de pago de Wompi / Bold / Mercado Pago / Hotmart en `lib/recursos.ts` cuando Gerardo los comparta para complementar el cobro inmediato por Bre-B (`Lulo Bank`) ya activo.
-3. **Exp #19 — Optimización de `next/image` en Navbar, GraphicsTable y calculadoras restantes + limpieza de `img` pendientes**:
-   - Reemplazar los `<img>` restantes en `Navbar.tsx`, `GraphicsTable.tsx`, `comparador-de-tarjetas` (imágenes Sanity y SVG/PNG) y formularios de crédito/ahorro/inversión/vivienda para eliminar advertencias `no-img-element` y mejorar CLS/LCP.
-4. **Exp #20 — Lead Magnet de Ahorro/Inversión (CDT vs. Cuenta Remunerada) + Banner sticky/contextual en artículos largos**:
-   - Crear plantilla comparativa CDT vs. cuenta remunerada para `simulador-de-inversion` y `calculadora-de-ahorro` y evaluar micro-barra contextual de acceso a calculadoras en artículos extensos para elevar páginas/sesión.
+3. **Exp #21 — Limpieza de deuda técnica de lint + Accesibilidad de formularios en calculadoras restantes**:
+   - Limpiar imports/variables sin usar en calculadoras (`calculadora-de-ahorro`, `calculadora-de-credito`, `comparador-de-tarjetas`, `simulador-de-inversion`, `4x1000`, `Profitability`) y asegurar `label` / `aria-label` accesibles en los campos de entrada numérica.
+4. **Exp #22 — Hub `/guias` / comparativa cruzada de Tarjetas de Crédito sin cuota de manejo + Prueba social en `/recursos`**:
+   - Evaluar sección destacada de tarjetas sin cuota de manejo / mayor cashback en `comparador-de-tarjetas` y reforzar bloques de valor y preguntas frecuentes de compra en `/recursos`.
 
 ---
 
 ## Registro de Experimentos Ejecutados
+
+### 2026-11-28 — Experimento #19: Optimización `next/image` en Navbar, GraphicsTable, Tarjetas y Calculadoras y Experimento #20: Lead Magnet CDT vs. Cuenta Remunerada + Micro-barra Contextual en Artículos Largos
+- **Hipótesis**: Migrar la totalidad de los elementos `<img>` restantes a `next/image` (y `SanityImage` con loader CDN de Sanity en `comparador-de-tarjetas`) elimina las advertencias `no-img-element` / `jsx-a11y/alt-text`, estabiliza CLS y optimiza el peso de imágenes en WebP/AVIF; paralelamente, ofrecer un lead magnet específico de **CDT vs. Cuenta Remunerada** para `simulador-de-inversion`, `calculadora-de-ahorro` y artículos de inversión eleva la tasa de captura `lead_signup`, mientras que una micro-barra flotante no intrusiva en artículos largos (`>= 3` secciones) incrementa los clics hacia las calculadoras antes del rebote.
+- **Cambios realizados**:
+  - **Migración completa a `next/image` y `SanityImage` (`Exp #19`)**:
+    - Reemplazados los logos `<img>` en `components/Navbar.tsx` por `<Image priority />` con dimensiones explícitas (`180x180` y `80x80`).
+    - Reemplazados todos los iconos decorativos de `/assets/graphicsTable/*.png` por `<Image width={...} height={...} alt="" aria-hidden="true" />` en `components/CommonComponents/GraphicsTable/GraphicsTable.tsx` y en las 4 calculadoras restantes (`calculadora-de-ahorro`, `simulador-de-inversion`, `calculadora-de-credito` y `simulador-de-leasing-y-vivienda`), alcanzando `0` etiquetas `<img>` en `app/` y `components/`.
+    - Migradas las 9 imágenes de Sanity (bancos, franquicias y tarjetas) en `app/calculadoras/comparador-de-tarjetas/ClientPage.tsx` al componente `<SanityImage />` (`sanityLoader` en CDN de Sanity sin consumir cuota de optimización de Vercel).
+  - **Lead magnet CDT vs. Cuenta Remunerada (`Exp #20`, `lib/leadMagnets.ts`, `lib/emails.ts`, `lib/articleCta.ts`)**:
+    - Creada la plantilla `.csv` UTF-8 BOM `comparativa-cdt-vs-cuenta-remunerada-colombia` con simulador comparativo (CDT vs. Cuenta EA), retención en la fuente (4% vs. 7%), impacto del 4x1000, checklist de decisión y tabla de metas de ahorro/inversión.
+    - Conectado el nuevo lead magnet a `CALCULATOR_CTA_CONFIG` (`ahorro` e `inversion`), a los artículos/subcategorías de `inversion` en `lib/articleCta.ts` y a la entrega automática por correo en `resolveLeadMagnetForSource` (`lib/emails.ts`).
+  - **Micro-barra contextual en artículos largos (`ArticleFloatingCalculatorBar.tsx`)**:
+    - Creado `components/CommonComponents/ArticleFloatingCalculatorBar.tsx` y helper `shouldShowArticleStickyBar` (`MIN_BODY_SECTIONS_FOR_STICKY_BAR = 3`). Aparece solo tras hacer scroll (`> 420px`) en artículos extensos (`>= 3` secciones), se oculta automáticamente al llegar al bloque `#article-conversion-cta` (`IntersectionObserver`) o al cerrarla el usuario, y dispara eventos GA4 `article_sticky_calculator_click` y `article_sticky_lead_jump`. Integrado en `economia-hoy/[slug]`, `finanzas-personales/[slug]` y `tips-financieros/[slug]`.
+  - **Pruebas y validación**: ampliadas `__tests__/monetization-seo.test.ts`, `__tests__/article-cta.test.ts` y `__tests__/emails.test.ts`. Validado localmente con `npx tsc --noEmit`, `npm run lint` (0 advertencias `no-img-element` / `jsx-a11y/alt-text`), `npm run test` (7 archivos, 39/39 pruebas pasando) y `npm run build` (61/61 rutas compiladas y prerenderizadas sin errores).
+- **Archivos tocados**:
+  - `components/Navbar.tsx`, `components/CommonComponents/GraphicsTable/GraphicsTable.tsx`
+  - `app/calculadoras/comparador-de-tarjetas/ClientPage.tsx`, `app/calculadoras/calculadora-de-ahorro/ClientPage.tsx`, `app/calculadoras/simulador-de-inversion/ClientPage.tsx`, `app/calculadoras/calculadora-de-credito/ClientPage.tsx`, `app/calculadoras/simulador-de-leasing-y-vivienda/ClientPage.tsx`
+  - `lib/leadMagnets.ts`, `lib/emails.ts`, `lib/articleCta.ts`
+  - `components/CommonComponents/ArticleConversionCta.tsx`, `components/CommonComponents/ArticleFloatingCalculatorBar.tsx`
+  - `app/economia-hoy/[slug]/Clientpage.tsx`, `app/finanzas-personales/[slug]/Clientpage.tsx`, `app/tips-financieros/[slug]/Clientpage.tsx`
+  - `__tests__/monetization-seo.test.ts`, `__tests__/article-cta.test.ts`, `__tests__/emails.test.ts`, `MONETIZATION_LOG.md`
+- **Métrica esperada**: Reducción de CLS/LCP en calculadoras y eliminadas las advertencias `no-img-element`, mayor tasa de suscripción en `simulador-de-inversion` y `calculadora-de-ahorro` (`lead_signup` / `lead_magnet_download`) y mayor CTR hacia calculadoras desde artículos extensos (`article_sticky_calculator_click`).
+- **Próximos pasos**: Activar Exp #9 / Exp #10 en cuanto Gerardo confirme tasas vigentes en Sanity `profitability`, comparta links de afiliado/referido y opcionalmente links de pago con tarjeta/PSE; de forma autónoma continuar con Exp #21 (limpieza de deuda técnica de lint y accesibilidad en formularios) y Exp #22 (sección destacada de tarjetas sin cuota de manejo / prueba social en `/recursos`).
 
 ### 2026-11-27 — Experimento #17: Enlazado interno calculadoras ↔ artículos + Schema `FinancialProduct` y Experimento #18: Core Web Vitals (`next/image`) en calculadoras + SEO en páginas institucionales
 - **Hipótesis**: Conectar las 15 calculadoras de regreso hacia las guías y subcategorías del blog aumenta páginas por sesión y distribuye autoridad SEO interna en ambos sentidos; emitir datos estructurados `FinancialProduct` (`SavingsAccount` con tasas EA dinámicas desde Sanity y `CreditCard` con tasa EA y cuota de manejo) mejora la elegibilidad de rich results financieros; y migrar las imágenes hero de alto tráfico (`4x1000`, `conversor-dolares`, 7 bancos y `CalculatorCard`) a `next/image` junto con canonical/OpenGraph/JSON-LD en las 5 páginas institucionales consolida LCP, CLS e indexación técnica.

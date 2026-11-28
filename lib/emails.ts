@@ -68,6 +68,17 @@ export function resolveLeadMagnetForSource(source: string): {
     };
   }
 
+  if (
+    normalized.includes("inversion") ||
+    normalized.includes("ahorro") ||
+    normalized.includes("cdt")
+  ) {
+    return {
+      leadMagnet: LEAD_MAGNETS["comparativa-cdt-vs-cuenta-remunerada-colombia"],
+      isCalculatorLead,
+    };
+  }
+
   return {
     leadMagnet: LEAD_MAGNETS["guia-presupuesto-50-30-20-colombia"],
     isCalculatorLead,

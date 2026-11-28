@@ -1,6 +1,7 @@
 "use client";
 
 import { ChevronDown } from "lucide-react";
+import Image from "next/image";
 import React, { useEffect, useState } from "react";
 
 import { Line } from "react-chartjs-2";
@@ -249,8 +250,12 @@ const Clientpage = () => {
           <h3 className="text-sm lg:text-lg font-agrandir font-bold text-tertiary py-1">
             ¿CUANTO QUIERES SOLICITAR?
           </h3>
-          <img
+          <Image
             src="/assets/graphicsTable/lending.png"
+            alt=""
+            aria-hidden="true"
+            width={56}
+            height={56}
             className="hidden lg:block lg:size-14 -mt-1"
           />
         </div>
@@ -273,8 +278,12 @@ const Clientpage = () => {
           </div>
         </div>
         <div className="w-full flex flex-row items-center justify-center bg-primary-foreground lg:max-h-8 gap-2">
-          <img
+          <Image
             src="/assets/graphicsTable/calendar.png"
+            alt=""
+            aria-hidden="true"
+            width={56}
+            height={56}
             className="hidden lg:block lg:size-14 -mt-1"
           />
           <h3 className="text-sm lg:text-lg font-agrandir font-bold text-tertiary text-center py-1">
@@ -309,8 +318,12 @@ const Clientpage = () => {
           <h3 className="text-sm lg:text-lg font-agrandir font-bold text-tertiary text-center py-1">
             TASA DE INTERES EFECTIVA ANUAL
           </h3>
-          <img
+          <Image
             src="/assets/graphicsTable/percentage.png"
+            alt=""
+            aria-hidden="true"
+            width={40}
+            height={40}
             className="hidden lg:block lg:size-10 -mt-1"
           />
         </div>
@@ -330,8 +343,12 @@ const Clientpage = () => {
           </div>
         </div>
         <div className="w-full flex flex-row items-center justify-center bg-primary-foreground lg:max-h-8 gap-2">
-          <img
+          <Image
             src="/assets/graphicsTable/insurance.png"
+            alt=""
+            aria-hidden="true"
+            width={56}
+            height={56}
             className="hidden lg:block lg:size-14 -mt-1"
           />
           <h3 className="text-sm lg:text-lg font-agrandir font-bold text-tertiary text-center">
@@ -357,8 +374,12 @@ const Clientpage = () => {
           <h3 className="text-sm lg:text-lg font-agrandir font-bold text-tertiary text-center">
             ¿CUOTA FIJA?
           </h3>
-          <img
+          <Image
             src="/assets/graphicsTable/cuota.png"
+            alt=""
+            aria-hidden="true"
+            width={56}
+            height={56}
             className="hidden lg:block lg:size-14 -mt-1"
           />
         </div>
@@ -395,10 +416,13 @@ const Clientpage = () => {
                 setboolean(false);
               }}
             >
-              <img
+              <Image
                 src="/assets/graphicsTable/cancela2.png"
+                alt=""
+                aria-hidden="true"
+                width={40}
+                height={40}
                 className="absolute -left-1.5 top-1/2 -translate-y-1/2 size-10"
-                alt="Cancelar"
               />
               <span className="block mx-auto text-white">Restablecer</span>
             </Button>
@@ -407,10 +431,13 @@ const Clientpage = () => {
               onClick={calculate}
             >
               <span className="block mx-auto text-white"> Calcular</span>
-              <img
+              <Image
                 src="/assets/graphicsTable/calculator.png"
+                alt=""
+                aria-hidden="true"
+                width={40}
+                height={40}
                 className="absolute -right-3.5 top-1/2 -translate-y-1/2 size-10"
-                alt="Cancelar"
               />
             </Button>
           </div>
