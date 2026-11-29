@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import RecursosClient from "./RecursosClient";
-import { RECURSOS_CATALOG } from "@/lib/recursos";
+import { RECURSOS_CATALOG, RECURSOS_FAQS } from "@/lib/recursos";
 
 export const metadata: Metadata = {
   title: "Recursos, Plantillas PRO y Asesoría Financiera",
@@ -80,6 +80,17 @@ export default function RecursosPage() {
               priceCurrency: "COP",
               availability: "https://schema.org/InStock",
             },
+          },
+        })),
+      },
+      {
+        "@type": "FAQPage",
+        mainEntity: RECURSOS_FAQS.map((faq) => ({
+          "@type": "Question",
+          name: faq.q,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: faq.a,
           },
         })),
       },

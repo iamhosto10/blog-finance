@@ -270,7 +270,10 @@ const ClientPage = () => {
         <div className="flex flex-col items-center py-4">
           <div className=" w-56">
             <input
-              type="string"
+              id="vivienda-valor"
+              type="text"
+              inputMode="numeric"
+              aria-label="Valor de la vivienda en pesos colombianos"
               value={inputs.housingValue}
               onChange={(e) =>
                 handleChangeInput(e.target.value, "housingValue")
@@ -301,7 +304,10 @@ const ClientPage = () => {
         <div className="flex flex-col items-center py-4">
           <div className=" w-56">
             <input
-              type="string"
+              id="vivienda-cuota-inicial"
+              type="text"
+              inputMode="decimal"
+              aria-label="Cuota inicial en porcentaje"
               value={inputs.downPaymentPercentage}
               onChange={(e) =>
                 handleChangeInput(e.target.value, "downPaymentPercentage")
@@ -332,6 +338,10 @@ const ClientPage = () => {
         <div className="flex flex-col items-center py-4">
           <div className=" w-56">
             <input
+              id="vivienda-tasa"
+              type="text"
+              inputMode="decimal"
+              aria-label="Tasa de interés anual del crédito de vivienda"
               value={inputs.interest}
               onChange={(e) => handleChangeInput(e.target.value, "interest")}
               className="
@@ -360,6 +370,10 @@ const ClientPage = () => {
         <div className="flex flex-col items-center py-4">
           <div className=" w-56">
             <input
+              id="vivienda-plazo"
+              type="text"
+              inputMode="numeric"
+              aria-label="Plazo del crédito de vivienda en años"
               value={inputs.yearsTearms}
               onChange={(e) => handleChangeInput(e.target.value, "yearsTearms")}
               className="
@@ -388,6 +402,10 @@ const ClientPage = () => {
         <div className="flex flex-col items-center py-4">
           <div className=" w-56">
             <input
+              id="vivienda-seguro"
+              type="text"
+              inputMode="numeric"
+              aria-label="Seguro mensual opcional"
               value={inputs.monthlyInsurance}
               onChange={(e) =>
                 handleChangeInput(e.target.value, "monthlyInsurance")
@@ -418,6 +436,10 @@ const ClientPage = () => {
         <div className="flex flex-col items-center py-4">
           <div className=" w-56">
             <input
+              id="vivienda-costos-fijos"
+              type="text"
+              inputMode="numeric"
+              aria-label="Costos fijos mensuales opcionales"
               value={inputs.fixedCosts}
               onChange={(e) => handleChangeInput(e.target.value, "fixedCosts")}
               className="

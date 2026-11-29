@@ -1,14 +1,14 @@
 "use client";
 
 import SanityImage from "@/components/CommonComponents/SanityImage";
-import React, { useState } from "react";
+import React, { useMemo, useRef, useState } from "react";
 import {
   Listbox,
   ListboxButton,
   ListboxOption,
   ListboxOptions,
 } from "@headlessui/react";
-import { CheckCircle, ChevronDown, ExternalLink, PlusIcon, X } from "lucide-react";
+import { CheckCircle, ChevronDown, ExternalLink, PlusIcon, Sparkles, X } from "lucide-react";
 import { Bank, Card, Franchise } from "@/lib/interface";
 import Link from "next/link";
 import Tag from "@/components/CommonComponents/Tag";
@@ -20,6 +20,12 @@ import { FAQ } from "@/components/CommonComponents/FAQ/FAQ";
 import { trackEvent } from "@/lib/gtag";
 import { AFFILIATE_DISCLOSURE_TEXT, isSafeExternalUrl } from "@/lib/affiliates";
 import { CALCULATOR_FAQS } from "@/lib/calculatorFaqs";
+import {
+  type CardHighlightFilter,
+  filterHighlightedCards,
+  isNoFeeCard,
+  pickDefaultComparisonPair,
+} from "@/lib/cardComparatorHighlights";
 
 const firstBank: Bank = {
   _id: "",
@@ -43,18 +49,75 @@ interface ComparadorProps {
   cards: Card[];
 }
 
+const HIGHLIGHT_TABS: { id: CardHighlightFilter; label: string }[] = [
+  { id: "all", label: "Destacadas" },
+  { id: "no_fee", label: "$0 Cuota de manejo" },
+  { id: "cashback", label: "Cashback / Millas" },
+  { id: "top_score", label: "Mejor puntaje" },
+];
+
 const ClientPage = ({ banks, franchieses, cards }: ComparadorProps) => {
   const [selectedBank, setSelectedBank] = useState<Bank>(firstBank);
   const [selectedFranchiese, setSelectedFranchiese] =
     useState<Franchise>(fistFranchiese);
   const [selectedCard, setSelectedCard] = useState<Card | null>(null);
-  const [selectedCards, setSelectedCards] = useState<Card[]>([]);
+  const [selectedCards, setSelectedCards] = useState<Card[]>(() =>
+    pickDefaultComparisonPair(cards),
+  );
+  const [highlightFilter, setHighlightFilter] =
+    useState<CardHighlightFilter>("all");
+  const comparisonSectionRef = useRef<HTMLDivElement | null>(null);
+
+  const highlightedCards = useMemo(
+    () => filterHighlightedCards(cards, highlightFilter, 6),
+    [cards, highlightFilter],
+  );
 
   const AddCards = () => {
     if (selectedCard === undefined || selectedCard === null) return null;
-    if (selectedCards.includes(selectedCard)) return null;
+    if (selectedCards.some((c) => c._id === selectedCard._id)) return null;
     const newCards: Card[] = [...selectedCards, selectedCard];
     setSelectedCards(newCards);
+  };
+
+  const handleQuickCompareCard = (card: Card) => {
+    if (selectedCards.some((c) => c._id === card._id)) {
+      comparisonSectionRef.current?.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+      return;
+    }
+
+    const next =
+      selectedCards.length < 2
+        ? [...selectedCards, card]
+        : [selectedCards[0], card];
+    setSelectedCards(next);
+    trackEvent("card_highlight_compare", {
+      card_name: card.name,
+      bank_name: card.bank?.title || "",
+      filter: highlightFilter,
+      no_fee: isNoFeeCard(card),
+    });
+    comparisonSectionRef.current?.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
+  };
+
+  const handleCompareTopNoFee = () => {
+    const pair = pickDefaultComparisonPair(cards);
+    if (pair.length === 0) return;
+    setSelectedCards(pair);
+    trackEvent("card_highlight_compare", {
+      preset: "top_no_fee_pair",
+      cards: pair.map((c) => c.name).join(" vs "),
+    });
+    comparisonSectionRef.current?.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
   };
 
   const DeleteCards = (id: string) => {
@@ -80,6 +143,175 @@ const ClientPage = ({ banks, franchieses, cards }: ComparadorProps) => {
         técnicas, comisiones y valoraciones de distintas entidades. Toma
         decisiones más seguras y eficientes con información clara y detallada.
       </p>
+
+      {highlightedCards.length > 0 && (
+        <section
+          aria-labelledby="tarjetas-destacadas-titulo"
+          className="rounded-3xl bg-tertiary-foreground/70 border border-secondary/20 p-5 md:p-8 flex flex-col gap-5"
+        >
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div>
+              <span className="inline-flex items-center gap-1.5 text-xs font-agrandir font-bold uppercase tracking-wide text-secondary">
+                <Sparkles className="size-4" />
+                Selección rápida Colombia
+              </span>
+              <h2
+                id="tarjetas-destacadas-titulo"
+                className="font-agrandir font-bold text-xl md:text-2xl text-tertiary mt-0.5"
+              >
+                Tarjetas destacadas sin cuota de manejo y mejor puntaje
+              </h2>
+            </div>
+            <button
+              type="button"
+              onClick={handleCompareTopNoFee}
+              className="self-start md:self-auto rounded-xl bg-secondary px-4 py-2 text-xs md:text-sm font-agrandir font-bold text-background hover:bg-secondary/90 transition-colors cursor-pointer"
+            >
+              Comparar Top 2 sin cuota ($0)
+            </button>
+          </div>
+
+          <div
+            role="tablist"
+            aria-label="Filtrar tarjetas destacadas"
+            className="flex flex-wrap gap-2"
+          >
+            {HIGHLIGHT_TABS.map((tab) => {
+              const active = highlightFilter === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => setHighlightFilter(tab.id)}
+                  className={`rounded-full px-4 py-1.5 text-xs md:text-sm font-agrandir font-bold transition-colors cursor-pointer ${
+                    active
+                      ? "bg-secondary text-background"
+                      : "bg-background text-tertiary border border-border hover:border-secondary/50"
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {highlightedCards.map((card) => {
+              const isSelected = selectedCards.some((c) => c._id === card._id);
+              const zeroFee = isNoFeeCard(card);
+              const safeApplyUrl = isSafeExternalUrl(card.applyUrl)
+                ? card.applyUrl
+                : null;
+
+              return (
+                <article
+                  key={card._id}
+                  className={`rounded-2xl bg-background p-4 border flex flex-col justify-between gap-4 transition-all ${
+                    isSelected
+                      ? "border-secondary shadow-md"
+                      : "border-border hover:border-secondary/40"
+                  }`}
+                >
+                  <div className="flex flex-col gap-3">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-xs font-agrandir font-bold text-secondary uppercase">
+                        {card.bank?.title || "Banco"} ·{" "}
+                        {card.franchise?.name || "Tarjeta"}
+                      </span>
+                      {typeof card.score === "number" && (
+                        <span className="rounded-full bg-green-100 text-green-800 px-2.5 py-0.5 text-xs font-agrandir font-bold">
+                          {card.score}%
+                        </span>
+                      )}
+                    </div>
+
+                    <div className="flex items-center gap-3">
+                      {card.image && (
+                        <SanityImage
+                          image={card.image}
+                          alt={card.name}
+                          width={80}
+                          height={48}
+                          sizes="80px"
+                          className="w-20 h-12 rounded object-contain shrink-0"
+                        />
+                      )}
+                      <div>
+                        <h3 className="font-agrandir font-bold text-base text-tertiary leading-snug">
+                          {card.name}
+                        </h3>
+                        {zeroFee && (
+                          <span className="inline-flex items-center gap-1 text-xs font-canva-sans font-semibold text-green-700 mt-1">
+                            <CheckCircle className="size-3.5" />
+                            $0 cuota de manejo
+                          </span>
+                        )}
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-2 gap-2 text-xs font-canva-sans bg-tertiary-foreground/60 rounded-xl p-2.5">
+                      <div>
+                        <span className="text-tertiary/70 block">Cuota manejo</span>
+                        <strong className="text-tertiary">
+                          {typeof card.cuotaManejo === "number"
+                            ? card.cuotaManejo === 0
+                              ? "$0 COP/mes"
+                              : `${formatCOP(card.cuotaManejo)}/mes`
+                            : "Consultar"}
+                        </strong>
+                      </div>
+                      <div>
+                        <span className="text-tertiary/70 block">Tasa EA</span>
+                        <strong className="text-tertiary">
+                          {typeof card.tasaInteresEfectivaAnual === "number"
+                            ? `${card.tasaInteresEfectivaAnual}% EA`
+                            : "Consultar"}
+                        </strong>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => handleQuickCompareCard(card)}
+                      className={`flex-1 rounded-xl px-3 py-2 text-xs font-agrandir font-bold transition-colors cursor-pointer ${
+                        isSelected
+                          ? "bg-primary text-tertiary"
+                          : "bg-secondary text-background hover:bg-secondary/90"
+                      }`}
+                    >
+                      {isSelected ? "En comparativa" : "+ Comparar"}
+                    </button>
+                    {safeApplyUrl && (
+                      <a
+                        href={safeApplyUrl}
+                        target="_blank"
+                        rel="noopener noreferrer sponsored nofollow"
+                        onClick={() =>
+                          trackEvent("affiliate_click", {
+                            item_type: "credit_card",
+                            item_name: card.name,
+                            bank_name: card.bank?.title || "",
+                            placement: "comparador_destacadas",
+                            destination_url: safeApplyUrl,
+                          })
+                        }
+                        className="inline-flex items-center gap-1 rounded-xl border border-secondary px-3 py-2 text-xs font-agrandir font-bold text-secondary hover:bg-secondary/10"
+                      >
+                        Solicitar
+                        <ExternalLink className="size-3" />
+                      </a>
+                    )}
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </section>
+      )}
 
       <div className="grid grid-cols-1 lg:grid-cols-10 gap-2.5 lg:gap-1.5 ">
         <div className="lg:col-span-3">
@@ -278,7 +510,7 @@ const ClientPage = ({ banks, franchieses, cards }: ComparadorProps) => {
         )}
       </div>
 
-      <div className=" w-full ">
+      <div ref={comparisonSectionRef} id="ficha-tecnica" className=" w-full ">
         <h2 className="text-xl font-bold font-agrandir text-secondary mb-6">
           FICHA TÉCNICA
         </h2>

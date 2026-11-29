@@ -17,9 +17,11 @@ export default function AudioPlayer({ audioUrl }: { audioUrl: string }) {
   const wavesurfer = useRef<WaveSurfer | null>(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [volume, setVolume] = useState(0.5);
+  const volumeRef = useRef(0.5);
   const [mute, setMute] = useState(false);
 
   useEffect(() => {
+    volumeRef.current = volume;
     if (volume == 0) {
       setMute(true);
     } else {
@@ -44,7 +46,7 @@ export default function AudioPlayer({ audioUrl }: { audioUrl: string }) {
     });
 
     ws.load(audioUrl);
-    ws.setVolume(volume);
+    ws.setVolume(volumeRef.current);
 
     ws.on("play", () => setIsPlaying(true));
     ws.on("pause", () => setIsPlaying(false));

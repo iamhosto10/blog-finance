@@ -176,13 +176,12 @@ const ClientPage = () => {
         },
       ],
     });
-  }, [dataValues]);
+  }, [dataValues, dataValues1, dataValues2]);
 
   function handleChangeInput(value: string, key: string) {
     if (!validarNumero(value)) return;
 
     const newValue = convertStringtoNumber(value);
-    console.log(newValue);
     setInputs({ ...inputs, [key]: convertNumbertoString(newValue) });
   }
 
@@ -218,14 +217,6 @@ const ClientPage = () => {
     setDataValues1(results1.table);
     setDataValues2(results2.table);
     setTotales(totales);
-  };
-
-  const translator = (ele: string) => {
-    if (ele === "weekly") return "semana";
-    if (ele === "biweekly") return "2 semanas";
-    if (ele === "monthly") return "mes";
-    if (ele === "quarterly") return "3 meses";
-    if (ele === "annually") return "año";
   };
 
   return (
@@ -290,7 +281,10 @@ const ClientPage = () => {
         <div className="flex flex-col items-center py-4">
           <div className=" w-56">
             <input
-              type="string"
+              id="inversion-cantidad-inicial"
+              type="text"
+              inputMode="numeric"
+              aria-label="Cantidad inicial de inversión"
               value={inputs.initialAmount}
               onChange={(e) =>
                 handleChangeInput(e.target.value, "initialAmount")
@@ -321,7 +315,10 @@ const ClientPage = () => {
         <div className="flex flex-col items-center py-4">
           <div className=" w-56">
             <input
-              type="string"
+              id="inversion-anos"
+              type="text"
+              inputMode="numeric"
+              aria-label="Plazo de inversión en años"
               value={inputs.years}
               onChange={(e) => handleChangeInput(e.target.value, "years")}
               className="
@@ -350,6 +347,10 @@ const ClientPage = () => {
         <div className="flex flex-col items-center py-4">
           <div className=" w-56">
             <input
+              id="inversion-tasa"
+              type="text"
+              inputMode="decimal"
+              aria-label="Tasa de interés anual de inversión"
               value={inputs.interest}
               onChange={(e) => handleChangeInput(e.target.value, "interest")}
               className="
@@ -378,6 +379,10 @@ const ClientPage = () => {
         <div className="flex flex-col items-center py-4">
           <div className=" w-56">
             <input
+              id="inversion-variacion"
+              type="text"
+              inputMode="decimal"
+              aria-label="Variación de tasa de interés"
               value={variance + ""}
               onChange={(e) => setVariance(e.target.value)}
               className="
@@ -406,6 +411,10 @@ const ClientPage = () => {
         <div className="flex flex-col items-center py-4">
           <div className=" w-56">
             <input
+              id="inversion-contribuciones"
+              type="text"
+              inputMode="numeric"
+              aria-label="Contribuciones mensuales a la inversión"
               value={inputs.contributions}
               onChange={(e) =>
                 handleChangeInput(e.target.value, "contributions")

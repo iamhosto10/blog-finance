@@ -21,10 +21,6 @@ export function Calculator() {
   }>(null);
 
   function calcular() {
-    const impuesto = Number(convertStringtoNumber(monto)) * 0.004;
-    const total = Number(convertStringtoNumber(monto)) - impuesto;
-    const resultado = Number(convertStringtoNumber(monto)) / (1 - 0.004);
-
     const montoNumerico = Number(convertStringtoNumber(monto));
     const valoresCalculados = calcularLogica4x1000(montoNumerico);
     setResultado({
@@ -45,14 +41,21 @@ export function Calculator() {
       {/* Imagen decorativa o logo provisional */}
 
       <div className="flex flex-col gap-0.5">
-        <h3 className="text-sm text-secondary font-canva-sans font-bold">
+        <label
+          htmlFor="monto-4x1000"
+          className="text-sm text-secondary font-canva-sans font-bold"
+        >
           Valor a convertir
-        </h3>
+        </label>
         <div className="group flex items-center gap-2 border-2 border-green-200 rounded-lg px-3 py-2 bg-background md:w-2/5  hover:border-green-500 focus-within:border-green-500">
-          <DollarSignIcon />
+          <DollarSignIcon aria-hidden="true" />
           {/* Campo de entrada */}
           <input
-            type="string"
+            id="monto-4x1000"
+            type="text"
+            inputMode="numeric"
+            aria-label="Valor a convertir en pesos colombianos"
+            placeholder="Ej. 1.000.000"
             value={monto}
             onChange={(e) => handleChangeMonto(e.target.value)}
             className="text-black font-bold w-5/6 outline-none"

@@ -7,7 +7,7 @@ import {
   upsertSubscriber,
   type SanitySubscriberClient,
 } from "../lib/subscribers";
-import { findRecursoById, RECURSOS_CATALOG } from "../lib/recursos";
+import { findRecursoById, RECURSOS_CATALOG, RECURSOS_FAQS } from "../lib/recursos";
 
 describe("Suscriptores y deduplicación en Sanity", () => {
   it("normaliza correos y valida formatos correctamente", () => {
@@ -113,5 +113,7 @@ describe("Catálogo de vitrina /recursos", () => {
     expect(findRecursoById("kit-comprador-vivienda")?.priceCop).toBe(39000);
     expect(findRecursoById("diagnostico-financiero-1a1")?.priceCop).toBe(110000);
     expect(findRecursoById("inexistente")).toBeUndefined();
+    expect(RECURSOS_FAQS.length).toBeGreaterThanOrEqual(6);
+    expect(RECURSOS_FAQS.every((faq) => faq.q.trim().length > 0 && faq.a.trim().length > 0)).toBe(true);
   });
 });

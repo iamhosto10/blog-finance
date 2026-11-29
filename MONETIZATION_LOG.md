@@ -29,14 +29,36 @@
    - Confirmar y ajustar en Sanity Studio las tasas exactas vigentes de Nu, Lulo, Pibank, Global66, Bold, Rappi y Banco Popular, y poblar `applyUrl` en los 20 documentos `cards` o variables `NEXT_PUBLIC_AFFILIATE_*_URL`.
 2. **Exp #10 — Pasarela de pago automática con tarjeta/PSE en `/recursos` (complemento a Bre-B)**:
    - Activar links de pago de Wompi / Bold / Mercado Pago / Hotmart en `lib/recursos.ts` cuando Gerardo los comparta para complementar el cobro inmediato por Bre-B (`Lulo Bank`) ya activo.
-3. **Exp #21 — Limpieza de deuda técnica de lint + Accesibilidad de formularios en calculadoras restantes**:
-   - Limpiar imports/variables sin usar en calculadoras (`calculadora-de-ahorro`, `calculadora-de-credito`, `comparador-de-tarjetas`, `simulador-de-inversion`, `4x1000`, `Profitability`) y asegurar `label` / `aria-label` accesibles en los campos de entrada numérica.
-4. **Exp #22 — Hub `/guias` / comparativa cruzada de Tarjetas de Crédito sin cuota de manejo + Prueba social en `/recursos`**:
-   - Evaluar sección destacada de tarjetas sin cuota de manejo / mayor cashback en `comparador-de-tarjetas` y reforzar bloques de valor y preguntas frecuentes de compra en `/recursos`.
+3. **Exp #23 — Hub `/guias` unificado o comparador de CDTs vs Cuentas Remuneradas con datos reales + Pruebas E2E en flujos críticos**:
+   - Evaluar página comparativa interactiva dedicada o sección de cálculo rápido CDT vs Cuenta Remunerada y ampliar cobertura E2E en Playwright para `/recursos` y `comparador-de-tarjetas`.
 
 ---
 
 ## Registro de Experimentos Ejecutados
+
+### 2026-11-29 — Experimento #21: Cero advertencias de ESLint + Accesibilidad en formularios de calculadoras y Experimento #22: Tarjetas destacadas ($0 cuota de manejo) en Comparador + Prueba de valor, FAQPage y preselección en `/recursos`
+- **Hipótesis**: Llevar `npm run lint` a `0` advertencias y corregir los inputs/selects sin `label` o `aria-label` (y con `type="string"` no estándar) mejora la accesibilidad en lector de pantalla/teclado móvil y la puntuación de Lighthouse; paralelamente, mostrar de entrada una vitrina interactiva de **tarjetas destacadas ($0 cuota de manejo, cashback/millas y mejor puntaje)** con comparativa pre-cargada y comparación en 1 clic reduce la fricción del `comparador-de-tarjetas`, mientras que añadir pilares de valor/garantía, `FAQPage` JSON-LD (6 preguntas) y preselección por URL (`#id` / `?producto=`) en `/recursos` incrementa la conversión hacia solicitud de pago por Bre-B.
+- **Cambios realizados**:
+  - **Limpieza completa de ESLint (`0` warnings/errors, `Exp #21`)**:
+    - Eliminados imports, variables y cálculos duplicados sin usar en `app/calculadoras/page.tsx`, `app/sitemap.ts`, `components/4x1000/Calculator.tsx`, `components/CommonComponents/CookieBanner.tsx`, `components/CommonComponents/Profitability/Profitability.tsx`, `app/calculadoras/calculadora-de-ahorro/ClientPage.tsx`, `app/calculadoras/calculadora-de-credito/ClientPage.tsx` y `app/calculadoras/simulador-de-inversion/ClientPage.tsx`.
+    - Corregidos hooks `useEffect` (`exhaustive-deps`) en `app/calculadoras/simulador-de-inversion/ClientPage.tsx` y `components/MusicPlayer/MusicPlayer.tsx` (mediante `volumeRef` para evitar recargar WaveSurfer al cambiar el volumen).
+  - **Accesibilidad e `inputMode` en formularios de calculadoras (`Exp #21`)**:
+    - Reemplazados atributos inválidos `type="string"` por `type="text"` con `inputMode="numeric"` / `"decimal"` e incorporados `id`, `<label htmlFor>` / `aria-label` y `role="switch"` + `aria-checked` en `components/4x1000/Calculator.tsx`, `components/CommonComponents/Profitability/Profitability.tsx`, `components/nu/Table.tsx`, `app/calculadoras/calculadora-de-ahorro/ClientPage.tsx`, `app/calculadoras/calculadora-de-credito/ClientPage.tsx`, `app/calculadoras/simulador-de-inversion/ClientPage.tsx` y `app/calculadoras/simulador-de-leasing-y-vivienda/ClientPage.tsx`.
+  - **Tarjetas destacadas y comparativa inmediata en `/calculadoras/comparador-de-tarjetas` (`Exp #22`, `lib/cardComparatorHighlights.ts`)**:
+    - Creado `lib/cardComparatorHighlights.ts` (`isNoFeeCard`, `filterHighlightedCards`, `pickDefaultComparisonPair`) para filtrar y ordenar tarjetas desde Sanity por `$0 cuota de manejo`, `cashback/millas`, `mejor puntaje` y `destacadas`.
+    - Integrada sección **"Tarjetas destacadas sin cuota de manejo y mejor puntaje"** en `app/calculadoras/comparador-de-tarjetas/ClientPage.tsx` con pestañas accesibles (`role="tab"`), par inicial pre-cargado en `FICHA TÉCNICA`, botón **"Comparar Top 2 sin cuota ($0)"**, botones **"+ Comparar"** / **"Solicitar"** y eventos GA4 (`card_highlight_compare`, `affiliate_click`).
+  - **Refuerzo de conversión y SEO en `/recursos` (`Exp #22`, `lib/recursos.ts`, `app/recursos/RecursosClient.tsx`, `app/recursos/page.tsx`)**:
+    - Añadida preselección automática desde hash (`#diagnostico-financiero-1a1`, `#kit-comprador-vivienda`, `#plantilla-finanzas-colombia`) o `?producto=...` para que los enlaces contextuales desde calculadoras y artículos seleccionen el producto exacto en el formulario.
+    - Agregada sección **"¿Por qué estas herramientas te ahorran tiempo y dinero desde el día 1?"** (3 pilares de confianza/garantía), ampliadas `RECURSOS_FAQS` de 3 a 6 objeciones frecuentes de compra e inyectado `FAQPage` en el JSON-LD de `app/recursos/page.tsx`.
+  - **Pruebas y validación**: añadida suite `__tests__/card-comparator.test.ts` (6 pruebas) y ampliada `__tests__/subscribers.test.ts`. Validado localmente con `npx tsc --noEmit`, `npm run lint` (`✔ No ESLint warnings or errors`), `npm run test` (8 archivos, 45/45 pruebas pasando) y `npm run build` (61/61 rutas compiladas y prerenderizadas sin errores).
+- **Archivos tocados**:
+  - `lib/cardComparatorHighlights.ts`, `lib/recursos.ts`
+  - `app/calculadoras/comparador-de-tarjetas/ClientPage.tsx`, `app/recursos/RecursosClient.tsx`, `app/recursos/page.tsx`
+  - `app/calculadoras/page.tsx`, `app/sitemap.ts`, `components/4x1000/Calculator.tsx`, `components/CommonComponents/CookieBanner.tsx`, `components/CommonComponents/Profitability/Profitability.tsx`, `components/nu/Table.tsx`, `components/MusicPlayer/MusicPlayer.tsx`
+  - `app/calculadoras/calculadora-de-ahorro/ClientPage.tsx`, `app/calculadoras/calculadora-de-credito/ClientPage.tsx`, `app/calculadoras/simulador-de-inversion/ClientPage.tsx`, `app/calculadoras/simulador-de-leasing-y-vivienda/ClientPage.tsx`
+  - `__tests__/card-comparator.test.ts`, `__tests__/subscribers.test.ts`, `MONETIZATION_LOG.md`
+- **Métrica esperada**: Mejor puntuación de accesibilidad y SEO en Lighthouse, mayor tasa de interacción en `comparador-de-tarjetas` (`card_highlight_compare` y `affiliate_click`), y mayor conversión de visita a solicitud (`service_inquiry`) en `/recursos`.
+- **Próximos pasos**: Activar Exp #9 / Exp #10 en cuanto Gerardo confirme tasas vigentes en Sanity `profitability`, comparta links de afiliado/referido y opcionalmente links de pago con tarjeta/PSE; de forma autónoma avanzar con Exp #23 (comparativa rápida CDT vs Cuenta Remunerada con datos reales y ampliación de pruebas E2E).
 
 ### 2026-11-28 — Experimento #19: Optimización `next/image` en Navbar, GraphicsTable, Tarjetas y Calculadoras y Experimento #20: Lead Magnet CDT vs. Cuenta Remunerada + Micro-barra Contextual en Artículos Largos
 - **Hipótesis**: Migrar la totalidad de los elementos `<img>` restantes a `next/image` (y `SanityImage` con loader CDN de Sanity en `comparador-de-tarjetas`) elimina las advertencias `no-img-element` / `jsx-a11y/alt-text`, estabiliza CLS y optimiza el peso de imágenes en WebP/AVIF; paralelamente, ofrecer un lead magnet específico de **CDT vs. Cuenta Remunerada** para `simulador-de-inversion`, `calculadora-de-ahorro` y artículos de inversión eleva la tasa de captura `lead_signup`, mientras que una micro-barra flotante no intrusiva en artículos largos (`>= 3` secciones) incrementa los clics hacia las calculadoras antes del rebote.

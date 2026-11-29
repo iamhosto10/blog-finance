@@ -262,7 +262,10 @@ const Clientpage = () => {
         <div className="flex flex-col items-center py-4">
           <div className=" w-56">
             <input
-              type="string"
+              id="credito-monto"
+              type="text"
+              inputMode="numeric"
+              aria-label="Monto del crédito solicitado"
               value={inputs.amountRequested}
               onChange={(e) =>
                 handleChangeInput(e.target.value, "amountRequested")
@@ -293,6 +296,8 @@ const Clientpage = () => {
         <div className="flex flex-col md:flex-row justify-center items-center py-4 gap-5">
           <div className="relative w-56">
             <select
+              id="credito-plazo"
+              aria-label="Plazo del crédito en meses"
               className="
           appearance-none w-full px-4 py-3 
           bg-primary-foreground text-tertiary 
@@ -304,7 +309,7 @@ const Clientpage = () => {
               value={inputs.months}
             >
               <option value="">Selecciona una opción</option>
-              {Array.from({ length: 71 }, (_, i) => i + 2).map((ele, i) => (
+              {Array.from({ length: 71 }, (_, i) => i + 2).map((ele) => (
                 <option value={ele} key={ele}>
                   {ele} meses
                 </option>
@@ -330,6 +335,10 @@ const Clientpage = () => {
         <div className="flex flex-col items-center py-4">
           <div className=" w-56">
             <input
+              id="credito-tasa"
+              type="text"
+              inputMode="decimal"
+              aria-label="Tasa de interés efectiva anual"
               value={inputs.interest}
               onChange={(e) => handleChangeInput(e.target.value, "interest")}
               className="
@@ -358,6 +367,10 @@ const Clientpage = () => {
         <div className="flex flex-col items-center py-4">
           <div className=" w-56">
             <input
+              id="credito-seguro"
+              type="text"
+              inputMode="numeric"
+              aria-label="Valor mensual de seguro del crédito"
               value={inputs.insurance}
               onChange={(e) => handleChangeInput(e.target.value, "insurance")}
               className="
@@ -387,6 +400,9 @@ const Clientpage = () => {
           <div className="w-56 flex justify-center">
             <button
               type="button"
+              role="switch"
+              aria-checked={boolean}
+              aria-label="Alternar cuota fija"
               onClick={() => setboolean(!boolean)}
               className={`relative inline-flex h-8 w-14 items-center rounded-full transition-colors cursor-pointer ${
                 boolean ? "bg-primary-foreground" : "bg-gray-300"
