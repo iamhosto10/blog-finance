@@ -42,7 +42,7 @@ export default function CookieBanner() {
       try {
         const parsed = JSON.parse(cookie) as Consent;
         setConsent((c) => ({ ...c, ...parsed }));
-      } catch (e) {
+      } catch {
         // malformed cookie -> show banner
         setShow(true);
       }

@@ -64,14 +64,20 @@ const CalculatorNu = ({
   return (
     <div className="space-y-8">
       <div className="flex flex-col  gap-0.5 ">
-        <h3 className="text-sm text-secondary font-canva-sans font-bold">
+        <label
+          htmlFor="nu-initial-amount"
+          className="text-sm text-secondary font-canva-sans font-bold"
+        >
           Valor a invertir
-        </h3>
+        </label>
         <div className="group flex items-center gap-2 border-2 border-green-200 rounded-lg px-3 py-2 bg-background md:w-2/5  hover:border-green-500 focus-within:border-green-500">
-          <DollarSignIcon />
+          <DollarSignIcon aria-hidden="true" />
           {/* Campo de entrada */}
           <input
-            type="string"
+            id="nu-initial-amount"
+            type="text"
+            inputMode="numeric"
+            aria-label="Valor a invertir en pesos colombianos"
             value={initialAmount}
             onChange={(e) => handleChangeInitialAmount(e.target.value)}
             className="text-black font-bold w-5/6 outline-none"
@@ -80,12 +86,17 @@ const CalculatorNu = ({
       </div>
       {profitabilityNu && profitabilityNu?.length > 1 && (
         <div className="flex flex-col gap-0.5">
-          <h3 className="text-sm text-secondary font-canva-sans font-bold">
+          <label
+            htmlFor="nu-rate"
+            className="text-sm text-secondary font-canva-sans font-bold"
+          >
             Rentabilidad
-          </h3>
+          </label>
           <div className="group flex items-center gap-2 border-2 border-green-200 rounded-lg px-3 py-2 bg-background md:w-2/5  hover:border-green-500 focus-within:border-green-500">
             {/* Campo de entrada */}
             <select
+              id="nu-rate"
+              aria-label="Rentabilidad efectiva anual Nu"
               className="text-black font-bold outline-none w-full"
               onChange={handleChange}
             >
@@ -100,12 +111,18 @@ const CalculatorNu = ({
       )}
 
       <div className="flex flex-col gap-0.5">
-        <h3 className="text-sm text-secondary font-canva-sans font-bold">
+        <label
+          htmlFor="nu-days"
+          className="text-sm text-secondary font-canva-sans font-bold"
+        >
           Periodo (dias)
-        </h3>
+        </label>
         <div className="group flex items-center gap-2 border-2 border-green-200 rounded-lg px-3 py-2 bg-background md:w-2/5  hover:border-green-500 focus-within:border-green-500">
           <input
-            type="string"
+            id="nu-days"
+            type="text"
+            inputMode="numeric"
+            aria-label="Periodo en días"
             value={days}
             onChange={(e) => handleChangeDays(e.target.value)}
             className="text-black font-bold w-5/6 outline-none"

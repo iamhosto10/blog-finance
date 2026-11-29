@@ -3,15 +3,12 @@
 import { DollarSignIcon } from "lucide-react";
 import React, { Dispatch, SetStateAction, useState } from "react";
 import {
-  calculateDailyGrowth,
-  calculateFinalAmount,
   calculatefinalAmountLulo,
   convertNumbertoString,
   convertStringtoNumber,
   validarNumero,
 } from "@/lib/utils";
 import { Button } from "../../ui/button";
-import { DailyGrowth } from "@/lib/interface";
 import CalculatorResultCta from "@/components/CommonComponents/CalculatorResultCta";
 
 interface IProfitability {
@@ -33,7 +30,6 @@ const Profitability = ({
   selected,
   setSelected,
 }: IProfitability) => {
-  const [data, setData] = useState<DailyGrowth[]>([]);
   const [finalAmount, setFinalAmount] = useState<FinalAmount | null>({
     eaPercent: 0,
     i_mes: 0,
@@ -78,14 +74,20 @@ const Profitability = ({
   return (
     <div className="space-y-8">
       <div className="flex flex-col  gap-0.5 ">
-        <h3 className="text-sm text-secondary font-canva-sans font-bold">
+        <label
+          htmlFor="profitability-initial-amount"
+          className="text-sm text-secondary font-canva-sans font-bold"
+        >
           Valor a invertir
-        </h3>
+        </label>
         <div className="group flex items-center gap-2 border-2 border-green-200 rounded-lg px-3 py-2 bg-background md:w-2/5  hover:border-green-500 focus-within:border-green-500">
-          <DollarSignIcon />
+          <DollarSignIcon aria-hidden="true" />
           {/* Campo de entrada */}
           <input
-            type="string"
+            id="profitability-initial-amount"
+            type="text"
+            inputMode="numeric"
+            aria-label="Valor a invertir en pesos colombianos"
             value={initialAmount}
             onChange={(e) => handleChangeInitialAmount(e.target.value)}
             className="text-black font-bold w-5/6 outline-none"
@@ -94,12 +96,17 @@ const Profitability = ({
       </div>
       {profitability && profitability?.length > 1 && (
         <div className="flex flex-col gap-0.5">
-          <h3 className="text-sm text-secondary font-canva-sans font-bold">
+          <label
+            htmlFor="profitability-rate"
+            className="text-sm text-secondary font-canva-sans font-bold"
+          >
             Rentabilidad
-          </h3>
+          </label>
           <div className="group flex items-center gap-2 border-2 border-green-200 rounded-lg px-3 py-2 bg-background md:w-2/5  hover:border-green-500 focus-within:border-green-500">
             {/* Campo de entrada */}
             <select
+              id="profitability-rate"
+              aria-label="Rentabilidad efectiva anual"
               className="text-black font-bold outline-none w-full"
               onChange={handleChange}
             >
@@ -114,12 +121,18 @@ const Profitability = ({
       )}
 
       <div className="flex flex-col gap-0.5">
-        <h3 className="text-sm text-secondary font-canva-sans font-bold">
+        <label
+          htmlFor="profitability-months"
+          className="text-sm text-secondary font-canva-sans font-bold"
+        >
           Periodo (meses)
-        </h3>
+        </label>
         <div className="group flex items-center gap-2 border-2 border-green-200 rounded-lg px-3 py-2 bg-background md:w-2/5  hover:border-green-500 focus-within:border-green-500">
           <input
-            type="string"
+            id="profitability-months"
+            type="text"
+            inputMode="numeric"
+            aria-label="Periodo en meses"
             value={days}
             onChange={(e) => handleChangeDays(e.target.value)}
             className="text-black font-bold w-5/6 outline-none"

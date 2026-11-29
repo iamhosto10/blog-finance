@@ -1,12 +1,13 @@
 "use client";
 
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
   CalendarCheck,
   Check,
   CheckCircle2,
+  Clock,
   Copy,
   FileSpreadsheet,
   Home,
@@ -15,7 +16,9 @@ import {
 } from "lucide-react";
 import {
   type BrebPaymentInstructions,
+  findRecursoById,
   RECURSOS_CATALOG,
+  RECURSOS_FAQS,
   RecursoItem,
 } from "@/lib/recursos";
 import { trackEvent } from "@/lib/gtag";
@@ -31,21 +34,6 @@ function getProductIcon(id: string) {
       return <CalendarCheck className="size-7 text-secondary" />;
   }
 }
-
-const FAQS = [
-  {
-    q: "¿Cómo pago por Bre-B y recibo la plantilla o agendo el diagnóstico?",
-    a: "Al enviar tu solicitud te mostramos al instante los datos de transferencia por Bre-B (y te los enviamos a tu correo). Solo haces la transferencia sin costo desde cualquier banco o billetera en Colombia y respondes el correo con el comprobante para recibir entrega inmediata.",
-  },
-  {
-    q: "¿Las plantillas funcionan en Excel y Google Sheets?",
-    a: "Sí. Entregamos versión compatible con Microsoft Excel (.xlsx) y copia directa en Google Sheets para que puedas usarlas desde computador o celular.",
-  },
-  {
-    q: "¿Están adaptadas a las reglas financieras de Colombia?",
-    a: "Totalmente. Incluyen cálculos en pesos colombianos (COP), 4x1000, tasas Efectivas Anuales (EA), UVR, cesantías, primas y gastos notariales vigentes en Colombia.",
-  },
-];
 
 export default function RecursosClient() {
   const [selectedId, setSelectedId] = useState<string>(RECURSOS_CATALOG[0].id);
@@ -65,6 +53,18 @@ export default function RecursosClient() {
   } | null>(null);
   const [copiedKey, setCopiedKey] = useState(false);
   const formRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const paramId = params.get("producto");
+    const hashId = window.location.hash.replace(/^#/, "");
+    const match =
+      (paramId && findRecursoById(paramId)) ||
+      (hashId && findRecursoById(hashId));
+    if (match) {
+      setSelectedId(match.id);
+    }
+  }, []);
 
   const selectedProduct =
     RECURSOS_CATALOG.find((item) => item.id === selectedId) ?? RECURSOS_CATALOG[0];
@@ -208,6 +208,7 @@ export default function RecursosClient() {
             return (
               <article
                 key={item.id}
+                id={item.id}
                 className={`rounded-2xl bg-tertiary-foreground p-6 flex flex-col justify-between gap-6 border-2 transition-all ${
                   isSelected
                     ? "border-secondary shadow-xl"
@@ -278,6 +279,51 @@ export default function RecursosClient() {
               </article>
             );
           })}
+        </div>
+      </section>
+
+      {/* Garantía y pilares de valor */}
+      <section
+        aria-labelledby="valor-garantia-titulo"
+        className="rounded-3xl bg-tertiary-foreground/80 border border-secondary/15 p-6 md:p-8 flex flex-col gap-5"
+      >
+        <h2
+          id="valor-garantia-titulo"
+          className="font-agrandir font-bold text-xl md:text-2xl text-secondary"
+        >
+          ¿Por qué estas herramientas te ahorran tiempo y dinero desde el día 1?
+        </h2>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div className="rounded-2xl bg-background p-5 flex flex-col gap-2 border border-border">
+            <ShieldCheck className="size-6 text-secondary" />
+            <h3 className="font-agrandir font-bold text-base text-tertiary">
+              100% reglas de Colombia
+            </h3>
+            <p className="font-canva-sans text-sm text-tertiary/80 leading-relaxed">
+              Incluye tope UVT del 4x1000, retención en cuentas remuneradas, UVR, cesantías y
+              gastos de escrituración reales, sin plantillas adaptadas de EE. UU.
+            </p>
+          </div>
+          <div className="rounded-2xl bg-background p-5 flex flex-col gap-2 border border-border">
+            <Clock className="size-6 text-secondary" />
+            <h3 className="font-agrandir font-bold text-base text-tertiary">
+              Pago único y entrega el mismo día
+            </h3>
+            <p className="font-canva-sans text-sm text-tertiary/80 leading-relaxed">
+              Sin suscripciones ni renovaciones sorpresa. Pagas una sola vez por Bre-B y recibes
+              Excel + Google Sheets con actualizaciones incluidas.
+            </p>
+          </div>
+          <div className="rounded-2xl bg-background p-5 flex flex-col gap-2 border border-border">
+            <CheckCircle2 className="size-6 text-secondary" />
+            <h3 className="font-agrandir font-bold text-base text-tertiary">
+              Acompañamiento real por correo
+            </h3>
+            <p className="font-canva-sans text-sm text-tertiary/80 leading-relaxed">
+              Si te trabas configurando una tasa o escenario en la plantilla, nos respondes el
+              correo y te ayudamos a ajustarla a tu caso colombiano.
+            </p>
+          </div>
         </div>
       </section>
 
@@ -515,8 +561,8 @@ export default function RecursosClient() {
         >
           Preguntas frecuentes
         </h2>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          {FAQS.map((faq) => (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          {RECURSOS_FAQS.map((faq) => (
             <div key={faq.q} className="rounded-2xl bg-tertiary-foreground p-5 flex flex-col gap-2">
               <h3 className="font-agrandir font-bold text-base text-tertiary">{faq.q}</h3>
               <p className="font-canva-sans text-sm text-tertiary/85 leading-relaxed">{faq.a}</p>

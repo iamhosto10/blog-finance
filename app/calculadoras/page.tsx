@@ -1,4 +1,3 @@
-import CalculatorCard from "@/components/CommonComponents/Cards/CalculatorCard";
 import Simulators from "@/components/Simulators/Simulators";
 import React from "react";
 import type { Metadata } from "next";

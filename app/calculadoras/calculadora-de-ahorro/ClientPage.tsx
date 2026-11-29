@@ -28,11 +28,9 @@ import {
 } from "@/components/ui/table";
 import {
   calcSavingsSchedule,
-  calcularAmortizacionFrancesa,
   convertNumbertoString,
   convertStringtoNumber,
   formatCOP,
-  generarPlanPagos,
   validarNumero,
 } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -40,8 +38,6 @@ import {
   CalcResultTotales,
   Compounding,
   Frequency,
-  Payment,
-  Totales,
   YearRow,
 } from "@/lib/interface";
 import Link from "next/link";
@@ -297,7 +293,10 @@ const ClientPage = () => {
         <div className="flex flex-col items-center py-4">
           <div className=" w-56">
             <input
-              type="string"
+              id="ahorro-cantidad-inicial"
+              type="text"
+              inputMode="numeric"
+              aria-label="Cantidad inicial de ahorro"
               value={inputs.initialAmount}
               onChange={(e) =>
                 handleChangeInput(e.target.value, "initialAmount")
@@ -328,7 +327,10 @@ const ClientPage = () => {
         <div className="flex flex-col items-center py-4">
           <div className=" w-56">
             <input
-              type="string"
+              id="ahorro-anos"
+              type="text"
+              inputMode="numeric"
+              aria-label="Plazo en años"
               value={inputs.years}
               onChange={(e) => handleChangeInput(e.target.value, "years")}
               className="
@@ -357,6 +359,10 @@ const ClientPage = () => {
         <div className="flex flex-col items-center py-4">
           <div className=" w-56">
             <input
+              id="ahorro-tasa"
+              type="text"
+              inputMode="decimal"
+              aria-label="Tasa de interés anual"
               value={inputs.interest}
               onChange={(e) => handleChangeInput(e.target.value, "interest")}
               className="
@@ -385,6 +391,10 @@ const ClientPage = () => {
         <div className="flex flex-col items-center py-4">
           <div className=" w-56">
             <input
+              id="ahorro-contribuciones"
+              type="text"
+              inputMode="numeric"
+              aria-label="Contribuciones periódicas de ahorro"
               value={inputs.contributions}
               onChange={(e) =>
                 handleChangeInput(e.target.value, "contributions")
@@ -415,6 +425,8 @@ const ClientPage = () => {
         <div className="flex flex-col md:flex-row justify-center items-center py-4 gap-5">
           <div className="relative w-56">
             <select
+              id="ahorro-frecuencia"
+              aria-label="Frecuencia de contribuciones"
               className="
           appearance-none w-full px-4 py-3 
           bg-primary-foreground text-tertiary 
@@ -452,6 +464,8 @@ const ClientPage = () => {
         <div className="flex flex-col items-center py-4">
           <div className="relative w-56">
             <select
+              id="ahorro-capitalizacion"
+              aria-label="Frecuencia de interés compuesto"
               className="
           appearance-none w-full px-4 py-3 
           bg-primary-foreground text-tertiary 
