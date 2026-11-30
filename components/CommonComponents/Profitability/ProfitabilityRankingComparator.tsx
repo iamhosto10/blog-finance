@@ -86,7 +86,13 @@ export default function ProfitabilityRankingComparator({
           </h2>
           <p className="font-canva-sans text-sm text-tertiary/80">
             Compara los 7 bancos ordenados por ganancia neta real después de retención en la fuente
-            (7%) y opcionalmente 4x1000.
+            (7%) y opcionalmente 4x1000.{" "}
+            <a
+              href="#cdt-vs-cuenta-remunerada"
+              className="font-agrandir font-bold text-secondary hover:underline"
+            >
+              ¿Prefieres comparar vs. un CDT? Calcúlalo aquí ↓
+            </a>
           </p>
         </div>
 

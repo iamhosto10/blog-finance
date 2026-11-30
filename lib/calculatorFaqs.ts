@@ -26,6 +26,11 @@ export const CALCULATOR_FAQS: Record<NonBankCalculatorFaqKey, FaqEntry[]> = {
       description:
         "Por regla general solo puedes marcar una cuenta bancaria exenta del 4x1000 (hasta 350 UVT mensuales por titular según la Ley 2277). Por eso conviene revisar si los rendimientos de una cuenta nueva compensan el 0,4% del retiro.",
     },
+    {
+      title: "¿Qué conviene más en Colombia: un CDT o una Cuenta Remunerada?",
+      description:
+        "Depende de tu liquidez y del rendimiento neto después de impuestos: los CDTs en Colombia tienen retención en la fuente del 4% sobre intereses y amarran una tasa fija durante el plazo elegido, mientras que las cuentas remuneradas aplican 7% cuando el interés diario supera el umbral UVT vigente pero te dan disponibilidad inmediata 24/7.",
+    },
   ],
   "calculadora-de-credito": [
     {

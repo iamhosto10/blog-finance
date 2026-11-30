@@ -5,6 +5,7 @@ import B2bSponsorNotice from "@/components/CommonComponents/B2bSponsorNotice";
 import CalculatorResultCta from "@/components/CommonComponents/CalculatorResultCta";
 import CalculatorCard from "@/components/CommonComponents/Cards/CalculatorCard";
 import { FAQ } from "@/components/CommonComponents/FAQ/FAQ";
+import CdtVsAccountComparator from "@/components/CommonComponents/Profitability/CdtVsAccountComparator";
 import ProfitabilityRankingComparator from "@/components/CommonComponents/Profitability/ProfitabilityRankingComparator";
 import Tag from "@/components/CommonComponents/Tag";
 import { AFFILIATE_DISCLOSURE_TEXT } from "@/lib/affiliates";
@@ -91,6 +92,8 @@ const ClientPage = ({
           </div>
         ))}
       </div>
+
+      <CdtVsAccountComparator profitability={profitability} />
 
       <CalculatorResultCta calculatorId="rentabilidad" />
 
