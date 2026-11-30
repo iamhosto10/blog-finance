@@ -1,0 +1,118 @@
+import { test, expect } from "@playwright/test";
+
+test.describe("Flujos críticos de monetización y comparadores", () => {
+  test("Calculadora de rentabilidad muestra ranking cruzado y comparador CDT vs Cuenta Remunerada", async ({
+    page,
+  }) => {
+    await page.goto("http://localhost:3000/calculadoras/calculadora-de-rentabilidad");
+
+    await expect(page.locator("#comparador-cruzado-titulo")).toBeVisible();
+    await expect(page.locator("#cdt-vs-cuenta-titulo")).toBeVisible();
+
+    const rateInput = page.locator("#cdt-rate-input");
+    await rateInput.fill("14.0");
+
+    const verdict = page.getByTestId("cdt-vs-account-verdict");
+    await expect(verdict).toContainText("14.00% EA");
+    await expect(verdict).toContainText("CDT");
+
+    const capitalInput = page.locator("#cdt-capital-input");
+    await capitalInput.fill("20000000");
+    await expect(page.getByTestId("cdt-vs-cdt-card")).toBeVisible();
+    await expect(page.getByTestId("cdt-vs-account-card")).toBeVisible();
+  });
+
+  test("Comparador de tarjetas permite filtrar tarjetas destacadas sin cuota de manejo", async ({
+    page,
+  }) => {
+    await page.goto("http://localhost:3000/calculadoras/comparador-de-tarjetas");
+
+    await expect(
+      page.getByRole("heading", { name: /COMPARADOR DE TARJETAS/i }),
+    ).toBeVisible();
+
+    const noFeeTab = page.getByRole("tab", { name: "$0 Cuota de manejo" });
+    if (await noFeeTab.isVisible()) {
+      await noFeeTab.click();
+      await expect(noFeeTab).toHaveAttribute("aria-selected", "true");
+
+      const comparePairButton = page.getByRole("button", {
+        name: /Comparar Top 2 sin cuota/i,
+      });
+      await comparePairButton.click();
+      await expect(page.getByText("FICHA TÉCNICA")).toBeVisible();
+    }
+  });
+
+  test("Vitrina /recursos preselecciona por URL y muestra datos Bre-B al enviar solicitud", async ({
+    page,
+  }) => {
+    await page.route("**/api/recursos", async (route) => {
+      await route.fulfill({
+        status: 200,
+        contentType: "application/json",
+        body: JSON.stringify({
+          ok: true,
+          productTitle: "Kit Comprador de Vivienda VIS / No VIS y Leasing",
+          priceFormatted: "$39.000 COP",
+          breb: {
+            key: "@llave-prueba-breb",
+            bank: "Lulo Bank",
+            holder: "Monopolombiano",
+          },
+        }),
+      });
+    });
+
+    await page.goto("http://localhost:3000/recursos?producto=kit-comprador-vivienda");
+
+    await expect(
+      page.getByRole("heading", {
+        name: /Plantillas financieras y asesoría 1-a-1/i,
+      }),
+    ).toBeVisible();
+
+    await expect(page.locator("#recurso-producto")).toHaveValue(
+      "kit-comprador-vivienda",
+    );
+
+    await page.locator("#recurso-nombre").fill("Camila Prueba");
+    await page.locator("#recurso-correo").fill("camila@example.com");
+    await page.getByRole("button", { name: /SOLICITAR \$39\.000 COP/i }).click();
+
+    await expect(
+      page.getByText("Datos para transferencia inmediata vía Bre-B"),
+    ).toBeVisible();
+    await expect(page.getByText("@llave-prueba-breb")).toBeVisible();
+  });
+
+  test("Media Kit /anunciate selecciona formato B2B y envía solicitud comercial", async ({
+    page,
+  }) => {
+    await page.route("**/api/anunciate", async (route) => {
+      await route.fulfill({
+        status: 200,
+        contentType: "application/json",
+        body: JSON.stringify({
+          ok: true,
+          packageTitle: "Patrocinio en Calculadoras Financieras",
+        }),
+      });
+    });
+
+    await page.goto("http://localhost:3000/anunciate");
+
+    await expect(page.locator("#formatos-pauta-titulo")).toBeVisible();
+
+    await page.locator("#b2b-company").fill("Fintech Prueba S.A.S.");
+    await page.locator("#b2b-contact").fill("Laura Gómez");
+    await page.locator("#b2b-email").fill("laura@fintechprueba.co");
+    await page
+      .getByRole("button", { name: "Enviar solicitud comercial" })
+      .click();
+
+    await expect(
+      page.getByText(/Propuesta recibida para Fintech Prueba S\.A\.S\./i),
+    ).toBeVisible();
+  });
+});

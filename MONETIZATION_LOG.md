@@ -29,12 +29,30 @@
    - Confirmar y ajustar en Sanity Studio las tasas exactas vigentes de Nu, Lulo, Pibank, Global66, Bold, Rappi y Banco Popular, y poblar `applyUrl` en los 20 documentos `cards` o variables `NEXT_PUBLIC_AFFILIATE_*_URL`.
 2. **Exp #10 — Pasarela de pago automática con tarjeta/PSE en `/recursos` (complemento a Bre-B)**:
    - Activar links de pago de Wompi / Bold / Mercado Pago / Hotmart en `lib/recursos.ts` cuando Gerardo los comparta para complementar el cobro inmediato por Bre-B (`Lulo Bank`) ya activo.
-3. **Exp #23 — Hub `/guias` unificado o comparador de CDTs vs Cuentas Remuneradas con datos reales + Pruebas E2E en flujos críticos**:
-   - Evaluar página comparativa interactiva dedicada o sección de cálculo rápido CDT vs Cuenta Remunerada y ampliar cobertura E2E en Playwright para `/recursos` y `comparador-de-tarjetas`.
+3. **Exp #25 — Hub editorial `/guias` unificado o calculador rápido de impacto de retención/4x1000 en salario e inversión**:
+   - Evaluar un hub `/guias` que agrupe los artículos clave y las 15 calculadoras por meta financiera (ahorrar, salir de deudas, vivienda, impuestos) para reforzar el SEO temático y los embudos hacia `/recursos`.
 
 ---
 
 ## Registro de Experimentos Ejecutados
+
+### 2026-11-30 — Experimento #23: Comparador Interactivo CDT vs. Cuenta Remunerada con datos de Sanity y Experimento #24: Cobertura E2E en Playwright para flujos de monetización
+- **Hipótesis**: Incorporar un comparador interactivo **CDT vs. Cuenta Remunerada** directamente en `/calculadoras/calculadora-de-rentabilidad` (considerando retención en la fuente del 4% en CDTs vs. 7% en cuentas remuneradas, 4x1000 independiente y cálculo exacto de la tasa CDT de equilibrio) resuelve la duda #1 de los ahorradores colombianos y canaliza tráfico desde `simulador-de-inversion` hacia cuentas afiliadas y `/recursos`; paralelamente, ampliar las pruebas E2E en Playwright (`tests/flujos-monetizacion.spec.ts`) protege los embudos críticos (`/recursos`, `/anunciate`, `comparador-de-tarjetas` y `calculadora-de-rentabilidad`) contra regresiones antes de cada despliegue.
+- **Cambios realizados**:
+  - **Motor y comparador CDT vs. Cuenta Remunerada (`lib/cdtVsAccount.ts`, `components/CommonComponents/Profitability/CdtVsAccountComparator.tsx`)**:
+    - Creado `compareCdtVsAccount` para enfrentar la cuenta remunerada seleccionada desde Sanity (`Nu`, `Lulo`, `Pibank`, `Bold`, `Global66`, `Rappi`, `Popular`, preseleccionando el #1 vigente) contra un CDT en Colombia (tasa EA editable y presets `9.0%`–`12.5%`), descontando `7%` de retención (sobre umbral diario UVT) vs. `4%` en CDT, toggles independientes de `4x1000` (`0,4%`), veredicto neto en COP y **tasa CDT de equilibrio (`breakevenCdtEaPercent`)**.
+    - Integrado `#cdt-vs-cuenta-remunerada` en `app/calculadoras/calculadora-de-rentabilidad/ClientPage.tsx` con enlace directo desde `ProfitabilityRankingComparator.tsx` y tarjeta de enlace cruzado en `app/calculadoras/simulador-de-inversion/ClientPage.tsx`.
+    - Añadida pregunta frecuente sobre CDT (4%) vs. Cuenta Remunerada (7%) en `lib/calculatorFaqs.ts` para reforzar `<FAQ />` y `FAQPage` JSON-LD en `/calculadoras/calculadora-de-rentabilidad`.
+  - **Cobertura E2E en Playwright (`tests/flujos-monetizacion.spec.ts`)**:
+    - Añadidas 4 pruebas E2E ejecutadas por CI en Chromium, Firefox y WebKit: interacción del ranking cruzado y comparador CDT vs. Cuenta en `/calculadoras/calculadora-de-rentabilidad`, filtro `$0 Cuota de manejo` y comparación en `/calculadoras/comparador-de-tarjetas`, preselección `?producto=kit-comprador-vivienda` y envío simulado con datos Bre-B en `/recursos`, y cotización B2B en `/anunciate`.
+  - **Pruebas y validación**: añadida suite `__tests__/cdt-vs-account.test.ts` (4 pruebas). Validado localmente con `npx tsc --noEmit`, `npm run lint` (`✔ No ESLint warnings or errors`), `npm run test` (9 archivos, 49/49 pruebas pasando) y `npm run build` (61/61 páginas compiladas y prerenderizadas sin errores).
+- **Archivos tocados**:
+  - `lib/cdtVsAccount.ts`, `lib/calculatorFaqs.ts`
+  - `components/CommonComponents/Profitability/CdtVsAccountComparator.tsx`, `components/CommonComponents/Profitability/ProfitabilityRankingComparator.tsx`
+  - `app/calculadoras/calculadora-de-rentabilidad/ClientPage.tsx`, `app/calculadoras/simulador-de-inversion/ClientPage.tsx`
+  - `__tests__/cdt-vs-account.test.ts`, `tests/flujos-monetizacion.spec.ts`, `MONETIZATION_LOG.md`
+- **Métrica esperada**: Mayor tiempo en página y clics `cdt_vs_account_interact` / `affiliate_click` / `product_cta_click` en `calculadora-de-rentabilidad`, flujo adicional desde `simulador-de-inversion`, y detección automática de regresiones en CI sobre los 4 flujos clave de monetización.
+- **Próximos pasos**: Activar Exp #9 / Exp #10 en cuanto Gerardo confirme tasas vigentes en Sanity `profitability`, comparta links de afiliado/referido y opcionalmente links de pago con tarjeta/PSE; de forma autónoma evaluar Exp #25 (hub `/guias` por meta financiera).
 
 ### 2026-11-29 — Experimento #21: Cero advertencias de ESLint + Accesibilidad en formularios de calculadoras y Experimento #22: Tarjetas destacadas ($0 cuota de manejo) en Comparador + Prueba de valor, FAQPage y preselección en `/recursos`
 - **Hipótesis**: Llevar `npm run lint` a `0` advertencias y corregir los inputs/selects sin `label` o `aria-label` (y con `type="string"` no estándar) mejora la accesibilidad en lector de pantalla/teclado móvil y la puntuación de Lighthouse; paralelamente, mostrar de entrada una vitrina interactiva de **tarjetas destacadas ($0 cuota de manejo, cashback/millas y mejor puntaje)** con comparativa pre-cargada y comparación en 1 clic reduce la fricción del `comparador-de-tarjetas`, mientras que añadir pilares de valor/garantía, `FAQPage` JSON-LD (6 preguntas) y preselección por URL (`#id` / `?producto=`) en `/recursos` incrementa la conversión hacia solicitud de pago por Bre-B.

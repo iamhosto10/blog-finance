@@ -592,6 +592,22 @@ const ClientPage = () => {
           <div className="flex flex-col items-center py-6 px-5 lg:px-14 gap-10"></div>
         )}
       </div>
+      <aside className="rounded-2xl border border-secondary/20 bg-primary-foreground p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="space-y-1">
+          <p className="font-agrandir font-bold text-base lg:text-lg text-secondary">
+            ¿Dudas entre un CDT tradicional o una Cuenta Remunerada en Colombia?
+          </p>
+          <p className="font-canva-sans text-sm text-tertiary/85">
+            Compara tasas EA reales de Nu, Lulo, Pibank, Bold y Global66 frente a un CDT con retención del 4% vs. 7% y 4x1000.
+          </p>
+        </div>
+        <Link
+          href="/calculadoras/calculadora-de-rentabilidad#cdt-vs-cuenta-remunerada"
+          className="inline-flex items-center justify-center rounded-xl bg-secondary px-4 py-2.5 text-sm font-agrandir font-bold text-white hover:bg-secondary/90 shrink-0"
+        >
+          Comparar CDT vs. Cuenta
+        </Link>
+      </aside>
       <FAQ data={CALCULATOR_FAQS["simulador-de-inversion"]} />
     </div>
   );
