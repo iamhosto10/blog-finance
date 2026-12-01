@@ -86,6 +86,9 @@ const Footer = () => {
             >
               Términos y Condiciones
             </Link>
+            <Link href="/guias" className="font-agrandir font-bold">
+              Guías por meta
+            </Link>
             <Link href="/recursos" className="font-agrandir font-bold">
               Recursos PRO
             </Link>

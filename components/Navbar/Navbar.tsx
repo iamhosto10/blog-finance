@@ -12,6 +12,10 @@ const menuItems = [
     href: "/finanzas-personales",
     subCategories: [
       {
+        label: "Guías por meta financiera",
+        href: "/guias",
+      },
+      {
         label: "Ahorro y presupuesto",
         href: "/finanzas-personales/ahorro-y-presupuesto",
       },

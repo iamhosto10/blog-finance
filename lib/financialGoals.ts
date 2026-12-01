@@ -1,0 +1,347 @@
+import {
+  selectArticlesByKeywords,
+  type CalculatorSlug,
+  type GuideCategoryLink,
+  type ResolvedGuideArticle,
+} from "@/lib/calculatorGuides";
+import type { Blog } from "@/lib/interface";
+import type { CalculatorCtaId } from "@/lib/leadMagnets";
+import type { FaqEntry } from "@/lib/structuredData";
+
+export type FinancialGoalId =
+  | "ahorro-rentabilidad"
+  | "deudas-tarjetas"
+  | "comprar-vivienda"
+  | "impuestos-divisas";
+
+export type FinancialGoalFilter = "all" | FinancialGoalId;
+
+export interface GoalCalculatorLink {
+  slug: CalculatorSlug;
+  label: string;
+  href: string;
+  summary: string;
+  isFeatured?: boolean;
+}
+
+export interface FinancialGoalDefinition {
+  id: FinancialGoalId;
+  shortLabel: string;
+  badge: string;
+  title: string;
+  description: string;
+  leadMagnetCtaId: CalculatorCtaId;
+  proHighlightTitle: string;
+  proHighlightHref: string;
+  proHighlightLabel: string;
+  calculators: GoalCalculatorLink[];
+  subcategories: GuideCategoryLink[];
+  keywords: string[];
+}
+
+export interface ResolvedFinancialGoal extends FinancialGoalDefinition {
+  articles: ResolvedGuideArticle[];
+}
+
+export const FINANCIAL_GOALS: FinancialGoalDefinition[] = [
+  {
+    id: "ahorro-rentabilidad",
+    shortLabel: "Ahorro y Rentabilidad",
+    badge: "Meta 1 · Haz rendir tu dinero",
+    title: "Ahorrar, elegir cuenta remunerada o invertir en CDT",
+    description:
+      "Compara cuánto pagan hoy Nu, Lulo, Pibank, Bold, Global66, RappiPay y Banco Popular tras retención del 7% y 4x1000, y decide frente a un CDT tradicional.",
+    leadMagnetCtaId: "rentabilidad",
+    proHighlightTitle: "Plantilla Maestra de Finanzas Personales",
+    proHighlightHref: "/recursos#plantilla-finanzas-colombia",
+    proHighlightLabel: "Controla cajitas, CDTs y 4x1000 ($39.000 COP)",
+    calculators: [
+      {
+        slug: "calculadora-de-rentabilidad",
+        label: "Comparador de Rentabilidad + CDT vs. Cuenta",
+        href: "/calculadoras/calculadora-de-rentabilidad",
+        summary: "Ranking neto actualizado con tasas de Sanity, retención y 4x1000.",
+        isFeatured: true,
+      },
+      {
+        slug: "calculadora-de-ahorro",
+        label: "Calculadora de Ahorro",
+        href: "/calculadoras/calculadora-de-ahorro",
+        summary: "Proyecta tu meta mensual o quincenal con interés compuesto.",
+        isFeatured: true,
+      },
+      {
+        slug: "simulador-de-inversion",
+        label: "Simulador de Inversión",
+        href: "/calculadoras/simulador-de-inversion",
+        summary: "Calcula el crecimiento de tu capital a mediano y largo plazo.",
+      },
+      {
+        slug: "nu",
+        label: "Simulador Nu Colombia",
+        href: "/calculadoras/nu",
+        summary: "Calcula rendimientos diarios en cajitas Nu.",
+      },
+      {
+        slug: "lulo",
+        label: "Simulador Lulo Bank",
+        href: "/calculadoras/lulo",
+        summary: "Proyecta bolsillos Lulo con retención en la fuente.",
+      },
+      {
+        slug: "pibank",
+        label: "Simulador Pibank",
+        href: "/calculadoras/pibank",
+        summary: "Estima intereses reales en cuenta de alto rendimiento.",
+      },
+      {
+        slug: "bold",
+        label: "Simulador Bold",
+        href: "/calculadoras/bold",
+        summary: "Calcula ganancias en bolsillos digitales Bold.",
+      },
+      {
+        slug: "global66",
+        label: "Simulador Global66",
+        href: "/calculadoras/global66",
+        summary: "Revisa rendimientos en cuenta remunerada Global66.",
+      },
+      {
+        slug: "rappi",
+        label: "Simulador RappiPay",
+        href: "/calculadoras/rappi",
+        summary: "Proyecta tus bóvedas en RappiPay.",
+      },
+      {
+        slug: "popular",
+        label: "Simulador Banco Popular",
+        href: "/calculadoras/popular",
+        summary: "Compara ahorro tradicional frente a neobancos.",
+      },
+    ],
+    subcategories: [
+      {
+        label: "Bancos en Colombia",
+        href: "/economia-hoy/bancos-en-colombia",
+        description: "Cambios de tasas EA, cajitas y condiciones vigentes.",
+      },
+      {
+        label: "Ahorro y presupuesto",
+        href: "/finanzas-personales/ahorro-y-presupuesto",
+        description: "Fondo de emergencia, regla 50/30/20 y hábitos de ahorro.",
+      },
+      {
+        label: "Inversión",
+        href: "/finanzas-personales/inversion",
+        description: "CDTs, ETFs y estrategias para multiplicar patrimonio.",
+      },
+    ],
+    keywords: [
+      "rentabilidad",
+      "nu",
+      "lulo",
+      "pibank",
+      "bold",
+      "global66",
+      "cdt",
+      "ahorro",
+      "inversion",
+      "tasa",
+    ],
+  },
+  {
+    id: "deudas-tarjetas",
+    shortLabel: "Deudas y Tarjetas",
+    badge: "Meta 2 · Paga menos intereses",
+    title: "Elegir tarjeta sin cuota de manejo y salir de deudas",
+    description:
+      "Compara 20 tarjetas de crédito y débito en Colombia, evita cuotas de manejo ocultas y arma un plan de abonos a capital o compra de cartera.",
+    leadMagnetCtaId: "comparador-tarjetas",
+    proHighlightTitle: "Diagnóstico Financiero 1-a-1 (60 min)",
+    proHighlightHref: "/recursos#diagnostico-financiero-1a1",
+    proHighlightLabel: "Audita tus tarjetas y créditos ($110.000 COP)",
+    calculators: [
+      {
+        slug: "comparador-de-tarjetas",
+        label: "Comparador de 20 Tarjetas",
+        href: "/calculadoras/comparador-de-tarjetas",
+        summary: "Filtra por $0 cuota de manejo, cashback/millas y mejor puntaje.",
+        isFeatured: true,
+      },
+      {
+        slug: "calculadora-de-credito",
+        label: "Calculadora de Crédito y Cuotas",
+        href: "/calculadoras/calculadora-de-credito",
+        summary: "Simula cuotas, intereses totales y ahorro con abonos extra.",
+        isFeatured: true,
+      },
+    ],
+    subcategories: [
+      {
+        label: "Deudas y créditos",
+        href: "/finanzas-personales/deudas-y-creditos",
+        description: "Métodos avalancha y bola de nieve, compra de cartera y usura.",
+      },
+      {
+        label: "Historial crediticio",
+        href: "/tips-financieros/historial-crediticio",
+        description: "Mejora tu puntaje en Datacrédito y maneja fechas de corte.",
+      },
+    ],
+    keywords: [
+      "tarjeta",
+      "credito",
+      "deuda",
+      "cuota de manejo",
+      "datacredito",
+      "cashback",
+      "cartera",
+      "usura",
+      "prestamo",
+    ],
+  },
+  {
+    id: "comprar-vivienda",
+    shortLabel: "Comprar Vivienda",
+    badge: "Meta 3 · Compra casa sin errores",
+    title: "Comparar crédito hipotecario, UVR y leasing habitacional",
+    description:
+      "Calcula tu cuota mensual, revisa la diferencia real entre crédito en pesos, UVR y leasing VIS/No VIS, y ten listos los gastos de escrituración.",
+    leadMagnetCtaId: "leasing-vivienda",
+    proHighlightTitle: "Kit Comprador de Vivienda VIS / No VIS",
+    proHighlightHref: "/recursos#kit-comprador-vivienda",
+    proHighlightLabel: "Excel Pesos vs UVR vs Leasing ($39.000 COP)",
+    calculators: [
+      {
+        slug: "simulador-de-leasing-y-vivienda",
+        label: "Simulador de Leasing y Vivienda",
+        href: "/calculadoras/simulador-de-leasing-y-vivienda",
+        summary: "Estima cuotas, plazo, intereses y porcentaje financiado en Colombia.",
+        isFeatured: true,
+      },
+    ],
+    subcategories: [
+      {
+        label: "Comprar vivienda",
+        href: "/finanzas-personales/comprar-vivienda",
+        description: "Subsidios, cesantías, FNA, gastos notariales y leasing.",
+      },
+      {
+        label: "Tasas de interés",
+        href: "/economia-hoy/tasas-de-interes",
+        description: "Impacto de las decisiones del Banco de la República en créditos.",
+      },
+    ],
+    keywords: [
+      "vivienda",
+      "leasing",
+      "hipoteca",
+      "vis",
+      "uvr",
+      "casa",
+      "apartamento",
+      "subsidio",
+      "cesantias",
+    ],
+  },
+  {
+    id: "impuestos-divisas",
+    shortLabel: "Impuestos y Dólar",
+    badge: "Meta 4 · Protege tu flujo neto",
+    title: "Optimizar el 4x1000, impuestos y pagos en dólares (TRM)",
+    description:
+      "Evita descuentos innecesarios por GMF (4x1000), aprovecha el tope exento de 350 UVT y calcula pagos, viajes o remesas en dólares sin sobrecostos.",
+    leadMagnetCtaId: "4x1000",
+    proHighlightTitle: "Plantilla Maestra con Control 4x1000",
+    proHighlightHref: "/recursos#plantilla-finanzas-colombia",
+    proHighlightLabel: "Controla tope UVT y cuentas ($39.000 COP)",
+    calculators: [
+      {
+        slug: "4x1000",
+        label: "Calculadora 4x1000 (GMF)",
+        href: "/calculadoras/4x1000",
+        summary: "Calcula el descuento exacto del 0,4% y planea tu cuenta exenta.",
+        isFeatured: true,
+      },
+      {
+        slug: "conversor-dolares",
+        label: "Conversor de Dólares (TRM)",
+        href: "/calculadoras/conversor-dolares",
+        summary: "Convierte USD a COP al instante con la tasa de referencia.",
+        isFeatured: true,
+      },
+    ],
+    subcategories: [
+      {
+        label: "Impuestos en Colombia",
+        href: "/economia-hoy/impuestos",
+        description: "4x1000, retención en la fuente y declaración de renta.",
+      },
+      {
+        label: "Dinero en el extranjero",
+        href: "/tips-financieros/manejo-de-dinero-en-el-extranjero",
+        description: "TRM, tarjetas en viajes, remesas y cuentas en USD.",
+      },
+    ],
+    keywords: [
+      "4x1000",
+      "gmf",
+      "impuesto",
+      "dian",
+      "uvt",
+      "retencion",
+      "dolar",
+      "trm",
+      "divisa",
+      "extranjero",
+    ],
+  },
+];
+
+export const GUIAS_FAQS: FaqEntry[] = [
+  {
+    title: "¿Por dónde empiezo si quiero organizar mis finanzas en Colombia?",
+    description:
+      "Comienza por revisar dónde guardas tu liquidez en el Comparador de Rentabilidad, marca tu cuenta principal como exenta del 4x1000 y descarga nuestra plantilla gratuita 50/30/20 para mapear ingresos, deudas y ahorro.",
+  },
+  {
+    title: "¿Cómo sé si me conviene más una cuenta remunerada o un CDT?",
+    description:
+      "Si necesitas disponibilidad inmediata (fondo de emergencia), una cuenta remunerada suele ser mejor; si no tocarás el dinero por 6 a 12 meses, compara ambos netos tras retención en la fuente (7% en cuentas vs. 4% en CDT) en nuestro comparador CDT vs. Cuenta.",
+  },
+  {
+    title: "¿Las 15 calculadoras y las guías del hub son gratuitas?",
+    description:
+      "Sí. Todas las calculadoras, comparadores y artículos educativos de Monopolombiano son 100% gratuitos. Adicionalmente, en /recursos ofrecemos plantillas PRO en Excel/Google Sheets y diagnóstico financiero 1-a-1 opcional.",
+  },
+  {
+    title: "¿Cuándo vale la pena reservar un Diagnóstico Financiero 1-a-1?",
+    description:
+      "Cuando tienes varias deudas o tarjetas activas, dudas entre crédito hipotecario y leasing, o quieres estructurar tu flujo mensual, impuestos y cuentas de ahorro en una sola hoja de ruta a 90 días.",
+  },
+];
+
+export function normalizeGoalFilter(raw?: string | null): FinancialGoalFilter {
+  if (!raw) return "all";
+  const cleaned = raw.trim().toLowerCase();
+  const match = FINANCIAL_GOALS.find((goal) => goal.id === cleaned);
+  return match ? match.id : "all";
+}
+
+export function filterFinancialGoals(
+  goals: ResolvedFinancialGoal[],
+  filter: FinancialGoalFilter,
+): ResolvedFinancialGoal[] {
+  if (filter === "all") return goals;
+  return goals.filter((goal) => goal.id === filter);
+}
+
+export function resolveFinancialGoalsHub(
+  blogs: Blog[] | null | undefined,
+  maxArticlesPerGoal = 3,
+): ResolvedFinancialGoal[] {
+  return FINANCIAL_GOALS.map((goal) => ({
+    ...goal,
+    articles: selectArticlesByKeywords(goal.keywords, blogs, maxArticlesPerGoal),
+  }));
+}

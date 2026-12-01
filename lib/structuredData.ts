@@ -86,6 +86,23 @@ export function buildArticleJsonLd(options: {
   };
 }
 
+function buildFaqPageNode(faqs?: FaqEntry[]): Record<string, unknown> | null {
+  const validFaqs = (faqs ?? []).filter((item) => item.title && item.description);
+  if (validFaqs.length === 0) return null;
+
+  return {
+    "@type": "FAQPage",
+    mainEntity: validFaqs.map((item) => ({
+      "@type": "Question",
+      name: item.title,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.description,
+      },
+    })),
+  };
+}
+
 export function buildCalculatorJsonLd(options: {
   name: string;
   description: string;
@@ -137,19 +154,9 @@ export function buildCalculatorJsonLd(options: {
     },
   ];
 
-  const validFaqs = (faqs ?? []).filter((item) => item.title && item.description);
-  if (validFaqs.length > 0) {
-    graph.push({
-      "@type": "FAQPage",
-      mainEntity: validFaqs.map((item) => ({
-        "@type": "Question",
-        name: item.title,
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: item.description,
-        },
-      })),
-    });
+  const faqNode = buildFaqPageNode(faqs);
+  if (faqNode) {
+    graph.push(faqNode);
   }
 
   for (const node of extraNodes ?? []) {
@@ -362,8 +369,9 @@ export function buildCollectionPageJsonLd(options: {
     path: string;
   };
   items?: CollectionItemEntry[];
+  faqs?: FaqEntry[];
 }) {
-  const { name, description, path, parent, items } = options;
+  const { name, description, path, parent, items, faqs } = options;
   const cleanPath = path.startsWith("/") ? path : `/${path}`;
   const pageUrl = `${SITE_URL}${cleanPath}`;
 
@@ -428,6 +436,11 @@ export function buildCollectionPageJsonLd(options: {
         ...(item.description ? { description: item.description } : {}),
       })),
     });
+  }
+
+  const faqNode = buildFaqPageNode(faqs);
+  if (faqNode) {
+    graph.push(faqNode);
   }
 
   return {

@@ -279,19 +279,20 @@ function resolveArticleSectionSlug(post: Blog): string | null {
 }
 
 /**
- * Selecciona hasta `maxArticles` artículos editoriales relevantes y enlaces de subcategoría
- * para reforzar el enlazado interno desde cada calculadora hacia el blog.
+ * Selecciona hasta `maxArticles` artículos editoriales relevantes ordenados por coincidencia
+ * de palabras clave y fecha de publicación.
  */
-export function resolveCalculatorGuides(
-  slug: CalculatorSlug,
+export function selectArticlesByKeywords(
+  keywords: string[],
   blogs: Blog[] | null | undefined,
   maxArticles = 3,
-): ResolvedCalculatorGuides {
-  const profile = CALCULATOR_GUIDE_PROFILES[slug];
+): ResolvedGuideArticle[] {
   const validBlogs = (blogs ?? []).filter((post) => {
     const section = resolveArticleSectionSlug(post);
     return Boolean(section && post.slug?.current);
   });
+
+  const normalizedKeywords = keywords.map(normalizeText);
 
   const scored = validBlogs.map((post, index) => {
     const title = formatArticleTitle(post);
@@ -303,8 +304,8 @@ export function resolveCalculatorGuides(
     );
 
     let score = 0;
-    for (const kw of profile.keywords) {
-      if (haystack.includes(normalizeText(kw))) {
+    for (const kw of normalizedKeywords) {
+      if (haystack.includes(kw)) {
         score += 1;
       }
     }
@@ -344,6 +345,21 @@ export function resolveCalculatorGuides(
     articles.push(item.article);
     if (articles.length >= maxArticles) break;
   }
+
+  return articles;
+}
+
+/**
+ * Selecciona hasta `maxArticles` artículos editoriales relevantes y enlaces de subcategoría
+ * para reforzar el enlazado interno desde cada calculadora hacia el blog.
+ */
+export function resolveCalculatorGuides(
+  slug: CalculatorSlug,
+  blogs: Blog[] | null | undefined,
+  maxArticles = 3,
+): ResolvedCalculatorGuides {
+  const profile = CALCULATOR_GUIDE_PROFILES[slug];
+  const articles = selectArticlesByKeywords(profile.keywords, blogs, maxArticles);
 
   return {
     sectionTitle: profile.sectionTitle,
