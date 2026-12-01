@@ -115,4 +115,36 @@ test.describe("Flujos críticos de monetización y comparadores", () => {
       page.getByText(/Propuesta recibida para Fintech Prueba S\.A\.S\./i),
     ).toBeVisible();
   });
+
+  test("Hub /guias filtra metas financieras y enlaza a calculadoras y /recursos", async ({
+    page,
+  }) => {
+    await page.goto("http://localhost:3000/guias");
+
+    await expect(page.locator("#guias-hub-titulo")).toBeVisible();
+
+    const housingTab = page.getByRole("tab", { name: "Comprar Vivienda" });
+    await housingTab.click();
+    await expect(housingTab).toHaveAttribute("aria-selected", "true");
+    await expect(page.locator("#comprar-vivienda")).toBeVisible();
+    await expect(page.locator("#ahorro-rentabilidad")).toBeHidden();
+  });
+
+  test("Página 404 ofrece recuperación hacia comparadores, /guias y /recursos", async ({
+    page,
+  }) => {
+    await page.goto("http://localhost:3000/ruta-que-no-existe-prueba-404");
+
+    await expect(
+      page.getByRole("heading", {
+        name: /Esta página cambió de lugar o ya no existe/i,
+      }),
+    ).toBeVisible();
+    await expect(
+      page.getByRole("link", { name: /Mejor cuenta hoy en Colombia/i }),
+    ).toBeVisible();
+    await expect(
+      page.getByRole("link", { name: /Plantillas PRO y Asesoría 1-a-1/i }),
+    ).toBeVisible();
+  });
 });

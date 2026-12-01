@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { ArrowRight, CreditCard, FileSpreadsheet, TrendingUp } from "lucide-react";
+import { ArrowRight, Compass, CreditCard, FileSpreadsheet, TrendingUp } from "lucide-react";
 import { trackEvent } from "@/lib/gtag";
 
 export default function HomeConversionBar() {
@@ -46,6 +46,20 @@ export default function HomeConversionBar() {
           >
             <CreditCard className="size-4" />
             Comparar 20 tarjetas
+          </Link>
+
+          <Link
+            href="/guias"
+            onClick={() =>
+              trackEvent("home_cta_click", {
+                target: "guias_por_meta",
+                location: "home_simulators_bar",
+              })
+            }
+            className="inline-flex items-center gap-1.5 rounded-xl border border-secondary/25 bg-white px-4 py-2.5 text-xs md:text-sm font-agrandir font-bold text-secondary hover:bg-secondary/5 transition-colors"
+          >
+            <Compass className="size-4" />
+            Guías por meta
           </Link>
 
           <Link

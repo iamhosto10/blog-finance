@@ -29,12 +29,30 @@
    - Confirmar y ajustar en Sanity Studio las tasas exactas vigentes de Nu, Lulo, Pibank, Global66, Bold, Rappi y Banco Popular, y poblar `applyUrl` en los 20 documentos `cards` o variables `NEXT_PUBLIC_AFFILIATE_*_URL`.
 2. **Exp #10 — Pasarela de pago automática con tarjeta/PSE en `/recursos` (complemento a Bre-B)**:
    - Activar links de pago de Wompi / Bold / Mercado Pago / Hotmart en `lib/recursos.ts` cuando Gerardo los comparta para complementar el cobro inmediato por Bre-B (`Lulo Bank`) ya activo.
-3. **Exp #25 — Hub editorial `/guias` unificado o calculador rápido de impacto de retención/4x1000 en salario e inversión**:
-   - Evaluar un hub `/guias` que agrupe los artículos clave y las 15 calculadoras por meta financiera (ahorrar, salir de deudas, vivienda, impuestos) para reforzar el SEO temático y los embudos hacia `/recursos`.
+3. **Exp #27 — Mini-simulador de impacto neto (retención + 4x1000) integrado en artículos y calculadoras de ahorro/inversión, y auditoría de enlaces internos desde Home hacia `/guias`**:
+   - Evaluar un bloque interactivo ligero dentro de artículos de tasas/ahorro y revisar métricas iniciales de `/guias` y recuperación `404`.
 
 ---
 
 ## Registro de Experimentos Ejecutados
+
+### 2026-12-01 — Experimento #25: Hub Editorial y de Herramientas por Meta Financiera (`/guias`) y Experimento #26: Página `404` Inteligente de Recuperación y Conversión
+- **Hipótesis**: Agrupar las 15 calculadoras, los artículos clave de Sanity, las plantillas gratuitas descargables y las ofertas de `/recursos` por **meta financiera real** (`Ahorro y Rentabilidad`, `Deudas y Tarjetas`, `Comprar Vivienda`, `Impuestos y Dólar`) en `/guias` reduce la fricción de descubrimiento frente a la taxonomía editorial tradicional y mejora el SEO temático; paralelamente, reemplazar el antiguo `404` vacío (`<h6>pagina no encntrada</h6>`) por una página de recuperación con accesos directos a `calculadora-de-rentabilidad`, `comparador-de-tarjetas`, `/guias` y `/recursos` evita rebotes inmediatos en URLs rotas o antiguas.
+- **Cambios realizados**:
+  - **Hub `/guias` organizado por meta financiera (`lib/financialGoals.ts`, `app/guias/page.tsx`, `app/guias/GuiasClient.tsx`)**:
+    - Definidas las 4 metas en `FINANCIAL_GOALS` cubriendo las 15/15 calculadoras sin duplicados ni omisiones, subcategorías clave, selección dinámica de artículos desde Sanity (reutilizando `selectArticlesByKeywords` extraído en `lib/calculatorGuides.ts`), descarga inline de lead magnet vía `<CalculatorResultCta />` (`/api/subscribe` + `/api/files/[slug]`) y enlace directo a `/recursos`.
+    - Añadido filtrado interactivo accesible (`role="tablist"` / `role="tab"`, soporte `?meta=` y `#hash`), sección visible de `<FAQ data={GUIAS_FAQS} />`, metadata SEO (`es_CO`, canonical `/guias`) y JSON-LD (`BreadcrumbList` + `CollectionPage` + `ItemList` + `FAQPage` mediante `buildCollectionPageJsonLd` ampliado en `lib/structuredData.ts`).
+    - Integrado `/guias` en `app/sitemap.ts`, `components/Footer/footer.tsx`, `components/Navbar/Navbar.tsx` y `components/Home/HomeConversionBar.tsx` con eventos GA4 (`guides_goal_filter`, `guides_calculator_click`, `guides_category_click`, `guides_article_click`, `product_cta_click`).
+  - **Página `404` de recuperación y conversión (`app/not-found.tsx`)**:
+    - Reemplazado el texto plano con error tipográfico por una vista de recuperación con tarjetas hacia `Mejor cuenta hoy` (`/calculadoras/calculadora-de-rentabilidad`), `Comparador de 20 tarjetas`, `/guias`, `/recursos`, `/calculadoras` y `/` con tracking GA4 `not_found_recovery_click`.
+  - **Pruebas y validación**: añadida suite `__tests__/financial-goals.test.ts` (3 pruebas) y ampliada `tests/flujos-monetizacion.spec.ts` (2 nuevas pruebas E2E para `/guias` y `404`). Validado localmente con `npx tsc --noEmit`, `npm run lint` (`✔ No ESLint warnings or errors`), `npm run test` (10 archivos, 52/52 pruebas pasando) y `npm run build` (62/62 páginas compiladas y prerenderizadas sin errores).
+- **Archivos tocados**:
+  - `lib/financialGoals.ts`, `lib/calculatorGuides.ts`, `lib/structuredData.ts`
+  - `app/guias/page.tsx`, `app/guias/GuiasClient.tsx`, `app/not-found.tsx`
+  - `app/sitemap.ts`, `components/Footer/footer.tsx`, `components/Navbar/Navbar.tsx`, `components/Home/HomeConversionBar.tsx`
+  - `__tests__/financial-goals.test.ts`, `tests/flujos-monetizacion.spec.ts`, `MONETIZATION_LOG.md`
+- **Métrica esperada**: Mayor páginas/sesión y clics desde exploración orgánica hacia las 15 calculadoras (`guides_calculator_click`), captación de leads desde `/guias`, y reducción de rebote en visitas `404` (`not_found_recovery_click`).
+- **Próximos pasos**: Activar Exp #9 / Exp #10 en cuanto Gerardo confirme tasas vigentes en Sanity `profitability`, comparta links de afiliado/referido y opcionalmente links de pago con tarjeta/PSE; de forma autónoma continuar con Exp #27 (mini-simulador de impacto neto retención/4x1000).
 
 ### 2026-11-30 — Experimento #23: Comparador Interactivo CDT vs. Cuenta Remunerada con datos de Sanity y Experimento #24: Cobertura E2E en Playwright para flujos de monetización
 - **Hipótesis**: Incorporar un comparador interactivo **CDT vs. Cuenta Remunerada** directamente en `/calculadoras/calculadora-de-rentabilidad` (considerando retención en la fuente del 4% en CDTs vs. 7% en cuentas remuneradas, 4x1000 independiente y cálculo exacto de la tasa CDT de equilibrio) resuelve la duda #1 de los ahorradores colombianos y canaliza tráfico desde `simulador-de-inversion` hacia cuentas afiliadas y `/recursos`; paralelamente, ampliar las pruebas E2E en Playwright (`tests/flujos-monetizacion.spec.ts`) protege los embudos críticos (`/recursos`, `/anunciate`, `comparador-de-tarjetas` y `calculadora-de-rentabilidad`) contra regresiones antes de cada despliegue.
