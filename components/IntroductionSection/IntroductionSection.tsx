@@ -1,4 +1,5 @@
 import FeatureCard from "../CommonComponents/FeatureCard/FeatureCard";
+import HomeGoalsStrip from "../Home/HomeGoalsStrip";
 import { Card, CardContent } from "../ui/card";
 
 const IntroductionSection = () => {
@@ -69,6 +70,7 @@ const IntroductionSection = () => {
               />
             </div>
           </div>
+          <HomeGoalsStrip />
         </CardContent>
       </Card>
     </div>

@@ -1,6 +1,7 @@
 import Simulators from "@/components/Simulators/Simulators";
 import React from "react";
 import type { Metadata } from "next";
+import Link from "next/link";
 import AdBanner from "@/components/CommonComponents/Adsense/AdBanner";
 import CalculatorCards from "@/components/CommonComponents/Cards/CalculatorCards";
 import JsonLd from "@/components/CommonComponents/JsonLd";
@@ -153,6 +154,28 @@ const Page = () => {
           calculadora de ahorro, inversión, intereses, 4x1000, dólar-peso, y
           mucho más.
         </p>
+        <div className="rounded-2xl border border-secondary/20 bg-primary-foreground px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <p className="font-canva-sans text-sm md:text-base text-tertiary">
+            <strong className="text-secondary font-agrandir">
+              ¿No sabes por cuál calculadora empezar?
+            </strong>{" "}
+            Explora nuestras 15 herramientas organizadas por meta financiera o accede a plantillas PRO en Excel y Sheets.
+          </p>
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
+            <Link
+              href="/guias"
+              className="rounded-xl bg-primary px-4 py-2 text-xs md:text-sm font-agrandir font-bold text-secondary hover:bg-primary/90 transition-colors"
+            >
+              Ver Guías por Meta
+            </Link>
+            <Link
+              href="/recursos"
+              className="rounded-xl bg-secondary px-4 py-2 text-xs md:text-sm font-agrandir font-bold text-white hover:bg-secondary/90 transition-colors"
+            >
+              Plantillas PRO
+            </Link>
+          </div>
+        </div>
         <CalculatorCards subcategories={subcategories} />
 
         <AdBanner
