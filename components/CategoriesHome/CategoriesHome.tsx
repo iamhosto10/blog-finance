@@ -23,6 +23,17 @@ const CategoriesHome = () => {
 
   return (
     <div className="reveal">
+      <h2 className="font-agrandir font-bold text-lg text-secondary">
+        GUÍAS POR META
+      </h2>
+      <ul className="space-y-2 mt-2 mb-5 pb-4 border-b border-secondary/15">
+        {renderLink("/guias", "Ver todas las guías por meta")}
+        {renderLink("/guias#ahorro-rentabilidad", "Ahorro y Rentabilidad")}
+        {renderLink("/guias#deudas-tarjetas", "Deudas y Tarjetas")}
+        {renderLink("/guias#comprar-vivienda", "Comprar Vivienda")}
+        {renderLink("/guias#impuestos-divisas", "Impuestos y Dólar")}
+      </ul>
+
       <h2
         className="font-agrandir font-bold text-lg"
       >

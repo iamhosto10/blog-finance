@@ -13,6 +13,8 @@ import AdBanner from "@/components/CommonComponents/Adsense/AdBanner";
 import AdInfeed from "@/components/CommonComponents/Adsense/AdInfeed";
 import ArticleConversionCta from "@/components/CommonComponents/ArticleConversionCta";
 import ArticleFloatingCalculatorBar from "@/components/CommonComponents/ArticleFloatingCalculatorBar";
+import NetYieldMiniSimulator from "@/components/CommonComponents/NetYieldMiniSimulator";
+import { shouldShowNetYieldMiniSimulator } from "@/lib/netYieldImpact";
 
 // wavesurfer.js solo se descarga en los artículos que tienen audio.
 const AudioPlayer = dynamic(
@@ -166,6 +168,12 @@ export default function BlogArticle({ post }: { post: Blog }) {
             </React.Fragment>
           ))}
       </div>
+      {shouldShowNetYieldMiniSimulator(data, "economia-hoy") && (
+        <NetYieldMiniSimulator
+          variant="article"
+          contextSlug={data?.slug?.current || "economia-hoy"}
+        />
+      )}
       <ArticleConversionCta post={data} sectionPath="economia-hoy" />
       <ArticleFloatingCalculatorBar post={data} sectionPath="economia-hoy" />
       {data?.relatedNews && (

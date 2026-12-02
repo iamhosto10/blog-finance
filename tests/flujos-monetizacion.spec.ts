@@ -147,4 +147,28 @@ test.describe("Flujos críticos de monetización y comparadores", () => {
       page.getByRole("link", { name: /Plantillas PRO y Asesoría 1-a-1/i }),
     ).toBeVisible();
   });
+
+  test("Home enlaza hacia /guias y calculadoras de ahorro/inversión integran mini-simulador de impacto neto", async ({
+    page,
+  }) => {
+    await page.goto("http://localhost:3000/");
+
+    const hubLink = page.getByRole("link", { name: /Ver hub \/guias/i });
+    await expect(hubLink).toBeVisible();
+    await expect(hubLink).toHaveAttribute("href", "/guias");
+
+    await page.goto("http://localhost:3000/calculadoras/calculadora-de-ahorro");
+    await expect(page.locator("#mini-simulador-impacto-titulo")).toBeVisible();
+
+    const gmfSwitch = page.getByRole("switch");
+    const initialNetText = await page
+      .getByTestId("net-impact-net-gain")
+      .textContent();
+    await gmfSwitch.click();
+    await expect(gmfSwitch).toHaveAttribute("aria-checked", "true");
+    const afterGmfText = await page
+      .getByTestId("net-impact-net-gain")
+      .textContent();
+    expect(afterGmfText).not.toBe(initialNetText);
+  });
 });

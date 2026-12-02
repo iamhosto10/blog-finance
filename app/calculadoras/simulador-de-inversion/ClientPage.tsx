@@ -38,6 +38,7 @@ import Link from "next/link";
 import Tag from "@/components/CommonComponents/Tag";
 import AdBanner from "@/components/CommonComponents/Adsense/AdBanner";
 import CalculatorResultCta from "@/components/CommonComponents/CalculatorResultCta";
+import NetYieldMiniSimulator from "@/components/CommonComponents/NetYieldMiniSimulator";
 import { FAQ } from "@/components/CommonComponents/FAQ/FAQ";
 import { CALCULATOR_FAQS } from "@/lib/calculatorFaqs";
 
@@ -592,6 +593,10 @@ const ClientPage = () => {
           <div className="flex flex-col items-center py-6 px-5 lg:px-14 gap-10"></div>
         )}
       </div>
+      <NetYieldMiniSimulator
+        variant="calculator"
+        contextSlug="simulador-de-inversion"
+      />
       <aside className="rounded-2xl border border-secondary/20 bg-primary-foreground p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="space-y-1">
           <p className="font-agrandir font-bold text-base lg:text-lg text-secondary">

@@ -29,12 +29,34 @@
    - Confirmar y ajustar en Sanity Studio las tasas exactas vigentes de Nu, Lulo, Pibank, Global66, Bold, Rappi y Banco Popular, y poblar `applyUrl` en los 20 documentos `cards` o variables `NEXT_PUBLIC_AFFILIATE_*_URL`.
 2. **Exp #10 — Pasarela de pago automática con tarjeta/PSE en `/recursos` (complemento a Bre-B)**:
    - Activar links de pago de Wompi / Bold / Mercado Pago / Hotmart en `lib/recursos.ts` cuando Gerardo los comparta para complementar el cobro inmediato por Bre-B (`Lulo Bank`) ya activo.
-3. **Exp #27 — Mini-simulador de impacto neto (retención + 4x1000) integrado en artículos y calculadoras de ahorro/inversión, y auditoría de enlaces internos desde Home hacia `/guias`**:
-   - Evaluar un bloque interactivo ligero dentro de artículos de tasas/ahorro y revisar métricas iniciales de `/guias` y recuperación `404`.
+3. **Exp #29 — Simulador de compra de cartera / ahorro en intereses en `calculadora-de-credito` y guía interactiva de cuota inicial + subsidio en `simulador-de-leasing-y-vivienda`**:
+   - Permitir comparar la tasa actual de tarjeta/crédito vs. una compra de cartera (cuánto se ahorra en intereses totales y meses) para canalizar leads hacia `plan-salida-deudas-y-tarjetas-colombia` y `/recursos#diagnostico-financiero-1a1`.
+4. **Exp #30 — Auditoría de enlaces internos desde artículos hacia `/guias` y `/anunciate` en el menú/footer móvil**:
+   - Revisar distribución de autoridad hacia `/guias` desde artículos y páginas de categoría, y evaluar un acceso visible en el bloque de calculadoras relacionadas.
 
 ---
 
 ## Registro de Experimentos Ejecutados
+
+### 2026-12-02 — Experimento #27: Mini-simulador interactivo de impacto neto (retención + 4x1000) en artículos y calculadoras de ahorro/inversión + Fix de capitalización y Experimento #28: Refuerzo de enlaces internos Home / `/calculadoras` → `/guias`
+- **Hipótesis**: Integrar un mini-simulador interactivo ligero de **impacto neto real (retención en la fuente 7% en cuentas sobre umbral UVT diario vs. 4% en CDT + 4x1000 del 0,4%)** dentro de artículos de ahorro, inversión, tasas e impuestos y en `calculadora-de-ahorro` / `simulador-de-inversion` convierte la lectura pasiva en interacción tangible y dirige usuarios hacia el comparador real y la plantilla PRO; además, corregir el selector de frecuencia de capitalización (`compounding`) en `calculadora-de-ahorro` protege la precisión del cálculo, y reforzar los enlaces internos desde Home (`IntroductionSection` + `CategoriesHome`) y `/calculadoras` hacia `/guias` acelera el descubrimiento de herramientas por meta financiera.
+- **Cambios realizados**:
+  - **Motor y mini-simulador de impacto neto (`lib/netYieldImpact.ts`, `components/CommonComponents/NetYieldMiniSimulator.tsx`)**:
+    - Creado `calculateNetYieldImpact` (consistente con `calculatefinalAmountLulo` y `lib/cdtVsAccount.ts`) para calcular interés bruto, retención (`7%` sobre umbral UVT diario en cuentas vs. `4%` en CDT), 4x1000 opcional (`0,4%`), ganancia neta real, **tasa neta efectiva (% EA)** y desgaste en puntos EA.
+    - Creado `shouldShowNetYieldMiniSimulator` para activar el bloque `#mini-simulador-impacto-neto` únicamente en artículos con temática `rentabilidad`, `inversion` o `impuestos` (antes de `#article-conversion-cta`, sin competir con AdSense), con presets de capital (`$2M`–`$25M`), tasa (`9%`–`12%`), plazo (`3`–`24` meses), switch accesible `role="switch"` de `4x1000`, CTAs hacia `/calculadoras/calculadora-de-rentabilidad#cdt-vs-cuenta-remunerada` y `/recursos#plantilla-finanzas-colombia`, y eventos GA4 (`net_impact_sim_interact`, `net_impact_cta_click`, `product_cta_click`).
+    - Integrado en `app/economia-hoy/[slug]/Clientpage.tsx`, `app/finanzas-personales/[slug]/Clientpage.tsx`, `app/tips-financieros/[slug]/Clientpage.tsx`, `app/calculadoras/calculadora-de-ahorro/ClientPage.tsx` (donde también se corrigió `handleChangeCompounding` que actualizaba `frecuency` en lugar de `compounding`) y `app/calculadoras/simulador-de-inversion/ClientPage.tsx`.
+  - **Auditoría y refuerzo de enlaces internos hacia `/guias` (`components/Home/HomeGoalsStrip.tsx`, `components/IntroductionSection/IntroductionSection.tsx`, `components/CategoriesHome/CategoriesHome.tsx`, `app/calculadoras/page.tsx`)**:
+    - Añadido `HomeGoalsStrip` en `IntroductionSection` con acceso directo a `/guias` y las 4 metas (`#ahorro-rentabilidad`, `#deudas-tarjetas`, `#comprar-vivienda`, `#impuestos-divisas`) con evento GA4 `home_guides_goal_click`.
+    - Añadida sección `"GUÍAS POR META"` en `CategoriesHome` (sidebar de Home) y banner de atajo hacia `/guias` y `/recursos` en `app/calculadoras/page.tsx`.
+  - **Pruebas y validación**: añadida suite `__tests__/net-yield-impact.test.ts` (5 pruebas) y ampliada `tests/flujos-monetizacion.spec.ts` (1 nueva prueba E2E para enlace Home → `/guias` y mini-simulador en `calculadora-de-ahorro`). Validado localmente con `npx tsc --noEmit`, `npm run lint` (`✔ No ESLint warnings or errors`), `npm run test` (11 archivos, 57/57 pruebas pasando) y `npm run build` (62/62 páginas compiladas y prerenderizadas sin errores).
+- **Archivos tocados**:
+  - `lib/netYieldImpact.ts`, `components/CommonComponents/NetYieldMiniSimulator.tsx`, `components/Home/HomeGoalsStrip.tsx`
+  - `app/economia-hoy/[slug]/Clientpage.tsx`, `app/finanzas-personales/[slug]/Clientpage.tsx`, `app/tips-financieros/[slug]/Clientpage.tsx`
+  - `app/calculadoras/calculadora-de-ahorro/ClientPage.tsx`, `app/calculadoras/simulador-de-inversion/ClientPage.tsx`, `app/calculadoras/page.tsx`
+  - `components/IntroductionSection/IntroductionSection.tsx`, `components/CategoriesHome/CategoriesHome.tsx`
+  - `__tests__/net-yield-impact.test.ts`, `tests/flujos-monetizacion.spec.ts`, `MONETIZATION_LOG.md`
+- **Métrica esperada**: Mayor interacción en artículos de ahorro/tasas/impuestos (`net_impact_sim_interact`), aumento de clics hacia `/calculadoras/calculadora-de-rentabilidad` y `/recursos#plantilla-finanzas-colombia` (`net_impact_cta_click`, `product_cta_click`), y mayor tráfico interno desde Home hacia `/guias` (`home_guides_goal_click`).
+- **Próximos pasos**: Activar Exp #9 / Exp #10 en cuanto Gerardo confirme tasas vigentes en Sanity `profitability`, comparta links de afiliado/referido y opcionalmente links de pago con tarjeta/PSE; de forma autónoma continuar con Exp #29 (simulador de compra de cartera en `calculadora-de-credito`).
 
 ### 2026-12-01 — Experimento #25: Hub Editorial y de Herramientas por Meta Financiera (`/guias`) y Experimento #26: Página `404` Inteligente de Recuperación y Conversión
 - **Hipótesis**: Agrupar las 15 calculadoras, los artículos clave de Sanity, las plantillas gratuitas descargables y las ofertas de `/recursos` por **meta financiera real** (`Ahorro y Rentabilidad`, `Deudas y Tarjetas`, `Comprar Vivienda`, `Impuestos y Dólar`) en `/guias` reduce la fricción de descubrimiento frente a la taxonomía editorial tradicional y mejora el SEO temático; paralelamente, reemplazar el antiguo `404` vacío (`<h6>pagina no encntrada</h6>`) por una página de recuperación con accesos directos a `calculadora-de-rentabilidad`, `comparador-de-tarjetas`, `/guias` y `/recursos` evita rebotes inmediatos en URLs rotas o antiguas.
