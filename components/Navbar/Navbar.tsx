@@ -134,6 +134,10 @@ const menuItems = [
         label: "Diagnóstico Financiero 1-a-1",
         href: "/recursos#solicitar-recurso",
       },
+      {
+        label: "Anúnciate / Media Kit",
+        href: "/anunciate",
+      },
     ],
   },
 ];

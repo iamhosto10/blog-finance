@@ -26,17 +26,33 @@ export default function CalculatorRelatedGuides({
       className={className}
     >
       <div className="rounded-2xl border border-secondary/15 bg-primary-foreground/60 p-5 md:p-7 space-y-5">
-        <div className="space-y-1">
-          <span className="inline-flex items-center gap-1.5 text-xs font-agrandir font-bold uppercase tracking-wide text-secondary">
-            <BookOpen className="size-3.5" />
-            Sigue aprendiendo en Monopolombiano
-          </span>
-          <h2 className="font-agrandir font-bold text-xl md:text-2xl text-secondary">
-            {guides.sectionTitle}
-          </h2>
-          <p className="font-canva-sans text-sm text-tertiary/85">
-            {guides.sectionSubtitle}
-          </p>
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+          <div className="space-y-1">
+            <span className="inline-flex items-center gap-1.5 text-xs font-agrandir font-bold uppercase tracking-wide text-secondary">
+              <BookOpen className="size-3.5" />
+              Sigue aprendiendo en Monopolombiano
+            </span>
+            <h2 className="font-agrandir font-bold text-xl md:text-2xl text-secondary">
+              {guides.sectionTitle}
+            </h2>
+            <p className="font-canva-sans text-sm text-tertiary/85">
+              {guides.sectionSubtitle}
+            </p>
+          </div>
+          <Link
+            href="/guias"
+            onClick={() =>
+              trackEvent("calculator_guide_click", {
+                calculator_slug: calculatorSlug,
+                target_type: "hub",
+                target_href: "/guias",
+              })
+            }
+            className="inline-flex items-center gap-1.5 rounded-xl border border-secondary/25 bg-white px-3.5 py-2 text-xs font-agrandir font-bold text-secondary hover:border-primary transition-colors shrink-0 self-start sm:self-auto"
+          >
+            Todas las guías por meta
+            <ArrowRight className="size-3.5" />
+          </Link>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">

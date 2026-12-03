@@ -171,4 +171,44 @@ test.describe("Flujos críticos de monetización y comparadores", () => {
       .textContent();
     expect(afterGmfText).not.toBe(initialNetText);
   });
+
+  test("Calculadora de crédito incluye simulador de compra de cartera y enlace a /guias", async ({
+    page,
+  }) => {
+    await page.goto("http://localhost:3000/calculadoras/calculadora-de-credito");
+
+    await expect(page.locator("#compra-cartera-titulo")).toBeVisible();
+    const verdict = page.getByTestId("debt-buyout-verdict");
+    await expect(verdict).toContainText("Ahorras");
+
+    await page
+      .getByRole("button", { name: /Consolidar deudas \(\$25M @ 25%\)/i })
+      .click();
+    await expect(page.getByTestId("debt-buyout-new-card")).toContainText("15.8% EA");
+
+    await expect(
+      page.getByRole("link", { name: /Todas las guías por meta/i }),
+    ).toHaveAttribute("href", "/guias");
+  });
+
+  test("Simulador de vivienda incluye guía de cuota inicial, subsidio y gastos de cierre", async ({
+    page,
+  }) => {
+    await page.goto(
+      "http://localhost:3000/calculadoras/simulador-de-leasing-y-vivienda",
+    );
+
+    await expect(page.locator("#cuota-inicial-titulo")).toBeVisible();
+    await expect(page.getByTestId("housing-planner-cash-needed")).toBeVisible();
+
+    const leasingTab = page.getByRole("tab", {
+      name: /Leasing Habitacional/i,
+    });
+    await leasingTab.click();
+    await expect(leasingTab).toHaveAttribute("aria-selected", "true");
+    await expect(page.getByTestId("housing-planner-loan")).toContainText("80%");
+    await expect(
+      page.getByRole("link", { name: /Ver Kit Comprador de Vivienda/i }),
+    ).toBeVisible();
+  });
 });

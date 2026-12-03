@@ -5,6 +5,7 @@ import Logo from "./Logo";
 import SocialIcon, { SocialNetwork } from "../SocialIcon";
 import Link from "next/link";
 import React, { useState } from "react";
+import { trackEvent } from "@/lib/gtag";
 
 type SubCategory = { label: string; href: string };
 
@@ -71,23 +72,32 @@ export default function MobileMenu({
                       {item.label}
                     </Link>
 
-                    {active ? (
-                      <ChevronDown onClick={() => setActiveMenu("")} />
-                    ) : (
-                      <ChevronRight onClick={() => setActiveMenu(item.label)} />
-                    )}
+                    <button
+                      type="button"
+                      aria-label={
+                        active
+                          ? `Contraer ${item.label}`
+                          : `Expandir ${item.label}`
+                      }
+                      aria-expanded={active}
+                      onClick={() => setActiveMenu(active ? "" : item.label)}
+                      className="p-1 -m-1 cursor-pointer"
+                    >
+                      {active ? <ChevronDown /> : <ChevronRight />}
+                    </button>
                   </li>
                   {active && (
-                    <ul>
+                    <ul className="pl-3 py-2 space-y-2">
                       {item.subCategories.map((sub, idx) => (
-                        <Link
-                          href={sub.href}
-                          onClick={() => setOpen(false)}
-                          className="w-full"
-                          key={idx}
-                        >
-                          <li> {sub.label}</li>
-                        </Link>
+                        <li key={idx}>
+                          <Link
+                            href={sub.href}
+                            onClick={() => setOpen(false)}
+                            className="block w-full py-1 text-sm text-tertiary hover:text-secondary"
+                          >
+                            {sub.label}
+                          </Link>
+                        </li>
                       ))}
                     </ul>
                   )}
@@ -95,6 +105,33 @@ export default function MobileMenu({
               );
             })}
           </ul>
+
+          <div className="mt-6 pt-4 border-t border-secondary/20 space-y-2.5">
+            <p className="text-xs font-agrandir font-bold uppercase tracking-wide text-secondary">
+              Accesos rápidos
+            </p>
+            <div className="flex flex-wrap gap-2">
+              {[
+                { label: "Guías por meta", href: "/guias" },
+                { label: "Recursos PRO", href: "/recursos" },
+                { label: "Anúnciate", href: "/anunciate" },
+              ].map((shortcut) => (
+                <Link
+                  key={shortcut.href}
+                  href={shortcut.href}
+                  onClick={() => {
+                    trackEvent("mobile_menu_quick_link", {
+                      target_href: shortcut.href,
+                    });
+                    setOpen(false);
+                  }}
+                  className="rounded-xl border border-secondary/20 bg-primary-foreground px-3 py-1.5 text-xs font-agrandir font-bold text-secondary hover:border-primary"
+                >
+                  {shortcut.label}
+                </Link>
+              ))}
+            </div>
+          </div>
 
           <div className="flex gap-4 mt-8">
             <div className="flex flex-wrap items-end justify-end gap-2 max-w-full bg-background rounded-b-4xl">

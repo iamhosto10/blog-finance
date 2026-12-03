@@ -1,0 +1,134 @@
+import { describe, expect, it } from "vitest";
+import {
+  calculateHousingClosingPlan,
+  simulateDebtBuyout,
+} from "../lib/creditAndHousingHelpers";
+
+describe("Simulador de compra de cartera (simulateDebtBuyout)", () => {
+  it("retorna null cuando el saldo o plazo son inválidos", () => {
+    expect(
+      simulateDebtBuyout({
+        saldoActualCop: 0,
+        tasaActualEaPercent: 28,
+        tasaNuevaEaPercent: 17,
+        plazoMeses: 24,
+      }),
+    ).toBeNull();
+
+    expect(
+      simulateDebtBuyout({
+        saldoActualCop: 8_000_000,
+        tasaActualEaPercent: 28,
+        tasaNuevaEaPercent: 17,
+        plazoMeses: 1,
+      }),
+    ).toBeNull();
+  });
+
+  it("calcula el ahorro en cuota, intereses y neto total al bajar tasa y cuota de manejo", () => {
+    const result = simulateDebtBuyout({
+      saldoActualCop: 8_000_000,
+      tasaActualEaPercent: 28.5,
+      tasaNuevaEaPercent: 16.9,
+      plazoMeses: 24,
+      costoMensualActualCop: 29_900,
+      costoMensualNuevoCop: 0,
+    });
+
+    expect(result).not.toBeNull();
+    expect(result!.convieneCompraCartera).toBe(true);
+    expect(result!.reduccionTasaPuntos).toBeCloseTo(11.6, 1);
+    expect(result!.ahorroMensualCuotaCop).toBeGreaterThan(60_000);
+    expect(result!.ahorroInteresesCop).toBeGreaterThan(800_000);
+    expect(result!.ahorroNetoTotalCop).toBeGreaterThan(
+      result!.ahorroInteresesCop,
+    );
+    expect(result!.porcentajeAhorroIntereses).toBeGreaterThan(35);
+  });
+
+  it("indica que no conviene cuando la nueva oferta tiene mayor costo total", () => {
+    const result = simulateDebtBuyout({
+      saldoActualCop: 5_000_000,
+      tasaActualEaPercent: 15,
+      tasaNuevaEaPercent: 14.5,
+      plazoMeses: 12,
+      costoMensualActualCop: 0,
+      costoMensualNuevoCop: 35_000,
+    });
+
+    expect(result).not.toBeNull();
+    expect(result!.convieneCompraCartera).toBe(false);
+    expect(result!.ahorroNetoTotalCop).toBeLessThan(0);
+  });
+});
+
+describe("Planificador de cuota inicial y vivienda (calculateHousingClosingPlan)", () => {
+  it("retorna null si los parámetros obligatorios son inválidos", () => {
+    expect(
+      calculateHousingClosingPlan({
+        valorViviendaCop: 0,
+        modalidad: "hipotecario",
+        cuotaInicialPorcentaje: 30,
+        tasaInteresAnualPercent: 11.5,
+        plazoAnios: 20,
+      }),
+    ).toBeNull();
+
+    expect(
+      calculateHousingClosingPlan({
+        valorViviendaCop: 200_000_000,
+        modalidad: "leasing",
+        cuotaInicialPorcentaje: 20,
+        tasaInteresAnualPercent: 11,
+        plazoAnios: 0,
+      }),
+    ).toBeNull();
+  });
+
+  it("calcula cuota inicial pendiente, gastos de cierre, financiación y meses de meta", () => {
+    const plan = calculateHousingClosingPlan({
+      valorViviendaCop: 200_000_000,
+      modalidad: "vis",
+      cuotaInicialPorcentaje: 30,
+      subsidioCop: 26_000_000,
+      cesantiasYAhorroCop: 14_000_000,
+      porcentajeGastosCierre: 2.5,
+      tasaInteresAnualPercent: 11.5,
+      plazoAnios: 20,
+      ahorroMensualCop: 2_000_000,
+    });
+
+    expect(plan).not.toBeNull();
+    expect(plan!.cuotaInicialTotalCop).toBe(60_000_000);
+    expect(plan!.cuotaInicialPendienteCop).toBe(20_000_000);
+    expect(plan!.gastosCierreEstimadosCop).toBe(5_000_000);
+    expect(plan!.efectivoTotalNecesarioCop).toBe(25_000_000);
+    expect(plan!.montoAFinanciarCop).toBe(140_000_000);
+    expect(plan!.porcentajeFinanciacion).toBeCloseTo(70, 1);
+    expect(plan!.cuotaMensualEstimadaCop).toBeGreaterThan(1_400_000);
+    expect(plan!.ingresoHogarRecomendadoCop).toBe(
+      Math.round(plan!.cuotaMensualEstimadaCop / 0.3),
+    );
+    expect(plan!.mesesParaCompletarMeta).toBe(13);
+  });
+
+  it("permite que el subsidio y cesantías cubran el 100% de la cuota inicial sin quedar negativo", () => {
+    const plan = calculateHousingClosingPlan({
+      valorViviendaCop: 160_000_000,
+      modalidad: "leasing",
+      cuotaInicialPorcentaje: 20,
+      subsidioCop: 30_000_000,
+      cesantiasYAhorroCop: 15_000_000,
+      porcentajeGastosCierre: 2,
+      tasaInteresAnualPercent: 10.8,
+      plazoAnios: 15,
+      ahorroMensualCop: 1_000_000,
+    });
+
+    expect(plan).not.toBeNull();
+    expect(plan!.cuotaInicialPendienteCop).toBe(0);
+    expect(plan!.gastosCierreEstimadosCop).toBe(3_200_000);
+    expect(plan!.efectivoTotalNecesarioCop).toBe(3_200_000);
+    expect(plan!.mesesParaCompletarMeta).toBe(4);
+  });
+});
