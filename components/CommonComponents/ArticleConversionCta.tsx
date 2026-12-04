@@ -196,6 +196,24 @@ export default function ArticleConversionCta({
               {message}
             </p>
           )}
+
+          <div className="pt-2 border-t border-secondary/10 flex flex-wrap items-center justify-between gap-2 text-xs font-canva-sans text-tertiary/80">
+            <span>¿Buscas otra calculadora o guía según tu meta financiera?</span>
+            <Link
+              href="/guias"
+              onClick={() =>
+                trackEvent("article_guides_hub_click", {
+                  article_slug: articleSlug,
+                  section_path: sectionPath,
+                  topic_key: rec.topicKey,
+                })
+              }
+              className="inline-flex items-center gap-1 font-agrandir font-bold text-secondary underline decoration-primary decoration-2 underline-offset-4 hover:text-secondary/80"
+            >
+              Explorar guías por meta
+              <ArrowRight className="size-3.5" />
+            </Link>
+          </div>
         </div>
       </div>
     </aside>

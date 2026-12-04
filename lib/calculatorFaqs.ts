@@ -48,6 +48,11 @@ export const CALCULATOR_FAQS: Record<NonBankCalculatorFaqKey, FaqEntry[]> = {
       description:
         "Además de capital e intereses, las entidades financieras cobran mensualmente un seguro de vida deudores (y otros seguros según el crédito). Ingresarlo en el simulador te muestra el valor real que saldrá de tu bolsillo cada mes.",
     },
+    {
+      title: "¿Cuándo conviene hacer una compra de cartera en Colombia?",
+      description:
+        "Conviene cuando la nueva tasa EA reduce al menos 3 a 5 puntos porcentuales frente a tu crédito o tarjeta actual, conservas el mismo plazo restante (sin alargarlo innecesariamente) y el nuevo seguro o cuota de manejo no borra el ahorro en intereses.",
+    },
   ],
   "calculadora-de-ahorro": [
     {
@@ -98,6 +103,11 @@ export const CALCULATOR_FAQS: Record<NonBankCalculatorFaqKey, FaqEntry[]> = {
       title: "¿Es mejor financiar vivienda en Pesos Cuota Fija o en UVR?",
       description:
         "En Pesos Cuota Fija conoces desde el primer día el valor exacto de tu cuota de capital e intereses. En UVR la cuota inicial suele ser más baja, pero tanto la cuota como el saldo en pesos suben o bajan según la inflación (IPC).",
+    },
+    {
+      title: "¿Cuánto efectivo debo tener además de la cuota inicial para escriturar?",
+      description:
+        "Además de la cuota inicial (habitualmente 20% en leasing o 30% en hipotecario, descontando subsidios y cesantías), reserva entre un 2% y un 3,5% del valor del inmueble para avalúo, estudio de títulos, notaría, boleta fiscal y registro.",
     },
   ],
   "comparador-de-tarjetas": [

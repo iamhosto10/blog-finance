@@ -40,6 +40,7 @@ import Link from "next/link";
 import Tag from "@/components/CommonComponents/Tag";
 import AdBanner from "@/components/CommonComponents/Adsense/AdBanner";
 import CalculatorResultCta from "@/components/CommonComponents/CalculatorResultCta";
+import DebtBuyoutSimulator from "@/components/CommonComponents/DebtBuyoutSimulator";
 import { FAQ } from "@/components/CommonComponents/FAQ/FAQ";
 import { CALCULATOR_FAQS } from "@/lib/calculatorFaqs";
 
@@ -565,13 +566,14 @@ const Clientpage = () => {
               <div className="bg-white w-full min-h-[300px] md:min-h-[600px] h-full">
                 <Line data={chartData} options={options} />
               </div>
-              <CalculatorResultCta calculatorId="credito" />
             </div>
           </>
         ) : (
           <div className="flex flex-col items-center py-6 px-5 lg:px-14 gap-10"></div>
         )}
       </div>
+      <DebtBuyoutSimulator />
+      <CalculatorResultCta calculatorId="credito" />
       <FAQ data={CALCULATOR_FAQS["calculadora-de-credito"]} />
     </div>
   );

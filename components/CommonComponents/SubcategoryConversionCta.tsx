@@ -194,6 +194,24 @@ export default function SubcategoryConversionCta({
               {message}
             </p>
           )}
+
+          <div className="pt-2 border-t border-secondary/10 flex flex-wrap items-center justify-between gap-2 text-xs font-canva-sans text-tertiary/80">
+            <span>¿Quieres ver calculadoras y plantillas organizadas por objetivo?</span>
+            <Link
+              href="/guias"
+              onClick={() =>
+                trackEvent("category_guides_hub_click", {
+                  section_path: sectionPath,
+                  subcategory_slug: subcategorySlug,
+                  topic_key: rec.topicKey,
+                })
+              }
+              className="inline-flex items-center gap-1 font-agrandir font-bold text-secondary underline decoration-primary decoration-2 underline-offset-4 hover:text-secondary/80"
+            >
+              Explorar guías por meta
+              <ArrowRight className="size-3.5" />
+            </Link>
+          </div>
         </div>
       </div>
     </aside>
