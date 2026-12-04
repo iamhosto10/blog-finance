@@ -53,6 +53,11 @@ export const CALCULATOR_FAQS: Record<NonBankCalculatorFaqKey, FaqEntry[]> = {
       description:
         "Conviene cuando la nueva tasa EA reduce al menos 3 a 5 puntos porcentuales frente a tu crédito o tarjeta actual, conservas el mismo plazo restante (sin alargarlo innecesariamente) y el nuevo seguro o cuota de manejo no borra el ahorro en intereses.",
     },
+    {
+      title: "¿Qué conviene más al abonar extra a capital: reducir plazo o reducir cuota?",
+      description:
+        "Por ley colombiana puedes elegir cómo se aplica tu abono extraordinario a capital. Reducir plazo conserva tu cuota base y elimina cuotas del final, logrando el mayor ahorro en intereses; reducir cuota disminuye el valor mensual obligatorio pero conserva el tiempo original.",
+    },
   ],
   "calculadora-de-ahorro": [
     {
@@ -108,6 +113,11 @@ export const CALCULATOR_FAQS: Record<NonBankCalculatorFaqKey, FaqEntry[]> = {
       title: "¿Cuánto efectivo debo tener además de la cuota inicial para escriturar?",
       description:
         "Además de la cuota inicial (habitualmente 20% en leasing o 30% en hipotecario, descontando subsidios y cesantías), reserva entre un 2% y un 3,5% del valor del inmueble para avalúo, estudio de títulos, notaría, boleta fiscal y registro.",
+    },
+    {
+      title: "¿Cuánto ahorro haciendo abonos extra a capital en un crédito de vivienda?",
+      description:
+        "Abonar incluso un 10% o 20% adicional cada mes directo a capital con reducción de plazo puede recortar varios años de hipoteca y ahorrar decenas de millones en intereses, sin penalidad por prepago en Colombia.",
     },
   ],
   "comparador-de-tarjetas": [

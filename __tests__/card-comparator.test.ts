@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
+  CARD_USAGE_PROFILES,
+  filterCardsByUsageProfile,
   filterHighlightedCards,
   isNoFeeCard,
   pickDefaultComparisonPair,
@@ -88,5 +90,31 @@ describe("Destacados y comparativa por defecto de tarjetas", () => {
     const pair = pickDefaultComparisonPair([MOCK_CARDS[2], MOCK_CARDS[0]]);
     expect(pair.map((c) => c._id)).toEqual(["card-nu", "card-lulo-old"]);
     expect(pickDefaultComparisonPair([])).toEqual([]);
+  });
+});
+
+describe("Selector por 3 perfiles de uso en Colombia", () => {
+  it("define los 3 perfiles esperados (sin cuota, cashback diario, viajes/millas)", () => {
+    expect(CARD_USAGE_PROFILES.map((p) => p.id)).toEqual([
+      "sin_cuota",
+      "cashback_diario",
+      "viajes_millas",
+    ]);
+  });
+
+  it("prioriza tarjetas sin cuota en el perfil sin_cuota", () => {
+    const picked = filterCardsByUsageProfile(MOCK_CARDS, "sin_cuota", 2);
+    expect(picked.map((c) => c._id)).toEqual(["card-nu", "card-rappi"]);
+  });
+
+  it("prioriza tarjetas con cashback/supermercado/gasolina en cashback_diario", () => {
+    const picked = filterCardsByUsageProfile(MOCK_CARDS, "cashback_diario", 2);
+    expect(picked[0]._id).toBe("card-rappi");
+    expect(picked[1]._id).toBe("card-cashback-fee");
+  });
+
+  it("prioriza tarjetas de viajes/millas en viajes_millas", () => {
+    const picked = filterCardsByUsageProfile(MOCK_CARDS, "viajes_millas", 2);
+    expect(picked[0]._id).toBe("card-lulo-old");
   });
 });

@@ -42,6 +42,20 @@ test.describe("Flujos críticos de monetización y comparadores", () => {
       await comparePairButton.click();
       await expect(page.getByText("FICHA TÉCNICA")).toBeVisible();
     }
+
+    const profilesTitle = page.locator("#perfiles-uso-titulo");
+    if (await profilesTitle.isVisible()) {
+      const cashbackTab = page.getByRole("tab", {
+        name: /Cashback supermercado \/ gasolina/i,
+      });
+      await cashbackTab.click();
+      await expect(cashbackTab).toHaveAttribute("aria-selected", "true");
+
+      await page
+        .getByRole("button", { name: /Comparar Top 2 de este perfil/i })
+        .click();
+      await expect(page.getByText("FICHA TÉCNICA")).toBeVisible();
+    }
   });
 
   test("Vitrina /recursos preselecciona por URL y muestra datos Bre-B al enviar solicitud", async ({
@@ -189,6 +203,11 @@ test.describe("Flujos críticos de monetización y comparadores", () => {
     await expect(
       page.getByRole("link", { name: /Todas las guías por meta/i }),
     ).toHaveAttribute("href", "/guias");
+
+    await expect(page.locator("#abonos-extra-titulo")).toBeVisible();
+    await expect(
+      page.getByTestId("extra-payment-verdict-credito"),
+    ).toContainText("Reduciendo plazo ahorras");
   });
 
   test("Simulador de vivienda incluye guía de cuota inicial, subsidio y gastos de cierre", async ({
@@ -209,6 +228,15 @@ test.describe("Flujos críticos de monetización y comparadores", () => {
     await expect(page.getByTestId("housing-planner-loan")).toContainText("80%");
     await expect(
       page.getByRole("link", { name: /Ver Kit Comprador de Vivienda/i }),
+    ).toBeVisible();
+
+    await expect(page.locator("#pesos-vs-uvr-titulo")).toBeVisible();
+    await page.getByRole("button", { name: /IPC 7,0% \(Alta\)/i }).click();
+    await expect(page.getByTestId("pesos-vs-uvr-verdict")).toContainText(
+      "Pesos Cuota Fija ahorra",
+    );
+    await expect(
+      page.getByTestId("extra-payment-term-card-vivienda"),
     ).toBeVisible();
   });
 });

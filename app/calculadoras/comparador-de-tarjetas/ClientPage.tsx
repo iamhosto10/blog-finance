@@ -16,12 +16,14 @@ import { formatCOP } from "@/lib/utils";
 import AdBanner from "@/components/CommonComponents/Adsense/AdBanner";
 import B2bSponsorNotice from "@/components/CommonComponents/B2bSponsorNotice";
 import CalculatorResultCta from "@/components/CommonComponents/CalculatorResultCta";
+import CardUsageProfiles from "@/components/CommonComponents/CardUsageProfiles";
 import { FAQ } from "@/components/CommonComponents/FAQ/FAQ";
 import { trackEvent } from "@/lib/gtag";
 import { AFFILIATE_DISCLOSURE_TEXT, isSafeExternalUrl } from "@/lib/affiliates";
 import { CALCULATOR_FAQS } from "@/lib/calculatorFaqs";
 import {
   type CardHighlightFilter,
+  type CardUsageProfileId,
   filterHighlightedCards,
   isNoFeeCard,
   pickDefaultComparisonPair,
@@ -120,6 +122,44 @@ const ClientPage = ({ banks, franchieses, cards }: ComparadorProps) => {
     });
   };
 
+  const handleApplyProfilePair = (
+    pair: Card[],
+    profileId: CardUsageProfileId,
+  ) => {
+    if (pair.length === 0) return;
+    setSelectedCards(pair);
+    trackEvent("card_profile_compare", {
+      profile_id: profileId,
+      cards: pair.map((c) => c.name).join(" vs "),
+    });
+    comparisonSectionRef.current?.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
+  };
+
+  const handleCompareProfileCard = (
+    card: Card,
+    profileId: CardUsageProfileId,
+  ) => {
+    if (!selectedCards.some((c) => c._id === card._id)) {
+      const next =
+        selectedCards.length < 2
+          ? [...selectedCards, card]
+          : [selectedCards[0], card];
+      setSelectedCards(next);
+    }
+    trackEvent("card_profile_compare", {
+      profile_id: profileId,
+      card_name: card.name,
+      bank_name: card.bank?.title || "",
+    });
+    comparisonSectionRef.current?.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
+  };
+
   const DeleteCards = (id: string) => {
     const newCards: Card[] = selectedCards.filter((card) => card._id !== id);
     setSelectedCards(newCards);
@@ -143,6 +183,13 @@ const ClientPage = ({ banks, franchieses, cards }: ComparadorProps) => {
         técnicas, comisiones y valoraciones de distintas entidades. Toma
         decisiones más seguras y eficientes con información clara y detallada.
       </p>
+
+      <CardUsageProfiles
+        cards={cards}
+        selectedCards={selectedCards}
+        onApplyProfilePair={handleApplyProfilePair}
+        onCompareSingleCard={handleCompareProfileCard}
+      />
 
       {highlightedCards.length > 0 && (
         <section
@@ -1034,7 +1081,9 @@ const ClientPage = ({ banks, franchieses, cards }: ComparadorProps) => {
         {AFFILIATE_DISCLOSURE_TEXT}
       </p>
 
-      <CalculatorResultCta calculatorId="comparador-tarjetas" />
+      <div id="comparador-plan-gratuito">
+        <CalculatorResultCta calculatorId="comparador-tarjetas" />
+      </div>
 
       <B2bSponsorNotice placement="comparador_de_tarjetas" />
 

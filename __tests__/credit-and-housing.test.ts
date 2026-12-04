@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
 import {
   calculateHousingClosingPlan,
+  comparePesosVsUvr,
   simulateDebtBuyout,
+  simulateExtraCapitalPayments,
 } from "../lib/creditAndHousingHelpers";
 
 describe("Simulador de compra de cartera (simulateDebtBuyout)", () => {
@@ -130,5 +132,108 @@ describe("Planificador de cuota inicial y vivienda (calculateHousingClosingPlan)
     expect(plan!.gastosCierreEstimadosCop).toBe(3_200_000);
     expect(plan!.efectivoTotalNecesarioCop).toBe(3_200_000);
     expect(plan!.mesesParaCompletarMeta).toBe(4);
+  });
+});
+
+describe("Simulador de abonos extraordinarios a capital (simulateExtraCapitalPayments)", () => {
+  it("retorna null con parámetros inválidos", () => {
+    expect(
+      simulateExtraCapitalPayments({
+        montoPrestamoCop: 0,
+        tasaEaPercent: 18,
+        plazoMeses: 36,
+        abonoExtraMensualCop: 200_000,
+      }),
+    ).toBeNull();
+
+    expect(
+      simulateExtraCapitalPayments({
+        montoPrestamoCop: 10_000_000,
+        tasaEaPercent: 18,
+        plazoMeses: 1,
+        abonoExtraMensualCop: 200_000,
+      }),
+    ).toBeNull();
+  });
+
+  it("muestra que reducir plazo ahorra más meses e intereses que reducir cuota", () => {
+    const result = simulateExtraCapitalPayments({
+      montoPrestamoCop: 150_000_000,
+      tasaEaPercent: 11.5,
+      plazoMeses: 240,
+      abonoExtraMensualCop: 500_000,
+    });
+
+    expect(result).not.toBeNull();
+    expect(result!.reduccionPlazo.mesesReales).toBeLessThan(240);
+    expect(result!.reduccionPlazo.mesesAhorrados).toBeGreaterThan(50);
+    expect(result!.reduccionPlazo.ahorroInteresesCop).toBeGreaterThan(
+      result!.reduccionCuota.ahorroInteresesCop,
+    );
+    expect(result!.ventajaPlazoSobreCuotaCop).toBeGreaterThan(0);
+    expect(result!.reduccionCuota.cuotaMitadPlazoCop).toBeLessThan(
+      result!.reduccionCuota.cuotaMes1Cop,
+    );
+  });
+
+  it("mantiene cero ahorro cuando el abono extra es $0", () => {
+    const result = simulateExtraCapitalPayments({
+      montoPrestamoCop: 20_000_000,
+      tasaEaPercent: 18,
+      plazoMeses: 36,
+      abonoExtraMensualCop: 0,
+    });
+
+    expect(result).not.toBeNull();
+    expect(result!.reduccionPlazo.mesesAhorrados).toBe(0);
+    expect(result!.reduccionPlazo.ahorroInteresesCop).toBe(0);
+    expect(result!.reduccionCuota.ahorroInteresesCop).toBe(0);
+  });
+});
+
+describe("Comparativa Pesos Cuota Fija vs. UVR (comparePesosVsUvr)", () => {
+  it("retorna null si los parámetros son inválidos", () => {
+    expect(
+      comparePesosVsUvr({
+        montoPrestamoCop: 0,
+        plazoAnios: 20,
+        tasaPesosEaPercent: 11.5,
+        tasaUvrSpreadEaPercent: 6.5,
+        inflacionAnualPercent: 5,
+      }),
+    ).toBeNull();
+  });
+
+  it("muestra que UVR inicia más baja pero supera a Pesos y termina más costosa con IPC alto", () => {
+    const result = comparePesosVsUvr({
+      montoPrestamoCop: 150_000_000,
+      plazoAnios: 20,
+      tasaPesosEaPercent: 11.5,
+      tasaUvrSpreadEaPercent: 6.5,
+      inflacionAnualPercent: 7.0,
+    });
+
+    expect(result).not.toBeNull();
+    expect(result!.diferenciaCuotaInicialCop).toBeGreaterThan(0);
+    expect(result!.cuotaFinalUvrCop).toBeGreaterThan(
+      result!.cuotaPesosMensualCop,
+    );
+    expect(result!.mesCruceCuota).not.toBeNull();
+    expect(result!.convienePesosFijos).toBe(true);
+    expect(result!.saldoAno5UvrCop).toBeGreaterThan(result!.saldoAno5PesosCop);
+  });
+
+  it("permite que UVR resulte más económica cuando la inflación esperada es muy baja", () => {
+    const result = comparePesosVsUvr({
+      montoPrestamoCop: 150_000_000,
+      plazoAnios: 15,
+      tasaPesosEaPercent: 13.0,
+      tasaUvrSpreadEaPercent: 6.0,
+      inflacionAnualPercent: 2.5,
+    });
+
+    expect(result).not.toBeNull();
+    expect(result!.tasaUvrEfectivaTotalEaPercent).toBeLessThan(13.0);
+    expect(result!.convienePesosFijos).toBe(false);
   });
 });
