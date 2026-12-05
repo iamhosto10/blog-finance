@@ -39,15 +39,19 @@ const DolarConversor = ({ dolar }: { dolar: Dolar }) => {
     <div>
       <div className="flex flex-col md:flex-row items-center gap-5 md:gap-8 justify-between">
         <div className="flex flex-col gap-0.5">
-          <h4 className="text-sm text-secondary font-canva-sans font-bold">
-            Cantidad
-          </h4>
+          <label
+            htmlFor="input-usd"
+            className="text-sm text-secondary font-canva-sans font-bold"
+          >
+            Cantidad en dólares (USD)
+          </label>
           <div className="group flex items-center border-2 border-green-200 rounded-lg px-3 py-2 bg-background w-full  hover:border-green-500 focus-within:border-green-500 pr-9 md:pr-8 xl:pr-5">
-            <DollarSignIcon strokeWidth={3} />
+            <DollarSignIcon strokeWidth={3} aria-hidden="true" />
             {/* Campo de entrada */}
             <input
               id="input-usd"
               type="text"
+              inputMode="decimal"
               value={usd}
               onChange={(e) => handleUsdChange(e)}
               className="text-black font-bold w-full outline-none"
@@ -66,18 +70,22 @@ const DolarConversor = ({ dolar }: { dolar: Dolar }) => {
             </div>
           </div>
         </div>
-        <ArrowRightLeft className="hidden md:block mt-6 size-6 " />
-        <ArrowUpDown className="md:hidden " />
+        <ArrowRightLeft className="hidden md:block mt-6 size-6 " aria-hidden="true" />
+        <ArrowUpDown className="md:hidden " aria-hidden="true" />
         <div className="flex flex-col gap-0.5">
-          <h4 className="text-sm text-secondary font-canva-sans font-bold">
-            Cantidad
-          </h4>
+          <label
+            htmlFor="input-cop"
+            className="text-sm text-secondary font-canva-sans font-bold"
+          >
+            Cantidad en pesos (COP)
+          </label>
           <div className="group flex items-center gap-2 border-2 border-green-200 rounded-lg px-3 py-2 bg-background w-full  hover:border-green-500 focus-within:border-green-500 pr-9 md:pr-8 xl:pr-5">
-            <DollarSignIcon strokeWidth={3} />
+            <DollarSignIcon strokeWidth={3} aria-hidden="true" />
             {/* Campo de entrada */}
             <input
               id="input-cop"
               type="text"
+              inputMode="decimal"
               value={cop}
               onChange={(e) => handleCopChange(e)}
               className="text-black font-bold w-full outline-none"

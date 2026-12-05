@@ -211,4 +211,43 @@ test.describe("Flujos críticos de monetización y comparadores", () => {
       page.getByRole("link", { name: /Ver Kit Comprador de Vivienda/i }),
     ).toBeVisible();
   });
+
+  test("Conversor de dólares incluye comparador de sobrecosto por compras en USD", async ({
+    page,
+  }) => {
+    await page.goto("http://localhost:3000/calculadoras/conversor-dolares");
+
+    await expect(page.locator("#sobrecosto-usd-titulo")).toBeVisible();
+    await expect(page.getByTestId("usd-overcost-verdict")).toContainText(
+      "Ahorrarías",
+    );
+
+    const dccTab = page.getByRole("tab", { name: "DCC (Pagar en COP)" });
+    await dccTab.click();
+    await expect(dccTab).toHaveAttribute("aria-selected", "true");
+    await expect(page.getByTestId("usd-overcost-card-total")).toContainText(
+      "+6.0%",
+    );
+  });
+
+  test("Calculadora 4x1000 incluye simulador de exención 350 UVT y punto de equilibrio", async ({
+    page,
+  }) => {
+    await page.goto("http://localhost:3000/calculadoras/4x1000");
+
+    await expect(page.locator("#simulador-350-uvt-titulo")).toBeVisible();
+    await expect(page.getByTestId("gmf-exemption-verdict")).toContainText(
+      "$18,330,900",
+    );
+    await expect(page.getByTestId("gmf-breakeven-verdict")).toContainText(
+      "recuperas el 4x1000",
+    );
+
+    const exemptSwitch = page.locator("#gmf-exempt-switch");
+    await exemptSwitch.click();
+    await expect(exemptSwitch).toHaveAttribute("aria-checked", "false");
+    await expect(page.getByTestId("gmf-exemption-verdict")).toContainText(
+      "$60,000 / mes",
+    );
+  });
 });

@@ -5,6 +5,7 @@ import CalculatorResultCta from "@/components/CommonComponents/CalculatorResultC
 import { FAQ } from "@/components/CommonComponents/FAQ/FAQ";
 import Tag from "@/components/CommonComponents/Tag";
 import DolarConversor from "@/components/DolarConversor/DolarConversor";
+import UsdCardOvercostComparator from "@/components/DolarConversor/UsdCardOvercostComparator";
 import { Card, CardContent } from "@/components/ui/card";
 import { CALCULATOR_FAQS } from "@/lib/calculatorFaqs";
 import Image from "next/image";
@@ -62,6 +63,8 @@ const ClientPage = ({ dolar }: { dolar: Dolar }) => {
             <DolarConversor dolar={dolar} />
           </CardContent>
         </Card>
+
+        <UsdCardOvercostComparator trmCop={Number(dolar?.valor)} />
 
         <CalculatorResultCta calculatorId="conversor-dolares" />
 
