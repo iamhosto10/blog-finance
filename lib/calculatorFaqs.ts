@@ -143,5 +143,10 @@ export const CALCULATOR_FAQS: Record<NonBankCalculatorFaqKey, FaqEntry[]> = {
       description:
         "Compara siempre la TRM del día contra la tasa que aplica tu tarjeta, evita la conversión dinámica de divisas en datáfonos del exterior (elige pagar en USD) y evalúa cuentas multimoneda o tarjetas sin recargo por compras internacionales.",
     },
+    {
+      title: "¿Qué es la conversión dinámica de divisas (DCC) y por qué encarece tus pagos en USD?",
+      description:
+        "La conversión dinámica de divisas ocurre cuando un datáfono o comercio extranjero te ofrece cobrar en pesos colombianos (COP) en lugar de dólares (USD). Ese cambio instantáneo suele incluir un margen oculto del 4% al 8% sobre la TRM, mucho más caro que dejar que tu banco o cuenta multimoneda liquide la compra en USD.",
+    },
   ],
 };

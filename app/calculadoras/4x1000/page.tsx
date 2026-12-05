@@ -2,6 +2,8 @@ import { Metadata } from "next";
 import Image from "next/image";
 import { Card, CardContent } from "@/components/ui/card";
 import { Calculator } from "@/components/4x1000/Calculator";
+import GmfExemptionAndBreakeven from "@/components/4x1000/GmfExemptionAndBreakeven";
+import CalculatorResultCta from "@/components/CommonComponents/CalculatorResultCta";
 import { InfoSection } from "@/components/CommonComponents/InfoSection/InfoSection";
 import { FAQ } from "@/components/CommonComponents/FAQ/FAQ";
 import Tag from "@/components/CommonComponents/Tag";
@@ -106,6 +108,16 @@ const Faq = [
     description:
       "Fue creado en 1998 como medida temporal, pero ha sido prorrogado hasta hoy.",
   },
+  {
+    title: "¿Cuánto es el tope mensual exento de 350 UVT para el 4x1000 en 2026?",
+    description:
+      "Con la UVT de 2026 ($52.374 COP), el límite mensual exento de 350 UVT equivale a $18.330.900 COP en retiros o transferencias desde tu cuenta marcada como exenta. Si mueves más de ese monto al mes, el 4x1000 solo se cobra sobre el excedente.",
+  },
+  {
+    title: "¿Cuándo conviene mover dinero a una cuenta remunerada si me cobran 4x1000?",
+    description:
+      "Debes calcular los días mínimos de equilibrio: si trasladas dinero pagando 0,4% (1 movimiento) hacia una cuenta que rinde ~10% EA frente a una cuenta tradicional del 0,5% EA, necesitas alrededor de 16 a 20 días para recuperar el 4x1000 después de retención.",
+  },
 ];
 export default async function Page() {
   const blogs = await fetchBlogsPreviewSafe();
@@ -172,6 +184,11 @@ export default async function Page() {
             <Calculator />
           </CardContent>
         </Card>
+
+        <GmfExemptionAndBreakeven />
+
+        <CalculatorResultCta calculatorId="4x1000" />
+
         <AdBanner
           dataAdFormat="auto"
           dataFullWidthResponsive={true}
