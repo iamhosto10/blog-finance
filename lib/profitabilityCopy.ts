@@ -1,3 +1,6 @@
+import {
+  calculateRequiredCapitalForMonthlyIncome,
+} from "./bankPassiveIncomeGoal";
 import { calculateDailyGrowth, formatCOP } from "./utils";
 
 export type ProfitabilityBankKey =
@@ -382,6 +385,19 @@ export function buildBankPageCopy(
       ? `${meta.cardHeadline}\nTasa vigente de referencia: ${rateRange}.\n✔ ${meta.cardBullets[0]}\n✨ ${meta.cardBullets[1]}`
       : `${meta.cardHeadline}\n✔ ${meta.cardBullets[0]}\n✨ ${meta.cardBullets[1]}`;
 
+  const validRates = normalizeValidRates(rates);
+  const topRate = validRates.length > 0 ? Math.max(...validRates) : null;
+  const goal500k = topRate
+    ? calculateRequiredCapitalForMonthlyIncome({
+        monthlyNetGoalCop: 500_000,
+        annualRateDecimal: topRate,
+      })
+    : null;
+
+  const passiveIncomeFaqAnswer = goal500k
+    ? `Con una tasa de referencia del ${goal500k.annualRatePercent.toFixed(2)}% EA en ${meta.name}, necesitarías aproximadamente ${formatCOP(goal500k.requiredCapitalCop)} COP para recibir $500.000 netos al mes (descontando cerca de ${formatCOP(goal500k.monthlyRetentionCop)} mensuales de retención en la fuente del 7% sobre el tope diario UVT). Puedes ajustar cualquier otra meta mensual en la calculadora inversa de arriba.`
+    : `Puedes usar nuestra calculadora inversa de meta mensual en esta misma página para conocer el saldo exacto requerido en ${meta.name} según la tasa EA vigente y descontando la retención en la fuente aplicable.`;
+
   return {
     rateBadge: rateRange,
     cardDescription,
@@ -398,6 +414,10 @@ export function buildBankPageCopy(
       { title: meta.faqOpenQuestion, description: meta.faqOpenAnswer },
       { title: meta.faqCostQuestion, description: meta.faqCostAnswer },
       { title: meta.faqWithdrawQuestion, description: meta.faqWithdrawAnswer },
+      {
+        title: `¿Cuánto debo ahorrar en ${meta.name} para ganar $500.000 netos al mes?`,
+        description: passiveIncomeFaqAnswer,
+      },
     ],
   };
 }

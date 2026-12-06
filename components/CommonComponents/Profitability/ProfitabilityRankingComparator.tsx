@@ -2,8 +2,9 @@
 
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
-import { Award, Calculator, ExternalLink, Info, Scale } from "lucide-react";
+import { Award, Calculator, ExternalLink, Info, Scale, Target } from "lucide-react";
 import { getBankAffiliateConfig } from "@/lib/affiliates";
+import { calculateRequiredCapitalForMonthlyIncome } from "@/lib/bankPassiveIncomeGoal";
 import { trackEvent } from "@/lib/gtag";
 import {
   rankProfitabilityBanks,
@@ -52,6 +53,13 @@ export default function ProfitabilityRankingComparator({
   );
 
   const topBank = rankedBanks[0];
+  const topBankGoal500k = useMemo(() => {
+    if (!topBank) return null;
+    return calculateRequiredCapitalForMonthlyIncome({
+      monthlyNetGoalCop: 500_000,
+      annualRateDecimal: topBank.topRateDecimal,
+    });
+  }, [topBank]);
 
   function handleAmountChange(value: string) {
     if (!validarNumero(value)) return;
@@ -320,6 +328,32 @@ export default function ProfitabilityRankingComparator({
               })}
             </tbody>
           </table>
+        </div>
+      )}
+
+      {topBank && topBankGoal500k && (
+        <div className="rounded-2xl border border-secondary/15 bg-primary-foreground px-4 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <p className="font-canva-sans text-xs md:text-sm text-tertiary">
+            <strong className="inline-flex items-center gap-1.5 font-agrandir text-secondary">
+              <Target className="size-4 shrink-0" />
+              Meta $500.000 netos/mes:
+            </strong>{" "}
+            Con la tasa vigente de <strong>{topBank.label}</strong> ({topBank.topRateLabel} EA)
+            necesitarías aproximadamente{" "}
+            <strong>{formatCOP(topBankGoal500k.requiredCapitalCop)}</strong> descontando retención.
+          </p>
+          <Link
+            href={`${topBank.href}#meta-ingreso-mensual`}
+            onClick={() =>
+              trackEvent("bank_goal_compare_click", {
+                source: "rentabilidad_ranking_goal_banner",
+                target_bank: topBank.key,
+              })
+            }
+            className="inline-flex items-center gap-1.5 rounded-xl bg-secondary px-3.5 py-2 text-xs font-agrandir font-bold text-white hover:bg-secondary/90 shrink-0"
+          >
+            Calcular otra meta mensual →
+          </Link>
         </div>
       )}
 

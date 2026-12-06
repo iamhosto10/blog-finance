@@ -3,18 +3,23 @@
 import { DollarSignIcon } from "lucide-react";
 import React, { Dispatch, SetStateAction, useState } from "react";
 import {
+  BANK_QUICK_AMOUNTS_COP,
+  BANK_QUICK_MONTHS,
+} from "@/lib/bankPassiveIncomeGoal";
+import { trackEvent } from "@/lib/gtag";
+import {
   calculatefinalAmountLulo,
   convertNumbertoString,
   convertStringtoNumber,
   validarNumero,
 } from "@/lib/utils";
 import { Button } from "../../ui/button";
-import CalculatorResultCta from "@/components/CommonComponents/CalculatorResultCta";
 
 interface IProfitability {
   profitability: number[] | undefined;
   selected: number;
   setSelected: Dispatch<SetStateAction<number>>;
+  bankKey?: string;
 }
 interface FinalAmount {
   eaPercent: number;
@@ -29,6 +34,7 @@ const Profitability = ({
   profitability,
   selected,
   setSelected,
+  bankKey = "bank",
 }: IProfitability) => {
   const [finalAmount, setFinalAmount] = useState<FinalAmount | null>({
     eaPercent: 0,
@@ -41,15 +47,49 @@ const Profitability = ({
   const [initialAmount, setInitialAmount] = useState("");
   const [days, setDays] = useState("");
 
-  const handleSimulate = () => {
-    const annualRate = profitability ? Number(profitability[selected]) : 0;
+  const simulateWithValues = (
+    amountStr: string,
+    monthsStr: string,
+    rateIndex: number = selected,
+  ) => {
+    const annualRate = profitability ? Number(profitability[rateIndex]) : 0;
+    const numericMonths = Number(convertStringtoNumber(monthsStr));
+    const numericAmount = Number(convertStringtoNumber(amountStr));
+    if (!numericMonths || !numericAmount || !annualRate) return;
+
     const finalEarning = calculatefinalAmountLulo(
       annualRate * 100,
-      Number(convertStringtoNumber(days)),
-      Number(convertStringtoNumber(initialAmount)),
+      numericMonths,
+      numericAmount,
     );
 
     setFinalAmount(finalEarning);
+    trackEvent("bank_simulator_run", {
+      bank_key: bankKey,
+      amount_cop: numericAmount,
+      months: numericMonths,
+      rate_percent: Number((annualRate * 100).toFixed(2)),
+    });
+  };
+
+  const handleSimulate = () => {
+    simulateWithValues(initialAmount, days);
+  };
+
+  const handleQuickAmountPreset = (amountCop: number) => {
+    const nextAmount = convertNumbertoString(amountCop);
+    const nextMonths = days || "6";
+    setInitialAmount(nextAmount);
+    if (!days) setDays(nextMonths);
+    simulateWithValues(nextAmount, nextMonths);
+  };
+
+  const handleQuickMonthsPreset = (monthsCount: number) => {
+    const nextMonths = String(monthsCount);
+    const nextAmount = initialAmount || convertNumbertoString(5_000_000);
+    setDays(nextMonths);
+    if (!initialAmount) setInitialAmount(nextAmount);
+    simulateWithValues(nextAmount, nextMonths);
   };
 
   function handleChangeInitialAmount(value: string) {
@@ -65,7 +105,11 @@ const Profitability = ({
   }
 
   const handleChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
-    setSelected(Number(e.target.value));
+    const nextIndex = Number(e.target.value);
+    setSelected(nextIndex);
+    if (initialAmount && days) {
+      simulateWithValues(initialAmount, days, nextIndex);
+    }
   };
 
   const format = (v: number) =>
@@ -73,7 +117,7 @@ const Profitability = ({
 
   return (
     <div className="space-y-8">
-      <div className="flex flex-col  gap-0.5 ">
+      <div className="flex flex-col gap-2">
         <label
           htmlFor="profitability-initial-amount"
           className="text-sm text-secondary font-canva-sans font-bold"
@@ -90,8 +134,29 @@ const Profitability = ({
             aria-label="Valor a invertir en pesos colombianos"
             value={initialAmount}
             onChange={(e) => handleChangeInitialAmount(e.target.value)}
+            placeholder="5,000,000"
             className="text-black font-bold w-5/6 outline-none"
           />
+        </div>
+        <div className="flex flex-wrap gap-1.5" role="group" aria-label="Montos rápidos">
+          {BANK_QUICK_AMOUNTS_COP.map((presetCop) => {
+            const label = `$${Math.round(presetCop / 1_000_000)}M`;
+            const isActive = Number(convertStringtoNumber(initialAmount)) === presetCop;
+            return (
+              <button
+                key={presetCop}
+                type="button"
+                onClick={() => handleQuickAmountPreset(presetCop)}
+                className={`rounded-lg px-2.5 py-1 text-xs font-agrandir font-bold cursor-pointer transition-colors ${
+                  isActive
+                    ? "bg-secondary text-white"
+                    : "bg-secondary/10 text-secondary hover:bg-secondary/20"
+                }`}
+              >
+                {label}
+              </button>
+            );
+          })}
         </div>
       </div>
       {profitability && profitability?.length > 1 && (
@@ -112,7 +177,7 @@ const Profitability = ({
             >
               {profitability?.map((item, index) => (
                 <option key={item} value={index}>
-                  {item * 100} %
+                  {(item * 100).toFixed(2)} %
                 </option>
               ))}
             </select>
@@ -120,7 +185,7 @@ const Profitability = ({
         </div>
       )}
 
-      <div className="flex flex-col gap-0.5">
+      <div className="flex flex-col gap-2">
         <label
           htmlFor="profitability-months"
           className="text-sm text-secondary font-canva-sans font-bold"
@@ -135,8 +200,28 @@ const Profitability = ({
             aria-label="Periodo en meses"
             value={days}
             onChange={(e) => handleChangeDays(e.target.value)}
+            placeholder="6"
             className="text-black font-bold w-5/6 outline-none"
           />
+        </div>
+        <div className="flex flex-wrap gap-1.5" role="group" aria-label="Plazos rápidos en meses">
+          {BANK_QUICK_MONTHS.map((m) => {
+            const isActive = Number(convertStringtoNumber(days)) === m;
+            return (
+              <button
+                key={m}
+                type="button"
+                onClick={() => handleQuickMonthsPreset(m)}
+                className={`rounded-lg px-2.5 py-1 text-xs font-agrandir font-bold cursor-pointer transition-colors ${
+                  isActive
+                    ? "bg-secondary text-white"
+                    : "bg-secondary/10 text-secondary hover:bg-secondary/20"
+                }`}
+              >
+                {m} meses
+              </button>
+            );
+          })}
         </div>
       </div>
       <Button
@@ -148,49 +233,49 @@ const Profitability = ({
       </Button>
 
       {finalAmount && finalAmount.montoFinal !== 0 && (
-        <div className="mt-6 p-4 ">
+        <div className="mt-6 p-4 rounded-xl bg-white/70 border border-secondary/10">
           <h2 className="text-lg text-secondary font-agrandir font-bold">
             Resultados
           </h2>
-          <p className="mt-2 grid grid-cols-2 gap-2 text-sm">
-            <p className="text-sm text-secondary font-canva-sans font-bold">
+          <dl className="mt-2 grid grid-cols-2 gap-2 text-sm">
+            <dt className="text-sm text-secondary font-canva-sans font-bold">
               EA (efectivo anual)
-            </p>
-            <div className="text-right">{finalAmount.eaPercent}%</div>
+            </dt>
+            <dd className="text-right">{finalAmount.eaPercent}%</dd>
 
-            <p className="text-sm text-secondary font-canva-sans font-bold">
+            <dt className="text-sm text-secondary font-canva-sans font-bold">
               Tasa mensual efectiva
-            </p>
-            <div className="text-right">
+            </dt>
+            <dd className="text-right">
               {(finalAmount.i_mes * 100).toFixed(6)} %
-            </div>
+            </dd>
 
-            <p className="text-sm text-secondary font-canva-sans font-bold">
+            <dt className="text-sm text-secondary font-canva-sans font-bold">
               Ganancia diaria (aprox. primer mes)
-            </p>
-            <div className="text-right">
+            </dt>
+            <dd className="text-right">
               {format(Math.round(finalAmount.gananciaDiariaAprox))}
-            </div>
+            </dd>
 
-            <p className="text-sm text-secondary font-canva-sans font-bold">
+            <dt className="text-sm text-secondary font-canva-sans font-bold">
               Monto bruto (compuesto)
-            </p>
-            <div className="text-right">
+            </dt>
+            <dd className="text-right">
               {format(Math.round(finalAmount.montoBruto))}
-            </div>
+            </dd>
 
-            <p className="text-sm text-secondary font-canva-sans font-bold">
+            <dt className="text-sm text-secondary font-canva-sans font-bold">
               Retención en la fuente
-            </p>
-            <div className="text-right">{format(finalAmount.retencion)}</div>
+            </dt>
+            <dd className="text-right">{format(finalAmount.retencion)}</dd>
 
-            <p className="text-sm text-secondary font-canva-sans font-bold">
+            <dt className="text-sm text-secondary font-canva-sans font-bold">
               Valor total (neto)
-            </p>
-            <div className="text-right font-semibold">
+            </dt>
+            <dd className="text-right font-semibold">
               {format(finalAmount.montoFinal)}
-            </div>
-          </p>
+            </dd>
+          </dl>
 
           <p className="mt-3 text-xs text-gray-500">
             Notas: se asumen 30 días por mes. La retención se calcula por día y
@@ -199,7 +284,6 @@ const Profitability = ({
             aproximados y te ayudan a aproximar tu inversion, para un valor
             exacto se debe consultar con su banco
           </p>
-          <CalculatorResultCta calculatorId="rentabilidad" />
         </div>
       )}
     </div>

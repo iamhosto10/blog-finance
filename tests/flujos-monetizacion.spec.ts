@@ -250,4 +250,25 @@ test.describe("Flujos críticos de monetización y comparadores", () => {
       "$60,000 / mes",
     );
   });
+
+  test("Calculadoras bancarias muestran meta de ingreso mensual, presets y captura visible", async ({
+    page,
+  }) => {
+    await page.goto("http://localhost:3000/calculadoras/lulo");
+
+    await expect(page.locator("#meta-ingreso-mensual-titulo")).toBeVisible();
+    await expect(page.getByTestId("bank-goal-capital")).toBeVisible();
+
+    const initialCapital = await page.getByTestId("bank-goal-capital").textContent();
+    await page.getByRole("button", { name: "$1M/mes" }).click();
+    const updatedCapital = await page.getByTestId("bank-goal-capital").textContent();
+    expect(updatedCapital).not.toBe(initialCapital);
+
+    await page.getByRole("button", { name: "$5M" }).click();
+    await expect(page.getByText("Valor total (neto)")).toBeVisible();
+
+    await expect(
+      page.getByPlaceholder("tu@correo.com para recibirla gratis"),
+    ).toBeVisible();
+  });
 });
