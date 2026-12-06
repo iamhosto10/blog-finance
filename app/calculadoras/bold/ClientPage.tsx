@@ -3,8 +3,10 @@
 import AdBanner from "@/components/CommonComponents/Adsense/AdBanner";
 import BankAffiliateCta from "@/components/CommonComponents/BankAffiliateCta";
 import BankCalculatorHero from "@/components/CommonComponents/BankCalculatorHero";
+import CalculatorResultCta from "@/components/CommonComponents/CalculatorResultCta";
 import { FAQ } from "@/components/CommonComponents/FAQ/FAQ";
 import { InfoSection } from "@/components/CommonComponents/InfoSection/InfoSection";
+import BankPassiveIncomeGoal from "@/components/CommonComponents/Profitability/BankPassiveIncomeGoal";
 import Profitability from "@/components/CommonComponents/Profitability/Profitability";
 import { Card, CardContent } from "@/components/ui/card";
 import {
@@ -44,11 +46,19 @@ const ClientPage = ({ profitabilityData }: { profitabilityData: number[] }) => {
                 profitability={profitabilityData}
                 selected={selected}
                 setSelected={setSelected}
+                bankKey="bold"
               />
             </CardContent>
           </Card>
 
           <BankAffiliateCta bankKey="bold" bankDisplayName="Bold" />
+          <BankPassiveIncomeGoal
+            bankKey="bold"
+            bankDisplayName="Bold"
+            profitabilityData={profitabilityData}
+            selectedRateIndex={selected}
+          />
+          <CalculatorResultCta calculatorId="rentabilidad" contextLabel="Bold" />
           <AdBanner
             dataAdFormat="auto"
             dataFullWidthResponsive={true}
