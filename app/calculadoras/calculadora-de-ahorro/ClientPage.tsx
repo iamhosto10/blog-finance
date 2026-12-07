@@ -45,8 +45,11 @@ import Tag from "@/components/CommonComponents/Tag";
 import AdBanner from "@/components/CommonComponents/Adsense/AdBanner";
 import CalculatorResultCta from "@/components/CommonComponents/CalculatorResultCta";
 import NetYieldMiniSimulator from "@/components/CommonComponents/NetYieldMiniSimulator";
+import SavingsGoalAndInflationPlanner from "@/components/CommonComponents/SavingsGoalAndInflationPlanner";
 import { FAQ } from "@/components/CommonComponents/FAQ/FAQ";
 import { CALCULATOR_FAQS } from "@/lib/calculatorFaqs";
+import { trackEvent } from "@/lib/gtag";
+import { SAVINGS_CALCULATOR_SCENARIOS } from "@/lib/savingsGoalAndInflation";
 
 ChartJS.register(
   CategoryScale,
@@ -187,26 +190,50 @@ const ClientPage = () => {
   const handleChangeCompounding = (e: React.ChangeEvent<HTMLSelectElement>) => {
     setInputs({ ...inputs, compounding: e.target.value });
   };
-  const calculate = () => {
+  const runCalculation = (targetInputs = inputs) => {
+    const safeYears = Number(targetInputs.years);
+    if (!Number.isFinite(safeYears) || safeYears <= 0) return;
+
     setShow(true);
     const result = calcSavingsSchedule({
-      initialAmount: Number(convertStringtoNumber(inputs.initialAmount)),
-      years: inputs.years,
-      annualRatePct: Number(convertStringtoNumber(inputs.interest)),
+      initialAmount: Number(convertStringtoNumber(targetInputs.initialAmount)),
+      years: safeYears,
+      annualRatePct: Number(convertStringtoNumber(targetInputs.interest)),
       additionalContribution: Number(
-        convertStringtoNumber(inputs.contributions)
+        convertStringtoNumber(targetInputs.contributions)
       ),
-      contributionFrequency: inputs.frecuency as Frequency,
-      compounding: inputs.compounding as Compounding,
+      contributionFrequency: targetInputs.frecuency as Frequency,
+      compounding: targetInputs.compounding as Compounding,
       timing: "end",
     });
-    const totales: CalcResultTotales = {
+    const nextTotales: CalcResultTotales = {
       totalContributed: result.totalContributed,
       totalInterest: result.totalInterest,
       finalBalance: result.finalBalance,
     };
     setDataValues(result.rows);
-    setTotales(totales);
+    setTotales(nextTotales);
+  };
+
+  const calculate = () => runCalculation(inputs);
+
+  const applyPresetScenario = (
+    preset: (typeof SAVINGS_CALCULATOR_SCENARIOS)[number]
+  ) => {
+    const nextInputs = {
+      initialAmount: preset.initialAmount,
+      years: preset.years,
+      interest: preset.interest,
+      contributions: preset.contributions,
+      frecuency: "monthly",
+      compounding: "monthly",
+    };
+    setInputs(nextInputs);
+    runCalculation(nextInputs);
+    trackEvent("calculator_preset_click", {
+      calculator_id: "ahorro",
+      preset_id: preset.id,
+    });
   };
 
   const translator = (ele: string) => {
@@ -234,11 +261,9 @@ const ClientPage = () => {
         interés compuesto, es decir, los intereses que generan nuevos intereses
         con el paso del tiempo.
       </p>
-      <p className="text-left font-canva-sans text-tertiary text-lg lg:text-lg 2xl:text-3xl -mt-8">
-        👉 Para realizar el cálculo, se tienen en cuenta:
-        <br />
-        <br />
-        <ul className="list-disc list-inside">
+      <div className="text-left font-canva-sans text-tertiary text-lg lg:text-lg 2xl:text-3xl -mt-8 space-y-4">
+        <p>👉 Para realizar el cálculo, se tienen en cuenta:</p>
+        <ul className="list-disc list-inside space-y-1">
           <li className="ml-6">
             💰 Cantidad inicial: el ahorro con el que comienzas.
           </li>
@@ -258,12 +283,13 @@ const ClientPage = () => {
             ⏱️ Frecuencia de los aportes y el tipo de interés compuesto.
           </li>
         </ul>
-        <br />
-        El sistema distribuye tus aportes según la frecuencia seleccionada y
-        aplica la tasa de rendimiento en cada periodo, mostrando una tabla año a
-        año con el total aportado, los intereses generados y el balance
-        acumulado.
-      </p>
+        <p>
+          El sistema distribuye tus aportes según la frecuencia seleccionada y
+          aplica la tasa de rendimiento en cada periodo, mostrando una tabla año
+          a año con el total aportado, los intereses generados y el balance
+          acumulado.
+        </p>
+      </div>
 
       <p className="text-left font-canva-sans text-tertiary text-lg lg:text-lg 2xl:text-3xl -mt-8">
         Usar esta calculadora te ayuda a visualizar cómo crece tu dinero,
@@ -277,6 +303,25 @@ const ClientPage = () => {
         dataFullWidthResponsive={true}
         dataAdSlot="7506188604"
       />
+      <div
+        className="flex flex-wrap items-center justify-center gap-2 -mb-8"
+        role="group"
+        aria-label="Escenarios rápidos de ahorro"
+      >
+        <span className="text-xs font-agrandir font-bold uppercase text-secondary mr-1">
+          Prueba un escenario en 1 clic:
+        </span>
+        {SAVINGS_CALCULATOR_SCENARIOS.map((preset) => (
+          <button
+            key={preset.id}
+            type="button"
+            onClick={() => applyPresetScenario(preset)}
+            className="rounded-full border border-secondary/30 bg-primary-foreground px-3.5 py-1.5 text-xs font-agrandir font-bold text-secondary hover:bg-primary/25 transition-colors cursor-pointer"
+          >
+            {preset.label}
+          </button>
+        ))}
+      </div>
       <div className="w-full rounded-2xl bg-primary-background/50">
         <div className="w-full flex flex-row items-center justify-center bg-primary-foreground rounded-t-2xl lg:max-h-8 gap-2">
           <h3 className="text-sm lg:text-lg font-agrandir font-bold text-tertiary py-1">
@@ -643,13 +688,17 @@ const ClientPage = () => {
               <div className="bg-white w-full min-h-[300px] md:min-h-[600px] h-full">
                 <Line data={chartData} options={options} />
               </div>
-              <CalculatorResultCta calculatorId="ahorro" />
             </div>
           </>
         ) : (
-          <div className="flex flex-col items-center py-6 px-5 lg:px-14 gap-10"></div>
+          <div className="flex flex-col items-center py-4 px-5 lg:px-14"></div>
         )}
       </div>
+      <CalculatorResultCta
+        calculatorId="ahorro"
+        contextLabel="Plan de ahorro en Colombia"
+      />
+      <SavingsGoalAndInflationPlanner context="ahorro" />
       <NetYieldMiniSimulator
         variant="calculator"
         contextSlug="calculadora-de-ahorro"

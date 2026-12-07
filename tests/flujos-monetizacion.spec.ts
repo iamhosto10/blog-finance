@@ -271,4 +271,70 @@ test.describe("Flujos críticos de monetización y comparadores", () => {
       page.getByPlaceholder("tu@correo.com para recibirla gratis"),
     ).toBeVisible();
   });
+
+  test("Calculadora de ahorro e inversión ofrecen presets 1-clic, captura visible y meta con IPC", async ({
+    page,
+  }) => {
+    await page.goto(
+      "http://localhost:3000/calculadoras/calculadora-de-ahorro",
+    );
+
+    await expect(page.locator("#meta-ahorro-inflacion-titulo")).toBeVisible();
+    await expect(
+      page.getByPlaceholder("tu@correo.com para recibirla gratis"),
+    ).toBeVisible();
+
+    const initialMonthly = await page
+      .getByTestId("savings-goal-monthly")
+      .textContent();
+    await page.getByRole("button", { name: "Cuota inicial ($40M)" }).click();
+    const updatedMonthly = await page
+      .getByTestId("savings-goal-monthly")
+      .textContent();
+    expect(updatedMonthly).not.toBe(initialMonthly);
+
+    await page
+      .getByRole("button", { name: /Fondo de emergencia \(\$2M \+ \$400k\/mes\)/i })
+      .click();
+    await expect(page.getByText("RESULTADOS")).toBeVisible();
+
+    await page.goto(
+      "http://localhost:3000/calculadoras/simulador-de-inversion",
+    );
+    await expect(page.locator("#meta-ahorro-inflacion-titulo")).toBeVisible();
+    await expect(page.getByTestId("savings-goal-real-rate")).toBeVisible();
+  });
+
+  test("Vitrina /recursos permite descargar gratis las 4 plantillas base como downsell", async ({
+    page,
+  }) => {
+    await page.route("**/api/subscribe", async (route) => {
+      await route.fulfill({
+        status: 200,
+        contentType: "application/json",
+        body: JSON.stringify({
+          ok: true,
+          alreadySubscribed: false,
+          persisted: true,
+          welcomeEmailSent: true,
+        }),
+      });
+    });
+
+    await page.goto("http://localhost:3000/recursos");
+
+    await expect(page.locator("#plantillas-gratis-titulo")).toBeVisible();
+    await page
+      .getByRole("radio", { name: /Comparador CDT vs\. Cuenta Remunerada/i })
+      .click();
+
+    await page.locator("#recursos-free-email").fill("ahorrador@example.com");
+    await page
+      .getByRole("button", { name: "Descargar plantilla gratis" })
+      .click();
+
+    await expect(
+      page.getByText(/Tu descarga ha comenzado automáticamente/i),
+    ).toBeVisible();
+  });
 });

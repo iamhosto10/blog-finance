@@ -23,6 +23,7 @@ import {
 } from "@/lib/recursos";
 import { trackEvent } from "@/lib/gtag";
 import { Button } from "@/components/ui/button";
+import FreeLeadMagnetsSection from "@/components/Recursos/FreeLeadMagnetsSection";
 
 function getProductIcon(id: string) {
   switch (id) {
@@ -193,13 +194,13 @@ export default function RecursosClient() {
               Selecciona una plantilla PRO o reserva tu diagnóstico personalizado 1-a-1.
             </p>
           </div>
-          <Link
-            href="/calculadoras"
+          <a
+            href="#plantillas-gratis"
             className="inline-flex items-center gap-1.5 text-sm font-agrandir font-bold text-secondary hover:underline"
           >
-            ¿Prefieres empezar gratis? Ir a calculadoras
+            ¿Prefieres empezar gratis? Ver 4 plantillas sin costo
             <ArrowRight className="size-4" />
-          </Link>
+          </a>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -552,6 +553,8 @@ export default function RecursosClient() {
           </form>
         </div>
       </section>
+
+      <FreeLeadMagnetsSection />
 
       {/* Preguntas frecuentes */}
       <section aria-labelledby="recursos-faq-titulo" className="flex flex-col gap-4">

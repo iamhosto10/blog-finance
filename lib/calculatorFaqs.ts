@@ -70,6 +70,11 @@ export const CALCULATOR_FAQS: Record<NonBankCalculatorFaqKey, FaqEntry[]> = {
       description:
         "Como referencia práctica en Colombia, destina el 50% de tu ingreso neto a necesidades básicas, 30% a deseos o estilo de vida y al menos el 20% a ahorro, fondo de emergencia o abono extra a deudas.",
     },
+    {
+      title: "¿Cómo afecta la inflación (IPC) el poder de compra de mi ahorro?",
+      description:
+        "Si tu cuenta o CDT rinde 9,5% EA y la inflación anual en Colombia es del 5,0%, tu rentabilidad real aproximada es del 4,29% EA. Descontar el IPC te muestra cuánto valdrá tu meta en pesos de hoy y cuánto debes ahorrar para no perder poder adquisitivo.",
+    },
   ],
   "simulador-de-inversion": [
     {
@@ -86,6 +91,11 @@ export const CALCULATOR_FAQS: Record<NonBankCalculatorFaqKey, FaqEntry[]> = {
       title: "¿Cómo influyen los aportes mensuales periódicos en el resultado final?",
       description:
         "Mantener aportes constantes cada mes suaviza el impacto de la tasa y multiplica el efecto del interés compuesto; incluso montos pequeños sostenidos durante varios años superan a un aporte único inicial.",
+    },
+    {
+      title: "¿Cómo sé si mi inversión le está ganando realmente a la inflación en Colombia?",
+      description:
+        "Usa la fórmula de rentabilidad real ((1 + tasa EA) / (1 + IPC) - 1): solo cuando el resultado supera el 0% después de impuestos (como retención del 4% en CDTs o 7% en cuentas) tu dinero crece en poder adquisitivo real.",
     },
   ],
   "simulador-de-leasing-y-vivienda": [
