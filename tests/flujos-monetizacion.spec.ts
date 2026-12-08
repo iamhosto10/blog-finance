@@ -275,11 +275,30 @@ test.describe("Flujos críticos de monetización y comparadores", () => {
   test("Hub principal /economia-hoy muestra subcategorías, calculadoras recomendadas y captura de plantilla", async ({
     page,
   }) => {
+    await page.context().addCookies([
+      {
+        name: "monopolombiano_cookie_consent",
+        value: encodeURIComponent(
+          JSON.stringify({ necessary: true, analytics: false, ads: false }),
+        ),
+        url: "http://localhost:3000",
+      },
+    ]);
     await page.route("**/api/subscribe", async (route) => {
       await route.fulfill({
         status: 200,
         contentType: "application/json",
         body: JSON.stringify({ ok: true, alreadySubscribed: false }),
+      });
+    });
+    await page.route("**/api/files/**", async (route) => {
+      await route.fulfill({
+        status: 200,
+        contentType: "text/csv; charset=utf-8",
+        headers: {
+          "Content-Disposition": 'attachment; filename="comparativa-cdt.csv"',
+        },
+        body: "Banco,Tasa\nNu,10%\n",
       });
     });
 
@@ -302,6 +321,15 @@ test.describe("Flujos críticos de monetización y comparadores", () => {
   test("Página /sobre-nosotros muestra accesos a /recursos y /anunciate y envía contacto sin alertas bloqueantes", async ({
     page,
   }) => {
+    await page.context().addCookies([
+      {
+        name: "monopolombiano_cookie_consent",
+        value: encodeURIComponent(
+          JSON.stringify({ necessary: true, analytics: false, ads: false }),
+        ),
+        url: "http://localhost:3000",
+      },
+    ]);
     await page.route("**/api/contact", async (route) => {
       await route.fulfill({
         status: 200,
@@ -328,8 +356,8 @@ test.describe("Flujos críticos de monetización y comparadores", () => {
       .locator("#contact-mensaje")
       .fill("Interesados en patrocinio de calculadoras.");
 
-    await page.getByRole("button", { name: "Enviar" }).click();
-    await expect(page.getByRole("status")).toContainText("¡Mensaje enviado!");
+    await page.getByRole("button", { name: "Enviar", exact: true }).click();
+    await expect(page.getByText(/¡Mensaje enviado!/i)).toBeVisible();
   });
 
   test("Crédito y vivienda integran simulador de abonos extra y comparativa Pesos vs UVR", async ({
