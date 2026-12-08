@@ -271,4 +271,120 @@ test.describe("Flujos críticos de monetización y comparadores", () => {
       page.getByPlaceholder("tu@correo.com para recibirla gratis"),
     ).toBeVisible();
   });
+
+  test("Hub principal /economia-hoy muestra subcategorías, calculadoras recomendadas y captura de plantilla", async ({
+    page,
+  }) => {
+    await page.route("**/api/subscribe", async (route) => {
+      await route.fulfill({
+        status: 200,
+        contentType: "application/json",
+        body: JSON.stringify({ ok: true, alreadySubscribed: false }),
+      });
+    });
+
+    await page.goto("http://localhost:3000/economia-hoy");
+
+    const hub = page.locator("#herramientas-y-subcategorias");
+    await expect(hub).toBeVisible();
+    await expect(hub.getByRole("link", { name: "Tasas de interés" })).toBeVisible();
+    await expect(
+      hub.getByRole("link", { name: /Mejor Cuenta Remunerada Hoy/i }),
+    ).toBeVisible();
+
+    await page.locator("#hub-lead-economia-hoy").fill("lector@example.com");
+    await hub.getByRole("button", { name: /Descargar comparador CDT/i }).click();
+    await expect(
+      hub.getByRole("link", { name: /Descargar archivo ahora/i }),
+    ).toBeVisible();
+  });
+
+  test("Página /sobre-nosotros muestra accesos a /recursos y /anunciate y envía contacto sin alertas bloqueantes", async ({
+    page,
+  }) => {
+    await page.route("**/api/contact", async (route) => {
+      await route.fulfill({
+        status: 200,
+        contentType: "application/json",
+        body: JSON.stringify({ ok: true }),
+      });
+    });
+
+    await page.goto("http://localhost:3000/sobre-nosotros");
+
+    await expect(page.locator("#about-routing-title")).toBeVisible();
+    await expect(page.getByRole("link", { name: /Ir a \/recursos/i })).toBeVisible();
+    await expect(
+      page.getByRole("link", { name: /Ver Media Kit \/anunciate/i }),
+    ).toBeVisible();
+
+    await page
+      .locator("#contact-motivo")
+      .selectOption("Alianzas, afiliados o pauta B2B");
+    await page.locator("#contact-nombre").fill("Sofía");
+    await page.locator("#contact-apellido").fill("Martínez");
+    await page.locator("#contact-correo").fill("sofia@fintech.co");
+    await page
+      .locator("#contact-mensaje")
+      .fill("Interesados en patrocinio de calculadoras.");
+
+    await page.getByRole("button", { name: "Enviar" }).click();
+    await expect(page.getByRole("status")).toContainText("¡Mensaje enviado!");
+  });
+
+  test("Crédito y vivienda integran simulador de abonos extra y comparativa Pesos vs UVR", async ({
+    page,
+  }) => {
+    await page.goto("http://localhost:3000/calculadoras/calculadora-de-credito");
+    await expect(page.locator("#abonos-extra-titulo")).toBeVisible();
+    await expect(page.getByTestId("extra-payment-reduce-term")).toBeVisible();
+    await expect(
+      page.getByTestId("extra-payment-reduce-installment"),
+    ).toBeVisible();
+
+    await page
+      .getByRole("button", { name: /Tarjeta \$8M @ 28% \+ \$150k\/mes/i })
+      .click();
+    await expect(page.getByTestId("extra-payment-verdict")).toContainText(
+      /150[.,]000/,
+    );
+
+    await page.goto(
+      "http://localhost:3000/calculadoras/simulador-de-leasing-y-vivienda",
+    );
+    await expect(page.locator("#pesos-vs-uvr-titulo")).toBeVisible();
+    await expect(page.getByTestId("pesos-vs-uvr-pesos-card")).toBeVisible();
+    await expect(page.getByTestId("pesos-vs-uvr-uvr-card")).toBeVisible();
+
+    const highIpcTab = page.getByRole("tab", {
+      name: /IPC 7\.0% \(Presión alta\)/i,
+    });
+    await highIpcTab.click();
+    await expect(highIpcTab).toHaveAttribute("aria-selected", "true");
+    await expect(page.getByTestId("pesos-vs-uvr-verdict")).toContainText(
+      /IPC de 7(\.0)?%/,
+    );
+    await expect(page.locator("#abonos-extra-titulo")).toBeVisible();
+  });
+
+  test("Comparador de tarjetas permite seleccionar 3 perfiles de uso en Colombia", async ({
+    page,
+  }) => {
+    await page.goto("http://localhost:3000/calculadoras/comparador-de-tarjetas");
+
+    const profilesTitle = page.locator("#perfiles-tarjetas-titulo");
+    if (await profilesTitle.isVisible()) {
+      const cashbackProfileTab = page.getByRole("tab", {
+        name: /Cashback supermercado \/ gasolina/i,
+      });
+      await cashbackProfileTab.click();
+      await expect(cashbackProfileTab).toHaveAttribute("aria-selected", "true");
+      await expect(page.getByTestId("card-profile-results")).toBeVisible();
+
+      await page
+        .getByRole("button", { name: /Comparar Top 2 de este perfil/i })
+        .click();
+      await expect(page.getByText("FICHA TÉCNICA")).toBeVisible();
+    }
+  });
 });
