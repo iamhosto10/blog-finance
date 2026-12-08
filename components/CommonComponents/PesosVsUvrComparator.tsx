@@ -379,7 +379,7 @@ export default function PesosVsUvrComparator() {
                 }
                 className="inline-flex items-center gap-1.5 rounded-xl bg-secondary px-4 py-2 text-xs font-agrandir font-bold text-background hover:bg-secondary/90 transition-colors"
               >
-                Ver Kit Comprador de Vivienda
+                Comparar en Kit de Vivienda
                 <ArrowRight className="size-3.5" />
               </Link>
               <Link
