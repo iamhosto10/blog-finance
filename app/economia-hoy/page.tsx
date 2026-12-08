@@ -1,7 +1,9 @@
 import ArticleList from "@/components/ArticleList/ArticleList";
 import ArticleShowcase from "@/components/ArticleShowcase/ArticleShowcase";
+import CategoryHubConversionSection from "@/components/CategoryHub/CategoryHubConversionSection";
 import AdBanner from "@/components/CommonComponents/Adsense/AdBanner";
 import ArticleHome from "@/components/Home/ArticleHome/ArticleHome";
+import { buildArticleCollectionItems } from "@/lib/categoryHubs";
 import { getBlogsByCategory } from "@/lib/queries";
 import { Metadata } from "next";
 import React from "react";
@@ -56,6 +58,7 @@ export const metadata: Metadata = {
 
 const page = async () => {
   const blogs = await getBlogsByCategory("Economia Hoy");
+  const featuredBlog = blogs.length > 0 ? blogs[0] : undefined;
   return (
     <>
       <JsonLd
@@ -64,6 +67,7 @@ const page = async () => {
           description:
             "Noticias y análisis sobre bancos en Colombia, criptomonedas, economía del país, regulaciones financieras, tasas de interés e impuestos.",
           path: "/economia-hoy",
+          items: buildArticleCollectionItems(blogs, "economia-hoy"),
         })}
       />
       <div className="container mx-auto flex flex-col gap-16">
@@ -90,7 +94,8 @@ const page = async () => {
           dataAdSlot="7506188604"
         />
         <ArticleList category="Economia Hoy" indexes={[4, 7]} blogs={blogs} />
-        <ArticleHome blog={blogs[Math.floor(Math.random() * blogs.length)]} />
+        {featuredBlog && <ArticleHome blog={featuredBlog} />}
+        <CategoryHubConversionSection sectionPath="economia-hoy" />
 
         <ArticleShowcase blogs={blogs} indexes={[7, 11]} />
         <AdBanner

@@ -39,7 +39,9 @@ import Link from "next/link";
 import Tag from "@/components/CommonComponents/Tag";
 import AdBanner from "@/components/CommonComponents/Adsense/AdBanner";
 import CalculatorResultCta from "@/components/CommonComponents/CalculatorResultCta";
+import ExtraCapitalPaymentSimulator from "@/components/CommonComponents/ExtraCapitalPaymentSimulator";
 import HousingClosingPlanner from "@/components/CommonComponents/HousingClosingPlanner";
+import PesosVsUvrComparator from "@/components/CommonComponents/PesosVsUvrComparator";
 import { FAQ } from "@/components/CommonComponents/FAQ/FAQ";
 import { CALCULATOR_FAQS } from "@/lib/calculatorFaqs";
 
@@ -647,6 +649,8 @@ const ClientPage = () => {
         )}
       </div>
       <HousingClosingPlanner />
+      <PesosVsUvrComparator />
+      <ExtraCapitalPaymentSimulator context="vivienda" />
       <CalculatorResultCta calculatorId="leasing-vivienda" />
       <FAQ data={CALCULATOR_FAQS["simulador-de-leasing-y-vivienda"]} />
     </div>

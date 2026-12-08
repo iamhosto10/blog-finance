@@ -7,7 +7,8 @@ import SubcategoryConversionCta from "@/components/CommonComponents/SubcategoryC
 import ArticleHome from "@/components/Home/ArticleHome/ArticleHome";
 import type { ArticleSectionPath } from "@/lib/articleCta";
 import type { Blog } from "@/lib/interface";
-import { buildCollectionPageJsonLd, formatArticleTitle } from "@/lib/structuredData";
+import { buildArticleCollectionItems } from "@/lib/categoryHubs";
+import { buildCollectionPageJsonLd } from "@/lib/structuredData";
 
 const SECTION_PARENTS: Record<
   ArticleSectionPath,
@@ -47,14 +48,7 @@ export default function SubcategoryPageView({
   intro,
 }: SubcategoryPageViewProps) {
   const featuredBlog = blogs.length > 0 ? blogs[0] : undefined;
-  const jsonLdItems = blogs
-    .slice(0, 10)
-    .filter((post) => Boolean(post.slug?.current))
-    .map((post) => ({
-      name: formatArticleTitle(post),
-      url: `/${post.categories?.[0]?.slug?.current || sectionPath}/${post.slug.current}`,
-      description: post.excerpt,
-    }));
+  const jsonLdItems = buildArticleCollectionItems(blogs, sectionPath);
 
   return (
     <>

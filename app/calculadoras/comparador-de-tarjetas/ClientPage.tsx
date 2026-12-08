@@ -16,6 +16,7 @@ import { formatCOP } from "@/lib/utils";
 import AdBanner from "@/components/CommonComponents/Adsense/AdBanner";
 import B2bSponsorNotice from "@/components/CommonComponents/B2bSponsorNotice";
 import CalculatorResultCta from "@/components/CommonComponents/CalculatorResultCta";
+import CardUsageProfiles from "@/components/CommonComponents/CardUsageProfiles";
 import { FAQ } from "@/components/CommonComponents/FAQ/FAQ";
 import { trackEvent } from "@/lib/gtag";
 import { AFFILIATE_DISCLOSURE_TEXT, isSafeExternalUrl } from "@/lib/affiliates";
@@ -143,6 +144,19 @@ const ClientPage = ({ banks, franchieses, cards }: ComparadorProps) => {
         técnicas, comisiones y valoraciones de distintas entidades. Toma
         decisiones más seguras y eficientes con información clara y detallada.
       </p>
+
+      <CardUsageProfiles
+        cards={cards}
+        selectedCardIds={selectedCards.map((c) => c._id)}
+        onComparePair={(pair) => {
+          setSelectedCards(pair);
+          comparisonSectionRef.current?.scrollIntoView({
+            behavior: "smooth",
+            block: "start",
+          });
+        }}
+        onSelectSingleCard={handleQuickCompareCard}
+      />
 
       {highlightedCards.length > 0 && (
         <section
@@ -1034,7 +1048,9 @@ const ClientPage = ({ banks, franchieses, cards }: ComparadorProps) => {
         {AFFILIATE_DISCLOSURE_TEXT}
       </p>
 
-      <CalculatorResultCta calculatorId="comparador-tarjetas" />
+      <div id="plan-tarjetas-y-deudas">
+        <CalculatorResultCta calculatorId="comparador-tarjetas" />
+      </div>
 
       <B2bSponsorNotice placement="comparador_de_tarjetas" />
 

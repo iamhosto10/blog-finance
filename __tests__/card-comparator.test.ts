@@ -3,6 +3,8 @@ import {
   filterHighlightedCards,
   isNoFeeCard,
   pickDefaultComparisonPair,
+  pickProfileComparisonPair,
+  rankCardsForUsageProfile,
 } from "@/lib/cardComparatorHighlights";
 import type { Card } from "@/lib/interface";
 
@@ -88,5 +90,48 @@ describe("Destacados y comparativa por defecto de tarjetas", () => {
     const pair = pickDefaultComparisonPair([MOCK_CARDS[2], MOCK_CARDS[0]]);
     expect(pair.map((c) => c._id)).toEqual(["card-nu", "card-lulo-old"]);
     expect(pickDefaultComparisonPair([])).toEqual([]);
+  });
+
+  it("ranquea tarjetas por perfil de uso colombiano (sin cuota, cashback y viajes)", () => {
+    const cardsWithTravel: Card[] = [
+      ...MOCK_CARDS,
+      {
+        _id: "card-travel",
+        _type: "cards",
+        name: "Viajera Millas Infinite",
+        cuotaManejo: 25000,
+        score: 91,
+        tasaInteresEfectivaAnual: 27.5,
+        programaRecompensas: "millas",
+        comprasInternacionales: true,
+      },
+    ];
+
+    const zeroFeeRanked = rankCardsForUsageProfile(
+      cardsWithTravel,
+      "zero_fee",
+      1_500_000,
+      2,
+    );
+    expect(zeroFeeRanked.map((r) => r.card._id)).toEqual([
+      "card-nu",
+      "card-rappi",
+    ]);
+
+    const cashbackRanked = rankCardsForUsageProfile(
+      cardsWithTravel,
+      "cashback_daily",
+      2_000_000,
+      2,
+    );
+    expect(cashbackRanked[0].card._id).toBe("card-rappi");
+    expect(cashbackRanked[0].estimatedNetAnnualValueCop).toBeGreaterThan(0);
+
+    const travelPair = pickProfileComparisonPair(
+      cardsWithTravel,
+      "travel_miles",
+      3_000_000,
+    );
+    expect(travelPair[0]._id).toBe("card-travel");
   });
 });

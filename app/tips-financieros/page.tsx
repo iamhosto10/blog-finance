@@ -1,7 +1,9 @@
 import ArticleList from "@/components/ArticleList/ArticleList";
 import ArticleShowcase from "@/components/ArticleShowcase/ArticleShowcase";
+import CategoryHubConversionSection from "@/components/CategoryHub/CategoryHubConversionSection";
 import AdBanner from "@/components/CommonComponents/Adsense/AdBanner";
 import ArticleHome from "@/components/Home/ArticleHome/ArticleHome";
+import { buildArticleCollectionItems } from "@/lib/categoryHubs";
 import { getBlogsByCategory } from "@/lib/queries";
 import { Metadata } from "next";
 import React from "react";
@@ -56,6 +58,7 @@ export const metadata: Metadata = {
 
 const page = async () => {
   const blogs = await getBlogsByCategory("Tips Financieros");
+  const featuredBlog = blogs.length > 0 ? blogs[0] : undefined;
   return (
     <>
       <JsonLd
@@ -64,6 +67,7 @@ const page = async () => {
           description:
             "Consejos prácticos sobre cajeros, bancos, ahorro diario, seguridad financiera, manejo de divisas, historial crediticio y apps útiles.",
           path: "/tips-financieros",
+          items: buildArticleCollectionItems(blogs, "tips-financieros"),
         })}
       />
       <div className="container mx-auto flex flex-col gap-16">
@@ -94,7 +98,8 @@ const page = async () => {
           dataFullWidthResponsive={true}
           dataAdSlot="7506188604"
         />
-        <ArticleHome blog={blogs[Math.floor(Math.random() * blogs.length)]} />
+        {featuredBlog && <ArticleHome blog={featuredBlog} />}
+        <CategoryHubConversionSection sectionPath="tips-financieros" />
         <ArticleShowcase blogs={blogs} indexes={[7, 11]} />
         <AdBanner
           dataAdFormat="auto"

@@ -53,6 +53,11 @@ export const CALCULATOR_FAQS: Record<NonBankCalculatorFaqKey, FaqEntry[]> = {
       description:
         "Conviene cuando la nueva tasa EA reduce al menos 3 a 5 puntos porcentuales frente a tu crédito o tarjeta actual, conservas el mismo plazo restante (sin alargarlo innecesariamente) y el nuevo seguro o cuota de manejo no borra el ahorro en intereses.",
     },
+    {
+      title: "Al hacer abonos extraordinarios a capital, ¿es mejor reducir plazo o reducir cuota?",
+      description:
+        "Reducir plazo genera el mayor ahorro total en intereses porque bajas el capital más rápido y pagas menos meses de deuda y seguros. Reducir cuota solo conviene si necesitas aliviar el flujo de caja mensual de inmediato.",
+    },
   ],
   "calculadora-de-ahorro": [
     {
@@ -108,6 +113,11 @@ export const CALCULATOR_FAQS: Record<NonBankCalculatorFaqKey, FaqEntry[]> = {
       title: "¿Cuánto efectivo debo tener además de la cuota inicial para escriturar?",
       description:
         "Además de la cuota inicial (habitualmente 20% en leasing o 30% en hipotecario, descontando subsidios y cesantías), reserva entre un 2% y un 3,5% del valor del inmueble para avalúo, estudio de títulos, notaría, boleta fiscal y registro.",
+    },
+    {
+      title: "¿Cómo saber en qué año una cuota en UVR supera a una en Pesos Cuota Fija?",
+      description:
+        "Aunque la cuota inicial en UVR suele arrancar entre un 20% y un 30% más baja que en Pesos, se ajusta cada mes con la inflación (IPC). Con una inflación del 5% anual o superior, la cuota UVR suele alcanzar y superar a la de Pesos entre los años 6 y 9 del crédito.",
     },
   ],
   "comparador-de-tarjetas": [
