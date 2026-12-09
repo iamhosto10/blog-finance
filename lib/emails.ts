@@ -79,6 +79,13 @@ export function resolveLeadMagnetForSource(source: string): {
     };
   }
 
+  if (normalized.includes("prima") || normalized.includes("cesantia")) {
+    return {
+      leadMagnet: LEAD_MAGNETS["guia-prima-y-cesantias-colombia"],
+      isCalculatorLead,
+    };
+  }
+
   return {
     leadMagnet: LEAD_MAGNETS["guia-presupuesto-50-30-20-colombia"],
     isCalculatorLead,

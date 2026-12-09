@@ -48,6 +48,7 @@ const structure = {
     "rappi",
     "simulador-de-inversion",
     "simulador-de-leasing-y-vivienda",
+    "calculadora-de-prima-y-cesantias",
   ],
 };
 

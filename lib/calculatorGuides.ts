@@ -18,7 +18,8 @@ export type CalculatorSlug =
   | "simulador-de-inversion"
   | "simulador-de-leasing-y-vivienda"
   | "comparador-de-tarjetas"
-  | "conversor-dolares";
+  | "conversor-dolares"
+  | "calculadora-de-prima-y-cesantias";
 
 export interface GuideCategoryLink {
   label: string;
@@ -257,6 +258,24 @@ const CALCULATOR_GUIDE_PROFILES: Record<CalculatorSlug, CalculatorGuideProfile> 
       },
     ],
     keywords: ["dolar", "trm", "divisa", "usd", "extranjero", "remesa", "viaje", "cambio"],
+  },
+  "calculadora-de-prima-y-cesantias": {
+    sectionTitle: "Guías para sacarle provecho a tu prima y cesantías en Colombia",
+    sectionSubtitle:
+      "Aprende dónde invertir tu prima, cómo usar tus cesantías para vivienda y cómo organizar tu presupuesto.",
+    categoryLinks: [
+      {
+        label: "Ahorro y presupuesto",
+        href: "/finanzas-personales/ahorro-y-presupuesto",
+        description: "Cómo distribuir primas, cesantías y fondo de emergencia sin malgastar.",
+      },
+      {
+        label: "Comprar vivienda",
+        href: "/finanzas-personales/comprar-vivienda",
+        description: "Usa tus cesantías como cuota inicial en vivienda VIS o No VIS.",
+      },
+    ],
+    keywords: ["prima", "cesantias", "ahorro", "presupuesto", "vivienda", "cdt", "rentabilidad", "salario"],
   },
 };
 

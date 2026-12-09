@@ -160,7 +160,9 @@ test.describe("Flujos críticos de monetización y comparadores", () => {
     await page.goto("http://localhost:3000/calculadoras/calculadora-de-ahorro");
     await expect(page.locator("#mini-simulador-impacto-titulo")).toBeVisible();
 
-    const gmfSwitch = page.getByRole("switch");
+    const gmfSwitch = page
+      .locator("#mini-simulador-impacto-neto")
+      .getByRole("switch");
     const initialNetText = await page
       .getByTestId("net-impact-net-gain")
       .textContent();
@@ -414,5 +416,53 @@ test.describe("Flujos críticos de monetización y comparadores", () => {
         .click();
       await expect(page.getByText("FICHA TÉCNICA")).toBeVisible();
     }
+  });
+
+  test("Planificador inverso IPC en ahorro, downsell gratuito en /recursos y calculadora de prima y cesantías", async ({
+    page,
+  }) => {
+    await page.goto("http://localhost:3000/calculadoras/calculadora-de-ahorro");
+    await expect(page.locator("#planificador-meta-titulo")).toBeVisible();
+    const monthlyBefore = await page
+      .getByTestId("savings-goal-monthly")
+      .textContent();
+
+    await page
+      .getByRole("button", { name: /Cuota inicial \(\$45M \/ 36m\)/i })
+      .click();
+    const monthlyAfter = await page
+      .getByTestId("savings-goal-monthly")
+      .textContent();
+    expect(monthlyAfter).not.toBe(monthlyBefore);
+
+    await page
+      .getByRole("button", { name: /Cargar en tabla y gráfico/i })
+      .click();
+    await expect(page.getByText("RESULTADOS")).toBeVisible();
+
+    await page.goto("http://localhost:3000/recursos");
+    await expect(page.locator("#downsell-gratuito-titulo")).toBeVisible();
+    await expect(
+      page.getByRole("button", { name: /DESCARGAR GRATIS \(\.CSV\)/i }),
+    ).toBeVisible();
+
+    await page.goto(
+      "http://localhost:3000/calculadoras/calculadora-de-prima-y-cesantias",
+    );
+    await expect(
+      page.locator("#simulador-prima-cesantias-titulo"),
+    ).toBeVisible();
+    await page
+      .getByRole("button", { name: /1 SMMLV 2026/i })
+      .click();
+    await expect(page.getByTestId("prima-servicios-value")).toContainText(
+      /1[.,]000[.,]000/,
+    );
+    await expect(page.getByTestId("cesantias-value")).toContainText(
+      /2[.,]000[.,]000/,
+    );
+    await expect(page.getByTestId("intereses-cesantias-value")).toContainText(
+      /240[.,]000/,
+    );
   });
 });

@@ -217,7 +217,7 @@ const Clientpage = () => {
                 Pauta, Patrocinios y Afiliados
               </h3>
               <p className="font-canva-sans text-sm text-tertiary/85">
-                Consulta formatos de visibilidad en nuestras 15 calculadoras, artículos patrocinados y alianzas CPA en Colombia.
+                Consulta formatos de visibilidad en nuestras 16 calculadoras, artículos patrocinados y alianzas CPA en Colombia.
               </p>
             </div>
             <span className="inline-flex items-center gap-1.5 text-xs font-agrandir font-bold text-secondary">

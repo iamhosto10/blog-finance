@@ -3,16 +3,17 @@
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
-  ArrowRight,
   CalendarCheck,
   Check,
   CheckCircle2,
   Clock,
   Copy,
+  Download,
   FileSpreadsheet,
   Home,
   ShieldCheck,
   Sparkles,
+  ArrowRight,
 } from "lucide-react";
 import {
   type BrebPaymentInstructions,
@@ -21,6 +22,8 @@ import {
   RECURSOS_FAQS,
   RecursoItem,
 } from "@/lib/recursos";
+import { FREE_LEAD_MAGNET_OPTIONS } from "@/lib/leadMagnets";
+import { submitLeadMagnetSubscription } from "@/lib/leadMagnetClient";
 import { trackEvent } from "@/lib/gtag";
 import { Button } from "@/components/ui/button";
 
@@ -52,6 +55,10 @@ export default function RecursosClient() {
     submittedEmail: string;
   } | null>(null);
   const [copiedKey, setCopiedKey] = useState(false);
+  const [freeSlug, setFreeSlug] = useState<string>(FREE_LEAD_MAGNET_OPTIONS[0].slug);
+  const [freeEmail, setFreeEmail] = useState("");
+  const [freeStatus, setFreeStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
+  const [freeFeedback, setFreeFeedback] = useState("");
   const formRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
@@ -146,6 +153,40 @@ export default function RecursosClient() {
     } catch {
       setStatus("error");
       setFeedback("Error de conexión. Inténtalo nuevamente en unos segundos.");
+    }
+  }
+
+  const selectedFreeResource =
+    FREE_LEAD_MAGNET_OPTIONS.find((item) => item.slug === freeSlug) ??
+    FREE_LEAD_MAGNET_OPTIONS[0];
+
+  async function handleFreeDownloadSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const cleanedEmail = freeEmail.trim();
+    if (!cleanedEmail) return;
+
+    setFreeStatus("loading");
+    setFreeFeedback("");
+
+    try {
+      const result = await submitLeadMagnetSubscription({
+        email: cleanedEmail,
+        source: "recursos_downsell_free",
+        fileSlug: selectedFreeResource.slug,
+        trackingContext: { placement: "recursos_downsell" },
+      });
+
+      if (result.ok) {
+        setFreeStatus("success");
+        setFreeFeedback(result.message);
+        setFreeEmail("");
+      } else {
+        setFreeStatus("error");
+        setFreeFeedback(result.message);
+      }
+    } catch {
+      setFreeStatus("error");
+      setFreeFeedback("Error de conexión. Inténtalo nuevamente en unos segundos.");
     }
   }
 
@@ -550,6 +591,134 @@ export default function RecursosClient() {
               </div>
             )}
           </form>
+        </div>
+      </section>
+
+      {/* Downsell gratuito: plantillas .CSV sin costo */}
+      <section
+        id="recursos-gratuitos"
+        aria-labelledby="downsell-gratuito-titulo"
+        className="rounded-3xl border-2 border-primary/50 bg-primary-foreground p-6 md:p-8 shadow-sm flex flex-col gap-6"
+      >
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-3">
+          <div className="space-y-1.5 max-w-2xl">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-primary/30 px-3 py-1 text-xs font-agrandir font-bold uppercase text-secondary">
+              <Download className="size-3.5" />
+              ¿Prefieres probar gratis primero?
+            </span>
+            <h2
+              id="downsell-gratuito-titulo"
+              className="font-agrandir font-bold text-2xl md:text-3xl text-secondary"
+            >
+              Descarga nuestras 5 plantillas gratuitas (.CSV) para Excel y Sheets
+            </h2>
+            <p className="font-canva-sans text-sm text-tertiary/85">
+              Si todavía no necesitas la versión PRO automatizada, elige una hoja base gratuita para
+              Colombia y recíbela al instante ingresando tu correo.
+            </p>
+          </div>
+          <Link
+            href="/guias"
+            className="inline-flex items-center gap-1.5 text-xs md:text-sm font-agrandir font-bold text-secondary hover:underline shrink-0"
+          >
+            Explorar guías y calculadoras
+            <ArrowRight className="size-4" />
+          </Link>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-3" role="radiogroup" aria-label="Plantillas gratuitas disponibles">
+          {FREE_LEAD_MAGNET_OPTIONS.map((item) => {
+            const active = item.slug === selectedFreeResource.slug;
+            return (
+              <button
+                key={item.slug}
+                type="button"
+                role="radio"
+                aria-checked={active}
+                onClick={() => {
+                  setFreeSlug(item.slug);
+                  setFreeStatus("idle");
+                  setFreeFeedback("");
+                  trackEvent("recursos_free_template_select", {
+                    file_slug: item.slug,
+                  });
+                }}
+                className={`rounded-2xl p-4 text-left border-2 transition-all cursor-pointer flex flex-col gap-1.5 ${
+                  active
+                    ? "border-secondary bg-white shadow-md"
+                    : "border-secondary/15 bg-white/75 hover:border-secondary/40"
+                }`}
+              >
+                <span className="inline-flex self-start rounded-full bg-primary/25 px-2.5 py-0.5 text-[11px] font-agrandir font-bold text-secondary">
+                  {item.badge}
+                </span>
+                <span className="font-agrandir font-bold text-sm text-tertiary leading-snug">
+                  {item.title}
+                </span>
+                <span className="font-canva-sans text-xs text-tertiary/80 leading-relaxed">
+                  {item.summary}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="rounded-2xl bg-white border border-secondary/20 p-4 md:p-5 flex flex-col gap-3">
+          <p className="font-canva-sans text-sm text-tertiary">
+            <strong className="font-agrandir text-secondary">Seleccionada:</strong>{" "}
+            {selectedFreeResource.title}
+          </p>
+
+          {freeStatus === "success" ? (
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl bg-primary-foreground border border-secondary/20 p-3.5">
+              <p className="flex items-center gap-2 text-sm font-canva-sans font-semibold text-secondary">
+                <CheckCircle2 className="size-4 shrink-0" />
+                {freeFeedback}
+              </p>
+              <a
+                href={`/api/files/${selectedFreeResource.slug}`}
+                className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-secondary px-4 py-2 text-xs font-agrandir font-bold text-white hover:bg-secondary/90 shrink-0"
+              >
+                <Download className="size-4" />
+                Descargar archivo ahora
+              </a>
+            </div>
+          ) : (
+            <form
+              onSubmit={handleFreeDownloadSubmit}
+              className="flex flex-col sm:flex-row gap-3"
+              aria-label="Formulario de descarga gratuita de plantillas Monopolombiano"
+            >
+              <label htmlFor="recursos-free-email" className="sr-only">
+                Correo electrónico para descargar plantilla gratuita
+              </label>
+              <input
+                id="recursos-free-email"
+                type="email"
+                required
+                value={freeEmail}
+                onChange={(e) => setFreeEmail(e.target.value)}
+                placeholder="tu@correo.com para descargar gratis (.CSV)"
+                disabled={freeStatus === "loading"}
+                className="w-full sm:flex-1 rounded-xl border border-secondary/25 bg-background px-4 py-2.5 text-sm text-tertiary focus:outline-none focus:ring-2 focus:ring-secondary"
+              />
+              <Button
+                type="submit"
+                variant="primary"
+                disabled={freeStatus === "loading"}
+                className="rounded-xl px-6 py-2.5 font-agrandir font-bold cursor-pointer shrink-0"
+              >
+                <Download className="size-4 mr-1.5" />
+                {freeStatus === "loading" ? "PREPARANDO..." : "DESCARGAR GRATIS (.CSV)"}
+              </Button>
+            </form>
+          )}
+
+          {freeStatus === "error" && (
+            <p className="text-xs font-canva-sans font-medium text-red-700" role="alert">
+              {freeFeedback}
+            </p>
+          )}
         </div>
       </section>
 

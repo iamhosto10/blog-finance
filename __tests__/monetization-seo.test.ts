@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import {
   CALCULATOR_CTA_CONFIG,
+  FREE_LEAD_MAGNET_OPTIONS,
   getCalculatorCtaConfig,
   getLeadMagnetBySlug,
   type CalculatorCtaId,
@@ -71,6 +72,14 @@ describe("Lead Magnets y /api/files/[slug]", () => {
     expect(csvCdt).toContain("Cuenta Remunerada");
     expect(csvCdt).toContain("4x1000");
 
+    const prima = getLeadMagnetBySlug("guia-prima-y-cesantias-colombia");
+    expect(prima).toBeDefined();
+    const csvPrima = prima!.buildContent();
+    expect(csvPrima.startsWith("\uFEFF")).toBe(true);
+    expect(csvPrima).toContain("PRIMA DE SERVICIOS");
+    expect(csvPrima).toContain("CESANTÍAS");
+    expect(FREE_LEAD_MAGNET_OPTIONS).toHaveLength(5);
+
     expect(getLeadMagnetBySlug("slug-que-no-existe")).toBeUndefined();
   });
 
@@ -85,6 +94,7 @@ describe("Lead Magnets y /api/files/[slug]", () => {
       "inversion",
       "comparador-tarjetas",
       "conversor-dolares",
+      "prima-cesantias",
     ]);
 
     for (const id of ids) {
@@ -298,6 +308,7 @@ describe("Copy dinámico de tasas (profitabilityCopy) y validación de URLs de a
       "simulador-de-leasing-y-vivienda",
       "comparador-de-tarjetas",
       "conversor-dolares",
+      "calculadora-de-prima-y-cesantias",
     ];
 
     for (const key of keys) {
