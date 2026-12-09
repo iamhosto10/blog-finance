@@ -116,6 +116,10 @@ const menuItems = [
         label: "Conversor de dolares",
         href: "/calculadoras/conversor-dolares",
       },
+      {
+        label: "Calculadora de prima y cesantías",
+        href: "/calculadoras/calculadora-de-prima-y-cesantias",
+      },
     ],
   },
   {

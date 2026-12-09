@@ -7,7 +7,8 @@ export type NonBankCalculatorFaqKey =
   | "simulador-de-inversion"
   | "simulador-de-leasing-y-vivienda"
   | "comparador-de-tarjetas"
-  | "conversor-dolares";
+  | "conversor-dolares"
+  | "calculadora-de-prima-y-cesantias";
 
 export const CALCULATOR_FAQS: Record<NonBankCalculatorFaqKey, FaqEntry[]> = {
   "calculadora-de-rentabilidad": [
@@ -75,6 +76,11 @@ export const CALCULATOR_FAQS: Record<NonBankCalculatorFaqKey, FaqEntry[]> = {
       description:
         "Como referencia práctica en Colombia, destina el 50% de tu ingreso neto a necesidades básicas, 30% a deseos o estilo de vida y al menos el 20% a ahorro, fondo de emergencia o abono extra a deudas.",
     },
+    {
+      title: "¿Cómo calcular cuánto ahorrar al mes teniendo en cuenta la inflación (IPC) en Colombia?",
+      description:
+        "Debes proyectar tu meta futura multiplicándola por (1 + inflación anual)^(años) y luego calcular el aporte mensual necesario según la tasa EA de tu cuenta o CDT. Nuestro planificador inverso realiza ese ajuste automáticamente para proteger tu poder adquisitivo.",
+    },
   ],
   "simulador-de-inversion": [
     {
@@ -91,6 +97,11 @@ export const CALCULATOR_FAQS: Record<NonBankCalculatorFaqKey, FaqEntry[]> = {
       title: "¿Cómo influyen los aportes mensuales periódicos en el resultado final?",
       description:
         "Mantener aportes constantes cada mes suaviza el impacto de la tasa y multiplica el efecto del interés compuesto; incluso montos pequeños sostenidos durante varios años superan a un aporte único inicial.",
+    },
+    {
+      title: "¿Qué es la rentabilidad real de una inversión después de inflación (IPC)?",
+      description:
+        "La rentabilidad real mide cuánto crece tu poder de compra por encima del IPC anual en Colombia: se calcula con la fórmula de Fisher ((1 + tasa EA) / (1 + inflación)) - 1. Si inviertes al 10% EA con un IPC del 5,2%, tu rentabilidad real bruta es del 4,56% anual.",
     },
   ],
   "simulador-de-leasing-y-vivienda": [
@@ -157,6 +168,28 @@ export const CALCULATOR_FAQS: Record<NonBankCalculatorFaqKey, FaqEntry[]> = {
       title: "¿Qué es la conversión dinámica de divisas (DCC) y por qué encarece tus pagos en USD?",
       description:
         "La conversión dinámica de divisas ocurre cuando un datáfono o comercio extranjero te ofrece cobrar en pesos colombianos (COP) en lugar de dólares (USD). Ese cambio instantáneo suele incluir un margen oculto del 4% al 8% sobre la TRM, mucho más caro que dejar que tu banco o cuenta multimoneda liquide la compra en USD.",
+    },
+  ],
+  "calculadora-de-prima-y-cesantias": [
+    {
+      title: "¿Cómo se calcula la prima de servicios en Colombia?",
+      description:
+        "Según el artículo 306 del Código Sustantivo del Trabajo, la prima equivale a un mes de salario por cada año trabajado (pagada mitad en junio y mitad en diciembre): (Salario base mensual con auxilio de transporte si aplica × días trabajados en el semestre) ÷ 360. Se paga hasta el 30 de junio y hasta el 20 de diciembre.",
+    },
+    {
+      title: "¿El auxilio de transporte se incluye en la prima y las cesantías en 2026?",
+      description:
+        "Sí. Quienes devengan hasta 2 SMMLV ($3.501.810 COP en 2026) reciben auxilio de transporte ($249.095 COP en 2026), y por ley debe sumarse al salario base tanto para liquidar la prima de servicios como las cesantías e intereses.",
+    },
+    {
+      title: "¿Cuándo se pagan las cesantías y los intereses a las cesantías?",
+      description:
+        "Los intereses a las cesantías (12% anual proporcional a los días trabajados) se pagan directamente al trabajador a más tardar el 31 de enero. Las cesantías (un mes de salario base por año trabajado) las consigna el empleador en el fondo elegido hasta el 14 de febrero.",
+    },
+    {
+      title: "¿Qué conviene hacer con la prima de junio o diciembre en Colombia?",
+      description:
+        "Lo más recomendable es dividirla con propósito: destinar una parte a pagar deudas con tasas altas (tarjetas o créditos de consumo), otra parte a fortalecer tu fondo de emergencia en una cuenta remunerada EA o CDT, y reservar un porcentaje definido para gastos de temporada.",
     },
   ],
 };

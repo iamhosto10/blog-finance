@@ -93,7 +93,7 @@ describe("Enlazado interno calculadoras -> artículos (resolveCalculatorGuides)"
     expect(gDolar.articles[0].href).toBe("/tips-financieros/entender-dolar-trm-viajes");
   });
 
-  it("resuelve guías y enlaces de categoría válidos para las 15 calculadoras incluso sin artículos", () => {
+  it("resuelve guías y enlaces de categoría válidos para las 16 calculadoras incluso sin artículos", () => {
     const allSlugs: CalculatorSlug[] = [
       "4x1000",
       "nu",
@@ -110,6 +110,7 @@ describe("Enlazado interno calculadoras -> artículos (resolveCalculatorGuides)"
       "simulador-de-leasing-y-vivienda",
       "comparador-de-tarjetas",
       "conversor-dolares",
+      "calculadora-de-prima-y-cesantias",
     ];
 
     for (const slug of allSlugs) {

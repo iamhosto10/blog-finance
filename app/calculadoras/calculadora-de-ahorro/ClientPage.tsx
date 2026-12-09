@@ -45,6 +45,11 @@ import Tag from "@/components/CommonComponents/Tag";
 import AdBanner from "@/components/CommonComponents/Adsense/AdBanner";
 import CalculatorResultCta from "@/components/CommonComponents/CalculatorResultCta";
 import NetYieldMiniSimulator from "@/components/CommonComponents/NetYieldMiniSimulator";
+import SavingsGoalPlanner, {
+  type AppliedSavingsPlan,
+} from "@/components/CommonComponents/SavingsGoalPlanner";
+import { SAVINGS_CALCULATOR_PRESETS } from "@/lib/savingsGoalPlanner";
+import { trackEvent } from "@/lib/gtag";
 import { FAQ } from "@/components/CommonComponents/FAQ/FAQ";
 import { CALCULATOR_FAQS } from "@/lib/calculatorFaqs";
 
@@ -187,17 +192,17 @@ const ClientPage = () => {
   const handleChangeCompounding = (e: React.ChangeEvent<HTMLSelectElement>) => {
     setInputs({ ...inputs, compounding: e.target.value });
   };
-  const calculate = () => {
+  const calculateWithValues = (nextInputs: typeof inputs) => {
     setShow(true);
     const result = calcSavingsSchedule({
-      initialAmount: Number(convertStringtoNumber(inputs.initialAmount)),
-      years: inputs.years,
-      annualRatePct: Number(convertStringtoNumber(inputs.interest)),
+      initialAmount: Number(convertStringtoNumber(nextInputs.initialAmount)),
+      years: Number(nextInputs.years),
+      annualRatePct: Number(convertStringtoNumber(nextInputs.interest)),
       additionalContribution: Number(
-        convertStringtoNumber(inputs.contributions)
+        convertStringtoNumber(nextInputs.contributions)
       ),
-      contributionFrequency: inputs.frecuency as Frequency,
-      compounding: inputs.compounding as Compounding,
+      contributionFrequency: nextInputs.frecuency as Frequency,
+      compounding: nextInputs.compounding as Compounding,
       timing: "end",
     });
     const totales: CalcResultTotales = {
@@ -207,6 +212,45 @@ const ClientPage = () => {
     };
     setDataValues(result.rows);
     setTotales(totales);
+  };
+
+  const calculate = () => {
+    calculateWithValues(inputs);
+  };
+
+  const handleQuickPreset = (presetId: string) => {
+    const preset = SAVINGS_CALCULATOR_PRESETS.find((p) => p.id === presetId);
+    if (!preset) return;
+    const nextInputs = {
+      initialAmount: convertNumbertoString(preset.initialAmount),
+      years: preset.years,
+      interest: String(preset.interest),
+      contributions: convertNumbertoString(preset.contributions),
+      frecuency: "monthly",
+      compounding: "monthly",
+    };
+    setInputs(nextInputs);
+    calculateWithValues(nextInputs);
+    trackEvent("savings_quick_preset_click", {
+      calculator: "calculadora-de-ahorro",
+      preset_id: presetId,
+    });
+  };
+
+  const handleApplyGoalPlan = (plan: AppliedSavingsPlan) => {
+    const nextInputs = {
+      initialAmount: convertNumbertoString(plan.initialCapitalCop),
+      years: plan.years,
+      interest: String(plan.annualYieldEaPercent),
+      contributions: convertNumbertoString(plan.monthlyDepositCop),
+      frecuency: "monthly",
+      compounding: "monthly",
+    };
+    setInputs(nextInputs);
+    calculateWithValues(nextInputs);
+    document
+      .getElementById("calculadora-ahorro-principal")
+      ?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
   const translator = (ele: string) => {
@@ -277,8 +321,26 @@ const ClientPage = () => {
         dataFullWidthResponsive={true}
         dataAdSlot="7506188604"
       />
-      <div className="w-full rounded-2xl bg-primary-background/50">
-        <div className="w-full flex flex-row items-center justify-center bg-primary-foreground rounded-t-2xl lg:max-h-8 gap-2">
+      <div
+        id="calculadora-ahorro-principal"
+        className="w-full rounded-2xl bg-primary-background/50"
+      >
+        <div className="w-full flex flex-wrap items-center justify-center gap-2 bg-primary-foreground/90 rounded-t-2xl px-4 py-3 border-b border-secondary/15">
+          <span className="text-xs font-agrandir font-bold uppercase text-secondary mr-1">
+            Presets 1 clic:
+          </span>
+          {SAVINGS_CALCULATOR_PRESETS.map((preset) => (
+            <button
+              key={preset.id}
+              type="button"
+              onClick={() => handleQuickPreset(preset.id)}
+              className="rounded-lg border border-secondary/25 bg-white px-3 py-1 text-xs font-agrandir font-bold text-secondary hover:bg-primary/25 transition-colors cursor-pointer"
+            >
+              {preset.label}
+            </button>
+          ))}
+        </div>
+        <div className="w-full flex flex-row items-center justify-center bg-primary-foreground lg:max-h-8 gap-2">
           <h3 className="text-sm lg:text-lg font-agrandir font-bold text-tertiary py-1">
             ¿CANTIDAD INICIAL?
           </h3>
@@ -650,6 +712,7 @@ const ClientPage = () => {
           <div className="flex flex-col items-center py-6 px-5 lg:px-14 gap-10"></div>
         )}
       </div>
+      <SavingsGoalPlanner context="ahorro" onApplyPlan={handleApplyGoalPlan} />
       <NetYieldMiniSimulator
         variant="calculator"
         contextSlug="calculadora-de-ahorro"

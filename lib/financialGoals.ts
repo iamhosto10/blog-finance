@@ -77,6 +77,13 @@ export const FINANCIAL_GOALS: FinancialGoalDefinition[] = [
         summary: "Calcula el crecimiento de tu capital a mediano y largo plazo.",
       },
       {
+        slug: "calculadora-de-prima-y-cesantias",
+        label: "Calculadora de Prima y Cesantías",
+        href: "/calculadoras/calculadora-de-prima-y-cesantias",
+        summary: "Liquida tu prima de junio/diciembre, cesantías e intereses del 12% en Colombia.",
+        isFeatured: true,
+      },
+      {
         slug: "nu",
         label: "Simulador Nu Colombia",
         href: "/calculadoras/nu",
@@ -310,7 +317,7 @@ export const GUIAS_FAQS: FaqEntry[] = [
       "Si necesitas disponibilidad inmediata (fondo de emergencia), una cuenta remunerada suele ser mejor; si no tocarás el dinero por 6 a 12 meses, compara ambos netos tras retención en la fuente (7% en cuentas vs. 4% en CDT) en nuestro comparador CDT vs. Cuenta.",
   },
   {
-    title: "¿Las 15 calculadoras y las guías del hub son gratuitas?",
+    title: "¿Las 16 calculadoras y las guías del hub son gratuitas?",
     description:
       "Sí. Todas las calculadoras, comparadores y artículos educativos de Monopolombiano son 100% gratuitos. Adicionalmente, en /recursos ofrecemos plantillas PRO en Excel/Google Sheets y diagnóstico financiero 1-a-1 opcional.",
   },

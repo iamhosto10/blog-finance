@@ -39,6 +39,11 @@ import Tag from "@/components/CommonComponents/Tag";
 import AdBanner from "@/components/CommonComponents/Adsense/AdBanner";
 import CalculatorResultCta from "@/components/CommonComponents/CalculatorResultCta";
 import NetYieldMiniSimulator from "@/components/CommonComponents/NetYieldMiniSimulator";
+import SavingsGoalPlanner, {
+  type AppliedSavingsPlan,
+} from "@/components/CommonComponents/SavingsGoalPlanner";
+import { SAVINGS_CALCULATOR_PRESETS } from "@/lib/savingsGoalPlanner";
+import { trackEvent } from "@/lib/gtag";
 import { FAQ } from "@/components/CommonComponents/FAQ/FAQ";
 import { CALCULATOR_FAQS } from "@/lib/calculatorFaqs";
 
@@ -186,28 +191,33 @@ const ClientPage = () => {
     setInputs({ ...inputs, [key]: convertNumbertoString(newValue) });
   }
 
-  const calculate = () => {
+  const calculateWithValues = (
+    nextInputs: typeof inputs,
+    nextVariance = variance,
+  ) => {
     setShow(true);
-    const variance1 = Number(inputs.interest) - Number(variance);
-    const variance2 = Number(inputs.interest) + Number(variance);
+    const baseRate = Number(convertStringtoNumber(nextInputs.interest));
+    const parsedVariance = Number(nextVariance || 0);
+    const variance1 = baseRate - parsedVariance;
+    const variance2 = baseRate + parsedVariance;
 
     const results = simulateInvestment(
-      Number(convertStringtoNumber(inputs.initialAmount)),
-      Number(convertStringtoNumber(inputs.contributions)),
+      Number(convertStringtoNumber(nextInputs.initialAmount)),
+      Number(convertStringtoNumber(nextInputs.contributions)),
       variance1,
-      inputs.years
+      Number(nextInputs.years)
     );
     const results1 = simulateInvestment(
-      Number(convertStringtoNumber(inputs.initialAmount)),
-      Number(convertStringtoNumber(inputs.contributions)),
-      Number(convertStringtoNumber(inputs.interest)),
-      inputs.years
+      Number(convertStringtoNumber(nextInputs.initialAmount)),
+      Number(convertStringtoNumber(nextInputs.contributions)),
+      baseRate,
+      Number(nextInputs.years)
     );
     const results2 = simulateInvestment(
-      Number(convertStringtoNumber(inputs.initialAmount)),
-      Number(convertStringtoNumber(inputs.contributions)),
+      Number(convertStringtoNumber(nextInputs.initialAmount)),
+      Number(convertStringtoNumber(nextInputs.contributions)),
       variance2,
-      inputs.years
+      Number(nextInputs.years)
     );
     const totales: CalcResultTotales = {
       totalContributed: results.totalContributed,
@@ -218,6 +228,45 @@ const ClientPage = () => {
     setDataValues1(results1.table);
     setDataValues2(results2.table);
     setTotales(totales);
+  };
+
+  const calculate = () => {
+    calculateWithValues(inputs, variance);
+  };
+
+  const handleQuickPreset = (presetId: string) => {
+    const preset = SAVINGS_CALCULATOR_PRESETS.find((p) => p.id === presetId);
+    if (!preset) return;
+    const nextInputs = {
+      initialAmount: convertNumbertoString(preset.initialAmount),
+      years: preset.years,
+      interest: String(preset.interest),
+      contributions: convertNumbertoString(preset.contributions),
+    };
+    const nextVariance = "2";
+    setInputs(nextInputs);
+    setVariance(nextVariance);
+    calculateWithValues(nextInputs, nextVariance);
+    trackEvent("investment_quick_preset_click", {
+      calculator: "simulador-de-inversion",
+      preset_id: presetId,
+    });
+  };
+
+  const handleApplyGoalPlan = (plan: AppliedSavingsPlan) => {
+    const nextInputs = {
+      initialAmount: convertNumbertoString(plan.initialCapitalCop),
+      years: plan.years,
+      interest: String(plan.annualYieldEaPercent),
+      contributions: convertNumbertoString(plan.monthlyDepositCop),
+    };
+    const nextVariance = "2";
+    setInputs(nextInputs);
+    setVariance(nextVariance);
+    calculateWithValues(nextInputs, nextVariance);
+    document
+      .getElementById("simulador-inversion-principal")
+      ?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
   return (
@@ -265,8 +314,26 @@ const ClientPage = () => {
         dataFullWidthResponsive={true}
         dataAdSlot="7506188604"
       />
-      <div className="w-full rounded-2xl bg-primary-background/50">
-        <div className="w-full flex flex-row items-center justify-center bg-primary-foreground rounded-t-2xl lg:max-h-8 gap-2">
+      <div
+        id="simulador-inversion-principal"
+        className="w-full rounded-2xl bg-primary-background/50"
+      >
+        <div className="w-full flex flex-wrap items-center justify-center gap-2 bg-primary-foreground/90 rounded-t-2xl px-4 py-3 border-b border-secondary/15">
+          <span className="text-xs font-agrandir font-bold uppercase text-secondary mr-1">
+            Presets 1 clic:
+          </span>
+          {SAVINGS_CALCULATOR_PRESETS.map((preset) => (
+            <button
+              key={preset.id}
+              type="button"
+              onClick={() => handleQuickPreset(preset.id)}
+              className="rounded-lg border border-secondary/25 bg-white px-3 py-1 text-xs font-agrandir font-bold text-secondary hover:bg-primary/25 transition-colors cursor-pointer"
+            >
+              {preset.label}
+            </button>
+          ))}
+        </div>
+        <div className="w-full flex flex-row items-center justify-center bg-primary-foreground lg:max-h-8 gap-2">
           <h3 className="text-sm lg:text-lg font-agrandir font-bold text-tertiary py-1">
             ¿CANTIDAD INICIAL?
           </h3>
@@ -593,6 +660,7 @@ const ClientPage = () => {
           <div className="flex flex-col items-center py-6 px-5 lg:px-14 gap-10"></div>
         )}
       </div>
+      <SavingsGoalPlanner context="inversion" onApplyPlan={handleApplyGoalPlan} />
       <NetYieldMiniSimulator
         variant="calculator"
         contextSlug="simulador-de-inversion"

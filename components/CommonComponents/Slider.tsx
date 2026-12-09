@@ -50,6 +50,12 @@ const items = [
     icon: "/icons/cdt.svg",
     href: "calculadoras/conversor-dolares",
   },
+  {
+    title: "Calculadora de Prima y Cesantías",
+    subtitle: "💼 Liquida prima, cesantías e intereses",
+    icon: "/icons/calculadora.svg",
+    href: "calculadoras/calculadora-de-prima-y-cesantias",
+  },
 ];
 
 // Carrusel infinito animado solo con CSS (.animate-marquee): antes se hacía

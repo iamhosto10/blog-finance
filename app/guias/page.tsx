@@ -14,7 +14,7 @@ import GuiasClient from "./GuiasClient";
 export const metadata = buildSubcategoryMetadata({
   title: "Guías Financieras por Meta en Colombia",
   description:
-    "Explora las 15 calculadoras gratuitas, artículos clave y plantillas descargables de Monopolombiano organizados por meta financiera: ahorro y rentabilidad, deudas y tarjetas, compra de vivienda e impuestos 4x1000 y dólar.",
+    "Explora las 16 calculadoras gratuitas, artículos clave y plantillas descargables de Monopolombiano organizados por meta financiera: ahorro y rentabilidad, deudas y tarjetas, compra de vivienda e impuestos 4x1000 y dólar.",
   keywords: [
     "guías finanzas personales Colombia",
     "calculadoras financieras por meta",
@@ -25,7 +25,7 @@ export const metadata = buildSubcategoryMetadata({
   ],
   path: "/guias",
   openGraphDescription:
-    "Ruta guiada con las 15 calculadoras, artículos y plantillas gratuitas de Monopolombiano según tu objetivo financiero en Colombia.",
+    "Ruta guiada con las 16 calculadoras, artículos y plantillas gratuitas de Monopolombiano según tu objetivo financiero en Colombia.",
   twitterDescription:
     "Calculadoras, guías y plantillas gratuitas organizadas por meta financiera en Colombia.",
 });

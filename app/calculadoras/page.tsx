@@ -119,6 +119,14 @@ const subcategories = [
     icon: "/assets/calculadoras/conversorDeDolares.png",
     buttonText: "Convertir",
   },
+  {
+    label: "Calculadora de Prima y Cesantías",
+    href: "/calculadoras/calculadora-de-prima-y-cesantias",
+    description:
+      "Liquida gratis tu prima de junio o diciembre, cesantías e intereses del 12% en Colombia con auxilio de transporte 2026 y proyecta cuánto rinde en tu cuenta.",
+    icon: "/assets/calculadoras/calculadoraDeAhorro.png",
+    buttonText: "Liquidar",
+  },
 ];
 const Page = () => {
   return (
@@ -159,7 +167,7 @@ const Page = () => {
             <strong className="text-secondary font-agrandir">
               ¿No sabes por cuál calculadora empezar?
             </strong>{" "}
-            Explora nuestras 15 herramientas organizadas por meta financiera o accede a plantillas PRO en Excel y Sheets.
+            Explora nuestras 16 herramientas organizadas por meta financiera o accede a plantillas PRO en Excel y Sheets.
           </p>
           <div className="flex flex-wrap items-center gap-2 shrink-0">
             <Link

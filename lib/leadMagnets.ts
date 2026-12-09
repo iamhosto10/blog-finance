@@ -14,7 +14,8 @@ export type CalculatorCtaId =
   | "rentabilidad"
   | "inversion"
   | "comparador-tarjetas"
-  | "conversor-dolares";
+  | "conversor-dolares"
+  | "prima-cesantias";
 
 export interface CalculatorCtaConfig {
   id: CalculatorCtaId;
@@ -155,7 +156,72 @@ export const LEAD_MAGNETS: Record<string, BuiltInLeadMagnet> = {
         ["Compara las tasas EA vigentes hoy en https://monopolombiano.com/calculadoras/calculadora-de-rentabilidad o da el salto con nuestra Plantilla PRO en https://monopolombiano.com/recursos", "", "", "", "", ""],
       ]),
   },
+  "guia-prima-y-cesantias-colombia": {
+    slug: "guia-prima-y-cesantias-colombia",
+    title: "Plantilla Gratis: Calculadora de Prima, Cesantías y Reparto Inteligente",
+    filename: "monopolombiano-prima-cesantias-y-reparto-colombia.csv",
+    contentType: "text/csv; charset=utf-8",
+    buildContent: () =>
+      toCsv([
+        ["MONOPOLOMBIANO.COM — PLANIFICADOR DE PRIMA DE SERVICIOS Y CESANTÍAS (COLOMBIA)", "", "", "", ""],
+        ["Instrucciones: Reemplaza salario, auxilio de transporte y días trabajados para organizar el destino de tu prima e intereses de cesantías.", "", "", "", ""],
+        ["", "", "", "", ""],
+        ["1. LIQUIDACIÓN DE PRESTACIONES SOCIALES", "Concepto", "Fórmula Legal Colombia (CST)", "Valor Estimado (COP)", "Fecha Límite Legal"],
+        ["Salario mensual + promedio variable", "Base salarial", "Salario ordinario + comisiones/extras", "2500000", "Mensual"],
+        ["Auxilio de transporte 2026 (<= 2 SMMLV)", "Base prestacional", "Incluido por ley en Prima y Cesantías", "249095", "Mensual"],
+        ["Prima de servicios semestral (180 días)", "Art. 306 CST", "(Base * Días del semestre) / 360", "1374548", "30 de junio / 20 de diciembre"],
+        ["Cesantías anuales (360 días)", "Art. 249 CST", "(Base * Días del año) / 360", "2749095", "14 de febrero (al fondo)"],
+        ["Intereses a las cesantías (12% anual)", "Ley 52 de 1975", "(Cesantías * Días * 0.12) / 360", "329891", "31 de enero (directo al empleado)"],
+        ["", "", "", "", ""],
+        ["2. PLAN DE REPARTO INTELIGENTE DE LA PRIMA (REGLA 50 / 30 / 20)", "Destino", "% Sugerido", "Monto en COP", "Herramienta Monopolombiano"],
+        ["Fondo de emergencia o Cuenta Remunerada EA", "Liquidez / Ahorro", "40%", "549819", "/calculadoras/calculadora-de-rentabilidad"],
+        ["Abono extra a deuda cara (tarjeta o libre inversión)", "Reducir intereses", "30%", "412364", "/calculadoras/calculadora-de-credito"],
+        ["Gastos de temporada / regalos / viajes sin endeudarte", "Disfrute consciente", "30%", "412365", "/calculadoras/calculadora-de-ahorro"],
+        ["", "", "", "", ""],
+        ["¿Quieres la Plantilla Maestra PRO en Excel/Sheets con presupuesto automático, control 4x1000 y bola de nieve? Visita https://monopolombiano.com/recursos", "", "", "", ""],
+      ]),
+  },
 };
+
+export interface FreeLeadMagnetOption {
+  slug: string;
+  badge: string;
+  title: string;
+  summary: string;
+}
+
+export const FREE_LEAD_MAGNET_OPTIONS: FreeLeadMagnetOption[] = [
+  {
+    slug: "guia-presupuesto-50-30-20-colombia",
+    badge: "Presupuesto + 4x1000",
+    title: "Plantilla 50/30/20 + Control de 4x1000 (350 UVT)",
+    summary: "Organiza quincenas, cuentas exentas de GMF e inventario inicial de deudas.",
+  },
+  {
+    slug: "comparativa-cdt-vs-cuenta-remunerada-colombia",
+    badge: "Ahorro + CDT",
+    title: "Comparador CDT vs. Cuenta Remunerada en Colombia",
+    summary: "Evalúa retención del 4% vs. 7%, 4x1000 y tabla de metas de ahorro.",
+  },
+  {
+    slug: "plan-salida-deudas-y-tarjetas-colombia",
+    badge: "Deudas + Tarjetas",
+    title: "Control de Tarjetas y Plan Salida de Deudas",
+    summary: "Ordena tus tarjetas por tasa EA (Avalancha / Bola de Nieve) y evalúa compra de cartera.",
+  },
+  {
+    slug: "checklist-vivienda-vis-colombia",
+    badge: "Vivienda + Leasing",
+    title: "Checklist de Vivienda VIS/No VIS y Gastos Ocultos",
+    summary: "Valida cuota inicial, cesantías, escrituración, notaría y boleta fiscal antes de firmar.",
+  },
+  {
+    slug: "guia-prima-y-cesantias-colombia",
+    badge: "Prima + Cesantías",
+    title: "Planificador de Prima, Cesantías y Reparto 50/30/20",
+    summary: "Liquida tus prestaciones y asigna tu prima entre ahorro EA, deudas y disfrute.",
+  },
+];
 
 export const CALCULATOR_CTA_CONFIG: Record<CalculatorCtaId, CalculatorCtaConfig> = {
   "4x1000": {
@@ -250,6 +316,18 @@ export const CALCULATOR_CTA_CONFIG: Record<CalculatorCtaId, CalculatorCtaConfig>
     description:
       "Descarga gratis la plantilla 50/30/20 + control de 4x1000 para presupuestar compras internacionales, viajes o ingresos en USD sin descuadrar tus cuentas en Colombia.",
     buttonLabel: "Descargar plantilla gratis (.CSV)",
+    proProductId: "plantilla-finanzas-colombia",
+    proHref: "/recursos#plantilla-finanzas-colombia",
+    proLabel: "Ver Plantilla Maestra PRO ($39.000 COP)",
+  },
+  "prima-cesantias": {
+    id: "prima-cesantias",
+    leadMagnetSlug: "guia-prima-y-cesantias-colombia",
+    badge: "Descarga gratuita",
+    headline: "Organiza tu Prima y Cesantías sin malgastarlas en enero",
+    description:
+      "Descarga gratis nuestra hoja en Excel/Sheets (.CSV) para repartir tu prima entre cuenta remunerada, abono a deudas y gastos sin descuadrar tu flujo.",
+    buttonLabel: "Descargar plantilla de prima gratis (.CSV)",
     proProductId: "plantilla-finanzas-colombia",
     proHref: "/recursos#plantilla-finanzas-colombia",
     proLabel: "Ver Plantilla Maestra PRO ($39.000 COP)",
