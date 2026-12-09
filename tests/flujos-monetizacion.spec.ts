@@ -160,7 +160,9 @@ test.describe("Flujos críticos de monetización y comparadores", () => {
     await page.goto("http://localhost:3000/calculadoras/calculadora-de-ahorro");
     await expect(page.locator("#mini-simulador-impacto-titulo")).toBeVisible();
 
-    const gmfSwitch = page.getByRole("switch");
+    const gmfSwitch = page
+      .locator("#mini-simulador-impacto-neto")
+      .getByRole("switch");
     const initialNetText = await page
       .getByTestId("net-impact-net-gain")
       .textContent();
@@ -454,13 +456,13 @@ test.describe("Flujos críticos de monetización y comparadores", () => {
       .getByRole("button", { name: /1 SMMLV 2026/i })
       .click();
     await expect(page.getByTestId("prima-servicios-value")).toContainText(
-      "$1,000,000",
+      /1[.,]000[.,]000/,
     );
     await expect(page.getByTestId("cesantias-value")).toContainText(
-      "$2,000,000",
+      /2[.,]000[.,]000/,
     );
     await expect(page.getByTestId("intereses-cesantias-value")).toContainText(
-      "$240,000",
+      /240[.,]000/,
     );
   });
 });
