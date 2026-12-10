@@ -15,7 +15,8 @@ export type CalculatorCtaId =
   | "inversion"
   | "comparador-tarjetas"
   | "conversor-dolares"
-  | "prima-cesantias";
+  | "prima-cesantias"
+  | "retencion-salario";
 
 export interface CalculatorCtaConfig {
   id: CalculatorCtaId;
@@ -181,6 +182,31 @@ export const LEAD_MAGNETS: Record<string, BuiltInLeadMagnet> = {
         ["¿Quieres la Plantilla Maestra PRO en Excel/Sheets con presupuesto automático, control 4x1000 y bola de nieve? Visita https://monopolombiano.com/recursos", "", "", "", ""],
       ]),
   },
+  "guia-retencion-y-salario-colombia": {
+    slug: "guia-retencion-y-salario-colombia",
+    title: "Plantilla Gratis: Retención en la Fuente (UVT 2026) y Salario Neto",
+    filename: "monopolombiano-retencion-y-salario-neto-2026-colombia.csv",
+    contentType: "text/csv; charset=utf-8",
+    buildContent: () =>
+      toCsv([
+        ["MONOPOLOMBIANO.COM — DEPURACIÓN DE RETENCIÓN EN LA FUENTE Y SALARIO NETO (COLOMBIA 2026)", "", "", "", ""],
+        ["Instrucciones: Reemplaza tu salario bruto y deducciones mensuales para validar tu base en UVT 2026 ($52.374 COP).", "", "", "", ""],
+        ["", "", "", "", ""],
+        ["1. PARÁMETROS OFICIALES COLOMBIA 2026", "Valor", "Norma / Referencia", "Notas Prácticas", ""],
+        ["UVT 2026", "52374", "Resolución DIAN 000238", "Tope exento tabla Art. 383: 95 UVT ($4.975.530)", ""],
+        ["SMMLV 2026", "1750905", "Decreto salarial 2026", "FSP aplica desde 4 SMMLV ($7.003.620)", ""],
+        ["Salario Integral Mínimo (13 SMMLV)", "22761765", "Art. 132 CST", "IBC 70% = $15.933.236 COP", ""],
+        ["", "", "", "", ""],
+        ["2. CHECKLIST DE DEDUCCIONES PERMITIDAS (LEY 2277)", "Tope Mensual UVT", "Tope Mensual COP (2026)", "Tu Valor Mensual (COP)", "Estado"],
+        ["Aportes obligatorios Salud (4%) + Pensión (4%) + FSP", "INCRNGO sin tope global", "Según IBC", "480000", "Obligatorio"],
+        ["Dependiente económico (10% bruto)", "Hasta 32 UVT/mes", "1675968", "0", "Verificar certificado"],
+        ["Medicina prepagada / seguros de salud", "Hasta 16 UVT/mes", "837984", "0", "Pedir certificado anual"],
+        ["Intereses crédito hipotecario / leasing", "Hasta 100 UVT/mes", "5237400", "0", "Pedir certificado banco"],
+        ["Aportes voluntarios AFC / FPV", "Hasta 30% ingreso", "Sujeto a tope global 40% / 1.340 UVT año", "0", "Ideal para cuota inicial"],
+        ["", "", "", "", ""],
+        ["Simula en vivo tu caso en https://monopolombiano.com/calculadoras/calculadora-retencion-y-salario o agenda un Diagnóstico 1-a-1 en https://monopolombiano.com/recursos", "", "", "", ""],
+      ]),
+  },
 };
 
 export interface FreeLeadMagnetOption {
@@ -220,6 +246,12 @@ export const FREE_LEAD_MAGNET_OPTIONS: FreeLeadMagnetOption[] = [
     badge: "Prima + Cesantías",
     title: "Planificador de Prima, Cesantías y Reparto 50/30/20",
     summary: "Liquida tus prestaciones y asigna tu prima entre ahorro EA, deudas y disfrute.",
+  },
+  {
+    slug: "guia-retencion-y-salario-colombia",
+    badge: "Retención + Salario",
+    title: "Guía de Retención en la Fuente (UVT 2026) y Deducciones",
+    summary: "Controla deducciones por dependientes, prepagada, hipoteca y AFC bajo Ley 2277.",
   },
 ];
 
@@ -331,6 +363,18 @@ export const CALCULATOR_CTA_CONFIG: Record<CalculatorCtaId, CalculatorCtaConfig>
     proProductId: "plantilla-finanzas-colombia",
     proHref: "/recursos#plantilla-finanzas-colombia",
     proLabel: "Ver Plantilla Maestra PRO ($39.000 COP)",
+  },
+  "retencion-salario": {
+    id: "retencion-salario",
+    leadMagnetSlug: "guia-retencion-y-salario-colombia",
+    badge: "Guía gratuita UVT 2026",
+    headline: "Optimiza tu retención en la fuente y ordena tu flujo neto mensual",
+    description:
+      "Descarga gratis la guía de depuración salarial (dependientes, medicina prepagada, intereses de vivienda y AFC) para pagar lo justo bajo la Ley 2277.",
+    buttonLabel: "Descargar guía de retención (.CSV)",
+    proProductId: "diagnostico-financiero-1a1",
+    proHref: "/recursos#diagnostico-financiero-1a1",
+    proLabel: "Diagnóstico 1-a-1 para optimizar flujo ($110.000 COP)",
   },
 };
 

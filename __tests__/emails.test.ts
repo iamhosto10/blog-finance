@@ -86,6 +86,10 @@ describe("Correos automáticos de bienvenida y confirmación (Resend)", () => {
     const ahorro = resolveLeadMagnetForSource("calc_ahorro_lead");
     expect(ahorro.isCalculatorLead).toBe(true);
     expect(ahorro.leadMagnet.slug).toBe("comparativa-cdt-vs-cuenta-remunerada-colombia");
+
+    const retencion = resolveLeadMagnetForSource("calc_retencion-salario_lead_magnet");
+    expect(retencion.isCalculatorLead).toBe(true);
+    expect(retencion.leadMagnet.slug).toBe("guia-retencion-y-salario-colombia");
   });
 
   it("escapa HTML en las plantillas de confirmación de /recursos y /anunciate", () => {

@@ -40,7 +40,7 @@ export default function HomeGoalsStrip() {
             ¿Buscas una ruta rápida según tu meta financiera?
           </p>
           <p className="font-canva-sans text-xs md:text-sm text-tertiary/85">
-            Entra directo al hub de Guías por Meta con las 16 calculadoras y plantillas gratuitas agrupadas.
+            Entra directo al hub de Guías por Meta con las 17 calculadoras y plantillas gratuitas agrupadas.
           </p>
         </div>
       </div>

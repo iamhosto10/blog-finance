@@ -465,4 +465,35 @@ test.describe("Flujos críticos de monetización y comparadores", () => {
       /240[.,]000/,
     );
   });
+
+  test("Retención en la fuente / salario integral y simulador de Fondo de Emergencia Fogafín", async ({
+    page,
+  }) => {
+    await page.goto(
+      "http://localhost:3000/calculadoras/calculadora-retencion-y-salario",
+    );
+    await expect(page.locator("#simulador-retencion-titulo")).toBeVisible();
+    await expect(page.getByTestId("salary-net-takehome")).toBeVisible();
+    await expect(page.getByTestId("salary-ordinary-vs-integral")).toBeVisible();
+
+    await page
+      .getByRole("button", { name: /Integral 13 SMMLV/i })
+      .click();
+    await expect(page.getByTestId("salary-withholding-cop")).not.toHaveText(
+      "$ 0",
+    );
+
+    await page.goto(
+      "http://localhost:3000/calculadoras/calculadora-de-rentabilidad",
+    );
+    await expect(page.locator("#fondo-emergencia-fogafin-titulo")).toBeVisible();
+    await page.locator("#fogafin-gastos-mensuales").fill("10,000,000");
+    await page.getByRole("button", { name: "12 meses" }).click();
+    await expect(page.getByTestId("fogafin-target-fund")).toContainText(
+      /120[.,]000[.,]000/,
+    );
+    await expect(
+      page.getByTestId("fogafin-diversification-alert"),
+    ).toBeVisible();
+  });
 });

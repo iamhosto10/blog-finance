@@ -86,9 +86,9 @@ export const BUDGET_RANGES = [
 
 export const AUDIENCE_HIGHLIGHTS = [
   {
-    value: "15",
+    value: "17",
     label: "Calculadoras activas",
-    detail: "Rentabilidad bancaria, 4x1000, crédito, ahorro, inversión, TRM y vivienda VIS/Leasing.",
+    detail: "Rentabilidad bancaria, 4x1000, crédito, ahorro, inversión, TRM, prima/cesantías, retención salarial y vivienda VIS/Leasing.",
   },
   {
     value: "20+",

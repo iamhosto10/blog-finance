@@ -277,6 +277,13 @@ export const FINANCIAL_GOALS: FinancialGoalDefinition[] = [
         summary: "Convierte USD a COP al instante con la tasa de referencia.",
         isFeatured: true,
       },
+      {
+        slug: "calculadora-retencion-y-salario",
+        label: "Retención y Salario Integral",
+        href: "/calculadoras/calculadora-retencion-y-salario",
+        summary: "Calcula salud, pensión, FSP, retención Art. 383 (UVT 2026) y salario neto.",
+        isFeatured: true,
+      },
     ],
     subcategories: [
       {
@@ -317,7 +324,7 @@ export const GUIAS_FAQS: FaqEntry[] = [
       "Si necesitas disponibilidad inmediata (fondo de emergencia), una cuenta remunerada suele ser mejor; si no tocarás el dinero por 6 a 12 meses, compara ambos netos tras retención en la fuente (7% en cuentas vs. 4% en CDT) en nuestro comparador CDT vs. Cuenta.",
   },
   {
-    title: "¿Las 16 calculadoras y las guías del hub son gratuitas?",
+    title: "¿Las 17 calculadoras y las guías del hub son gratuitas?",
     description:
       "Sí. Todas las calculadoras, comparadores y artículos educativos de Monopolombiano son 100% gratuitos. Adicionalmente, en /recursos ofrecemos plantillas PRO en Excel/Google Sheets y diagnóstico financiero 1-a-1 opcional.",
   },

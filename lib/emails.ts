@@ -86,6 +86,13 @@ export function resolveLeadMagnetForSource(source: string): {
     };
   }
 
+  if (normalized.includes("retencion") || normalized.includes("salario")) {
+    return {
+      leadMagnet: LEAD_MAGNETS["guia-retencion-y-salario-colombia"],
+      isCalculatorLead,
+    };
+  }
+
   return {
     leadMagnet: LEAD_MAGNETS["guia-presupuesto-50-30-20-colombia"],
     isCalculatorLead,
