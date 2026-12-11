@@ -59,6 +59,11 @@ export const CALCULATOR_FAQS: Record<NonBankCalculatorFaqKey, FaqEntry[]> = {
       description:
         "Reducir plazo genera el mayor ahorro total en intereses porque bajas el capital más rápido y pagas menos meses de deuda y seguros. Reducir cuota solo conviene si necesitas aliviar el flujo de caja mensual de inmediato.",
     },
+    {
+      title: "¿Qué método conviene más para salir de varias deudas en Colombia: Avalancha o Bola de Nieve?",
+      description:
+        "El método Avalancha prioriza la deuda con mayor tasa EA (generalmente tarjetas de crédito o avances cerca del 28% EA) y logra el mayor ahorro matemático en intereses. El método Bola de Nieve ataca primero el saldo más pequeño para liberar una cuota rápido y ganar impulso psicológico; en ambos casos, debes sumar la cuota liberada de cada deuda cerrada al abono de la siguiente.",
+    },
   ],
   "calculadora-de-ahorro": [
     {
@@ -146,6 +151,11 @@ export const CALCULATOR_FAQS: Record<NonBankCalculatorFaqKey, FaqEntry[]> = {
       title: "¿Cómo elegir entre tarjeta con cashback, millas o cero cuota de manejo?",
       description:
         "Si gastas poco al mes o estás construyendo historial crediticio, prioriza cero cuota de manejo. Si concentras gastos altos y pagas todo a 1 cuota, calcula si el porcentaje de cashback o millas supera el costo anual de la cuota de manejo.",
+    },
+    {
+      title: "¿Cuánto cuesta realmente diferir una compra con tarjeta de crédito a 12 o 24 cuotas?",
+      description:
+        "Con tasas cercanas al 28% EA en Colombia, diferir una compra a 12 meses agrega alrededor de un 14% a 15% en intereses (y a 24 meses cerca de un 29%), sin contar la cuota de manejo mensual. Siempre que puedas, paga a 1 cuota ($0 interés) o compara primero una compra de cartera con menor tasa EA.",
     },
   ],
   "conversor-dolares": [

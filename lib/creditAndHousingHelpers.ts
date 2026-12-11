@@ -723,3 +723,374 @@ export function comparePesosVsUvr(
     convienePesosEnTotal: totalPagadoPesosCop <= totalPagadoUvrCop,
   };
 }
+
+export const MAX_MULTI_DEBT_ITEMS = 5;
+
+export interface DebtEntryInput {
+  id: string;
+  name: string;
+  balanceCop: number;
+  eaPercent: number;
+  minimumPaymentCop: number;
+}
+
+export interface DebtPayoffOrderItem {
+  id: string;
+  name: string;
+  initialBalanceCop: number;
+  eaPercent: number;
+  paidOffMonth: number;
+  totalInterestCop: number;
+}
+
+export type DebtPayoffStrategyType = "avalanche" | "snowball";
+
+export interface DebtPayoffStrategySummary {
+  strategy: DebtPayoffStrategyType;
+  monthsToPayoff: number;
+  totalInterestCop: number;
+  totalPaidCop: number;
+  cappedAtMaxMonths: boolean;
+  payoffOrder: DebtPayoffOrderItem[];
+}
+
+export interface DebtSnowballVsAvalancheResult {
+  debtCount: number;
+  totalDebtCop: number;
+  totalMinimumMonthlyCop: number;
+  extraMonthlyBudgetCop: number;
+  totalMonthlyBudgetCop: number;
+  avalanche: DebtPayoffStrategySummary;
+  snowball: DebtPayoffStrategySummary;
+  baselineNoExtra: {
+    monthsToPayoff: number;
+    totalInterestCop: number;
+  };
+  interestSavedWithAvalancheVsSnowballCop: number;
+  monthsSavedWithExtra: number;
+  interestSavedWithExtraCop: number;
+  recommendedStrategy: DebtPayoffStrategyType | "tie";
+}
+
+export interface DebtPlannerPreset {
+  id: string;
+  label: string;
+  extraMonthlyBudgetCop: number;
+  debts: DebtEntryInput[];
+}
+
+export const DEBT_PLANNER_PRESETS: DebtPlannerPreset[] = [
+  {
+    id: "combo-colombia",
+    label: "Tarjetas + libre inversión ($18.5M)",
+    extraMonthlyBudgetCop: 300_000,
+    debts: [
+      {
+        id: "debt-1",
+        name: "Tarjeta de crédito principal",
+        balanceCop: 3_500_000,
+        eaPercent: 28.5,
+        minimumPaymentCop: 190_000,
+      },
+      {
+        id: "debt-2",
+        name: "Tarjeta almacén / cuotas",
+        balanceCop: 2_000_000,
+        eaPercent: 29.2,
+        minimumPaymentCop: 120_000,
+      },
+      {
+        id: "debt-3",
+        name: "Crédito libre inversión",
+        balanceCop: 13_000_000,
+        eaPercent: 19.5,
+        minimumPaymentCop: 420_000,
+      },
+    ],
+  },
+  {
+    id: "tarjetas-rapido",
+    label: "Dos tarjetas + compra ($7.5M)",
+    extraMonthlyBudgetCop: 250_000,
+    debts: [
+      {
+        id: "debt-1",
+        name: "Tarjeta Banco A",
+        balanceCop: 4_800_000,
+        eaPercent: 28.9,
+        minimumPaymentCop: 240_000,
+      },
+      {
+        id: "debt-2",
+        name: "Tarjeta Banco B",
+        balanceCop: 1_500_000,
+        eaPercent: 24.0,
+        minimumPaymentCop: 95_000,
+      },
+      {
+        id: "debt-3",
+        name: "Crédito digital",
+        balanceCop: 1_200_000,
+        eaPercent: 26.5,
+        minimumPaymentCop: 85_000,
+      },
+    ],
+  },
+  {
+    id: "consumo-vehiculo",
+    label: "Tarjeta + consumo + vehículo ($32M)",
+    extraMonthlyBudgetCop: 450_000,
+    debts: [
+      {
+        id: "debt-1",
+        name: "Tarjeta de crédito",
+        balanceCop: 5_500_000,
+        eaPercent: 28.2,
+        minimumPaymentCop: 260_000,
+      },
+      {
+        id: "debt-2",
+        name: "Crédito libre inversión",
+        balanceCop: 9_500_000,
+        eaPercent: 21.0,
+        minimumPaymentCop: 340_000,
+      },
+      {
+        id: "debt-3",
+        name: "Crédito vehículo",
+        balanceCop: 17_000_000,
+        eaPercent: 16.5,
+        minimumPaymentCop: 510_000,
+      },
+    ],
+  },
+];
+
+interface NormalizedDebt {
+  id: string;
+  name: string;
+  initialBalanceCop: number;
+  eaPercent: number;
+  monthlyRate: number;
+  minimumPaymentCop: number;
+}
+
+function runMultiDebtPayoffStrategy(
+  debts: NormalizedDebt[],
+  extraMonthlyBudgetCop: number,
+  strategy: DebtPayoffStrategyType,
+): DebtPayoffStrategySummary {
+  const MAX_MONTHS = 360;
+  const totalMinimumMonthly = debts.reduce(
+    (sum, item) => sum + item.minimumPaymentCop,
+    0,
+  );
+  const totalMonthlyBudget = totalMinimumMonthly + extraMonthlyBudgetCop;
+
+  const states = debts.map((debt) => ({
+    ...debt,
+    balance: debt.initialBalanceCop,
+    interestPaid: 0,
+    paid: 0,
+    paidOffMonth: 0,
+  }));
+
+  const payoffOrder: DebtPayoffOrderItem[] = [];
+  let month = 0;
+
+  while (month < MAX_MONTHS && states.some((item) => item.balance > 0.5)) {
+    month += 1;
+
+    // 1. Causar intereses del mes sobre cada deuda vigente
+    for (const state of states) {
+      if (state.balance <= 0.5) continue;
+      const interest = state.balance * state.monthlyRate;
+      state.interestPaid += interest;
+      state.balance += interest;
+    }
+
+    // 2. Pagar cuotas mínimas sobre deudas vivas; el sobrante (extra + mínimos liberados) va a la prioridad
+    let spentThisMonth = 0;
+    for (const state of states) {
+      if (state.balance <= 0.5) continue;
+      const minDue = Math.min(state.balance, state.minimumPaymentCop);
+      state.balance -= minDue;
+      state.paid += minDue;
+      spentThisMonth += minDue;
+    }
+
+    let extraPool = Math.max(0, totalMonthlyBudget - spentThisMonth);
+    const prioritized = states
+      .filter((item) => item.balance > 0.5)
+      .sort((a, b) => {
+        if (strategy === "avalanche") {
+          if (b.eaPercent !== a.eaPercent) return b.eaPercent - a.eaPercent;
+          return a.balance - b.balance;
+        }
+        if (a.balance !== b.balance) return a.balance - b.balance;
+        return b.eaPercent - a.eaPercent;
+      });
+
+    for (const target of prioritized) {
+      if (extraPool <= 0.5) break;
+      const payment = Math.min(target.balance, extraPool);
+      target.balance -= payment;
+      target.paid += payment;
+      extraPool -= payment;
+    }
+
+    for (const state of states) {
+      if (state.paidOffMonth === 0 && state.balance <= 0.5) {
+        state.balance = 0;
+        state.paidOffMonth = month;
+        payoffOrder.push({
+          id: state.id,
+          name: state.name,
+          initialBalanceCop: state.initialBalanceCop,
+          eaPercent: state.eaPercent,
+          paidOffMonth: month,
+          totalInterestCop: Math.round(state.interestPaid),
+        });
+      }
+    }
+  }
+
+  const cappedAtMaxMonths = states.some((item) => item.balance > 0.5);
+  if (cappedAtMaxMonths) {
+    for (const state of states) {
+      if (state.paidOffMonth === 0) {
+        payoffOrder.push({
+          id: state.id,
+          name: state.name,
+          initialBalanceCop: state.initialBalanceCop,
+          eaPercent: state.eaPercent,
+          paidOffMonth: MAX_MONTHS,
+          totalInterestCop: Math.round(state.interestPaid),
+        });
+      }
+    }
+  }
+
+  const totalInterestCop = Math.round(
+    states.reduce((sum, item) => sum + item.interestPaid, 0),
+  );
+  const totalPaidCop = Math.round(
+    states.reduce((sum, item) => sum + item.paid, 0),
+  );
+
+  return {
+    strategy,
+    monthsToPayoff: month,
+    totalInterestCop,
+    totalPaidCop,
+    cappedAtMaxMonths,
+    payoffOrder,
+  };
+}
+
+/**
+ * Compara hasta 5 deudas reales en Colombia bajo los métodos Avalancha
+ * (mayor tasa EA primero) y Bola de Nieve (menor saldo primero),
+ * reciclando automáticamente las cuotas mínimas liberadas.
+ */
+export function simulateDebtSnowballVsAvalanche(
+  debts: DebtEntryInput[],
+  extraMonthlyBudgetCop = 0,
+): DebtSnowballVsAvalancheResult | null {
+  const normalized: NormalizedDebt[] = debts
+    .slice(0, MAX_MULTI_DEBT_ITEMS)
+    .map((debt, index) => {
+      const balanceCop =
+        Number.isFinite(debt.balanceCop) && debt.balanceCop > 0
+          ? Math.round(debt.balanceCop)
+          : 0;
+      const eaPercent =
+        Number.isFinite(debt.eaPercent) && debt.eaPercent >= 0
+          ? Math.min(debt.eaPercent, 120)
+          : -1;
+      const minimumPaymentCop =
+        Number.isFinite(debt.minimumPaymentCop) && debt.minimumPaymentCop > 0
+          ? Math.round(debt.minimumPaymentCop)
+          : 0;
+
+      return {
+        id: debt.id || `debt-${index + 1}`,
+        name: debt.name.trim() || `Deuda ${index + 1}`,
+        initialBalanceCop: balanceCop,
+        eaPercent,
+        monthlyRate:
+          eaPercent > 0 ? Math.pow(1 + eaPercent / 100, 1 / 12) - 1 : 0,
+        minimumPaymentCop,
+      };
+    })
+    .filter(
+      (item) =>
+        item.initialBalanceCop > 0 &&
+        item.eaPercent >= 0 &&
+        item.minimumPaymentCop > 0,
+    );
+
+  if (normalized.length === 0) return null;
+
+  const safeExtra =
+    Number.isFinite(extraMonthlyBudgetCop) && extraMonthlyBudgetCop > 0
+      ? Math.round(extraMonthlyBudgetCop)
+      : 0;
+
+  const totalDebtCop = normalized.reduce(
+    (sum, item) => sum + item.initialBalanceCop,
+    0,
+  );
+  const totalMinimumMonthlyCop = normalized.reduce(
+    (sum, item) => sum + item.minimumPaymentCop,
+    0,
+  );
+
+  const avalanche = runMultiDebtPayoffStrategy(
+    normalized,
+    safeExtra,
+    "avalanche",
+  );
+  const snowball = runMultiDebtPayoffStrategy(
+    normalized,
+    safeExtra,
+    "snowball",
+  );
+  const baseline =
+    safeExtra > 0
+      ? runMultiDebtPayoffStrategy(normalized, 0, "avalanche")
+      : avalanche;
+
+  const interestSavedWithAvalancheVsSnowballCop =
+    snowball.totalInterestCop - avalanche.totalInterestCop;
+  const recommendedStrategy: DebtPayoffStrategyType | "tie" =
+    interestSavedWithAvalancheVsSnowballCop > 1_000
+      ? "avalanche"
+      : interestSavedWithAvalancheVsSnowballCop < -1_000
+        ? "snowball"
+        : "tie";
+
+  return {
+    debtCount: normalized.length,
+    totalDebtCop,
+    totalMinimumMonthlyCop,
+    extraMonthlyBudgetCop: safeExtra,
+    totalMonthlyBudgetCop: totalMinimumMonthlyCop + safeExtra,
+    avalanche,
+    snowball,
+    baselineNoExtra: {
+      monthsToPayoff: baseline.monthsToPayoff,
+      totalInterestCop: baseline.totalInterestCop,
+    },
+    interestSavedWithAvalancheVsSnowballCop,
+    monthsSavedWithExtra: Math.max(
+      0,
+      baseline.monthsToPayoff - avalanche.monthsToPayoff,
+    ),
+    interestSavedWithExtraCop: Math.max(
+      0,
+      baseline.totalInterestCop - avalanche.totalInterestCop,
+    ),
+    recommendedStrategy,
+  };
+}

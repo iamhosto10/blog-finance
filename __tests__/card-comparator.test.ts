@@ -5,6 +5,7 @@ import {
   pickDefaultComparisonPair,
   pickProfileComparisonPair,
   rankCardsForUsageProfile,
+  simulateCardInstallmentCost,
 } from "@/lib/cardComparatorHighlights";
 import type { Card } from "@/lib/interface";
 
@@ -133,5 +134,38 @@ describe("Destacados y comparativa por defecto de tarjetas", () => {
       3_000_000,
     );
     expect(travelPair[0]._id).toBe("card-travel");
+  });
+
+  it("calcula el costo real de diferir compras a cuotas vs 1 cuota con cuota de manejo", () => {
+    expect(
+      simulateCardInstallmentCost({
+        purchaseAmountCop: 0,
+        installments: 12,
+        cardEaPercent: 28.5,
+      }),
+    ).toBeNull();
+
+    const oneShot = simulateCardInstallmentCost({
+      purchaseAmountCop: 1_500_000,
+      installments: 1,
+      cardEaPercent: 28.5,
+      monthlyFeeCop: 25_000,
+    });
+    expect(oneShot).not.toBeNull();
+    expect(oneShot!.selected.totalInterestCop).toBe(0);
+    expect(oneShot!.selected.extraCostVsOneShotCop).toBe(0);
+
+    const deferred12 = simulateCardInstallmentCost({
+      purchaseAmountCop: 1_500_000,
+      installments: 12,
+      cardEaPercent: 28.5,
+      monthlyFeeCop: 25_000,
+    });
+    expect(deferred12).not.toBeNull();
+    expect(deferred12!.nearOrAboveUsury).toBe(true);
+    expect(deferred12!.selected.totalInterestCop).toBeGreaterThan(180_000);
+    expect(deferred12!.selected.totalFeeCop).toBe(300_000);
+    expect(deferred12!.selected.extraCostVsOneShotCop).toBeGreaterThan(450_000);
+    expect(deferred12!.matrix).toHaveLength(4);
   });
 });

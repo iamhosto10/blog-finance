@@ -465,4 +465,33 @@ test.describe("Flujos críticos de monetización y comparadores", () => {
       /240[.,]000/,
     );
   });
+
+  test("Planificador multi-deuda Avalancha vs Bola de Nieve y simulador de cuotas en tarjetas", async ({
+    page,
+  }) => {
+    await page.goto("http://localhost:3000/calculadoras/calculadora-de-credito");
+    await expect(page.locator("#salida-deudas-titulo")).toBeVisible();
+    await expect(page.getByTestId("debt-avalanche-card")).toBeVisible();
+    await expect(page.getByTestId("debt-snowball-card")).toBeVisible();
+    await expect(page.getByTestId("debt-planner-verdict")).toContainText(
+      /Avalancha|intereses/i,
+    );
+
+    await page
+      .getByRole("button", { name: /Agregar deuda/i })
+      .click();
+    await expect(page.getByLabel("Deuda #4")).toBeVisible();
+
+    await page.goto("http://localhost:3000/calculadoras/comparador-de-tarjetas");
+    await expect(page.locator("#costo-cuotas-titulo")).toBeVisible();
+    await expect(page.getByTestId("card-installment-result")).toBeVisible();
+    await expect(page.getByTestId("card-installment-verdict")).toContainText(
+      /\+/,
+    );
+
+    await page.locator("#installment-term-select").selectOption("24");
+    await expect(page.getByTestId("card-installment-result")).toContainText(
+      /Diferido a 24 cuotas/i,
+    );
+  });
 });

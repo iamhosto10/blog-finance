@@ -289,3 +289,157 @@ export function pickProfileComparisonPair(
     (item) => item.card,
   );
 }
+
+export const COLOMBIA_REFERENCE_USURY_EA = 29.0;
+export const INSTALLMENT_TERM_OPTIONS = [1, 3, 6, 12, 18, 24, 36];
+export const INSTALLMENT_PURCHASE_PRESETS = [
+  600_000,
+  1_500_000,
+  3_500_000,
+  6_000_000,
+];
+
+export interface CardInstallmentScenario {
+  installments: number;
+  monthlyPaymentWithFeeCop: number;
+  monthlyInstallmentBaseCop: number;
+  totalInterestCop: number;
+  totalFeeCop: number;
+  totalPaidCop: number;
+  extraCostVsOneShotCop: number;
+  surchargePercent: number;
+}
+
+export interface CardInstallmentSimulationResult {
+  purchaseAmountCop: number;
+  cardEaPercent: number;
+  monthlyFeeCop: number;
+  selected: CardInstallmentScenario;
+  oneShot: CardInstallmentScenario;
+  matrix: CardInstallmentScenario[];
+  nearOrAboveUsury: boolean;
+}
+
+function buildInstallmentScenario(
+  purchaseAmountCop: number,
+  installments: number,
+  cardEaPercent: number,
+  monthlyFeeCop: number,
+  oneShotTotalCop: number,
+): CardInstallmentScenario {
+  if (installments <= 1) {
+    const totalFeeCop = monthlyFeeCop;
+    const totalPaidCop = purchaseAmountCop + totalFeeCop;
+    return {
+      installments: 1,
+      monthlyInstallmentBaseCop: purchaseAmountCop,
+      monthlyPaymentWithFeeCop: totalPaidCop,
+      totalInterestCop: 0,
+      totalFeeCop,
+      totalPaidCop,
+      extraCostVsOneShotCop: 0,
+      surchargePercent: 0,
+    };
+  }
+
+  const monthlyRate =
+    cardEaPercent > 0 ? Math.pow(1 + cardEaPercent / 100, 1 / 12) - 1 : 0;
+  const baseInstallment =
+    monthlyRate === 0
+      ? purchaseAmountCop / installments
+      : (purchaseAmountCop *
+          (monthlyRate * Math.pow(1 + monthlyRate, installments))) /
+        (Math.pow(1 + monthlyRate, installments) - 1);
+
+  const totalBasePaid = baseInstallment * installments;
+  const totalInterestCop = Math.max(
+    0,
+    Math.round(totalBasePaid - purchaseAmountCop),
+  );
+  const totalFeeCop = Math.round(monthlyFeeCop * installments);
+  const totalPaidCop = Math.round(totalBasePaid + totalFeeCop);
+  const extraCostVsOneShotCop = totalPaidCop - oneShotTotalCop;
+  const surchargePercent =
+    purchaseAmountCop > 0
+      ? Number(((extraCostVsOneShotCop / purchaseAmountCop) * 100).toFixed(1))
+      : 0;
+
+  return {
+    installments,
+    monthlyInstallmentBaseCop: Math.round(baseInstallment),
+    monthlyPaymentWithFeeCop: Math.round(baseInstallment + monthlyFeeCop),
+    totalInterestCop,
+    totalFeeCop,
+    totalPaidCop,
+    extraCostVsOneShotCop,
+    surchargePercent,
+  };
+}
+
+/**
+ * Simula el costo real en COP de diferir una compra con tarjeta de crédito
+ * en Colombia frente a pagar a 1 cuota (sin intereses), incluyendo la cuota de manejo mensual.
+ */
+export function simulateCardInstallmentCost(input: {
+  purchaseAmountCop: number;
+  installments: number;
+  cardEaPercent: number;
+  monthlyFeeCop?: number;
+}): CardInstallmentSimulationResult | null {
+  const purchaseAmountCop =
+    Number.isFinite(input.purchaseAmountCop) && input.purchaseAmountCop > 0
+      ? Math.round(input.purchaseAmountCop)
+      : 0;
+  const installments =
+    Number.isFinite(input.installments) && input.installments >= 1
+      ? Math.min(Math.floor(input.installments), 60)
+      : 0;
+  const cardEaPercent =
+    Number.isFinite(input.cardEaPercent) && input.cardEaPercent >= 0
+      ? Math.min(input.cardEaPercent, 100)
+      : -1;
+  const monthlyFeeCop =
+    Number.isFinite(input.monthlyFeeCop) && (input.monthlyFeeCop ?? 0) > 0
+      ? Math.round(input.monthlyFeeCop!)
+      : 0;
+
+  if (purchaseAmountCop <= 0 || installments < 1 || cardEaPercent < 0) {
+    return null;
+  }
+
+  const oneShotTotalCop = purchaseAmountCop + monthlyFeeCop;
+  const oneShot = buildInstallmentScenario(
+    purchaseAmountCop,
+    1,
+    cardEaPercent,
+    monthlyFeeCop,
+    oneShotTotalCop,
+  );
+  const selected = buildInstallmentScenario(
+    purchaseAmountCop,
+    installments,
+    cardEaPercent,
+    monthlyFeeCop,
+    oneShotTotalCop,
+  );
+  const matrixTerms = [1, 6, 12, 24];
+  const matrix = matrixTerms.map((term) =>
+    buildInstallmentScenario(
+      purchaseAmountCop,
+      term,
+      cardEaPercent,
+      monthlyFeeCop,
+      oneShotTotalCop,
+    ),
+  );
+
+  return {
+    purchaseAmountCop,
+    cardEaPercent,
+    monthlyFeeCop,
+    selected,
+    oneShot,
+    matrix,
+    nearOrAboveUsury: cardEaPercent >= COLOMBIA_REFERENCE_USURY_EA - 2,
+  };
+}
