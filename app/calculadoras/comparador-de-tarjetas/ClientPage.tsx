@@ -16,6 +16,7 @@ import { formatCOP } from "@/lib/utils";
 import AdBanner from "@/components/CommonComponents/Adsense/AdBanner";
 import B2bSponsorNotice from "@/components/CommonComponents/B2bSponsorNotice";
 import CalculatorResultCta from "@/components/CommonComponents/CalculatorResultCta";
+import CardInstallmentCostSimulator from "@/components/CommonComponents/CardInstallmentCostSimulator";
 import CardUsageProfiles from "@/components/CommonComponents/CardUsageProfiles";
 import { FAQ } from "@/components/CommonComponents/FAQ/FAQ";
 import { trackEvent } from "@/lib/gtag";
@@ -1047,6 +1048,8 @@ const ClientPage = ({ banks, franchieses, cards }: ComparadorProps) => {
       <p className="text-center font-canva-sans text-xs text-tertiary/75">
         {AFFILIATE_DISCLOSURE_TEXT}
       </p>
+
+      <CardInstallmentCostSimulator cards={cards} selectedCards={selectedCards} />
 
       <div id="plan-tarjetas-y-deudas">
         <CalculatorResultCta calculatorId="comparador-tarjetas" />

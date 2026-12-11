@@ -2,7 +2,9 @@ import { describe, expect, it } from "vitest";
 import {
   calculateHousingClosingPlan,
   comparePesosVsUvr,
+  DEBT_PLANNER_PRESETS,
   simulateDebtBuyout,
+  simulateDebtSnowballVsAvalanche,
   simulateExtraCapitalPayments,
 } from "../lib/creditAndHousingHelpers";
 
@@ -215,6 +217,76 @@ describe("Comparativa Pesos Cuota Fija vs. UVR (comparePesosVsUvr)", () => {
     expect(highInflation!.convienePesosEnTotal).toBe(true);
     expect(highInflation!.totalPagadoUvrCop).toBeGreaterThan(
       baseCase!.totalPagadoUvrCop,
+    );
+  });
+});
+
+describe("Planificador multi-deuda Avalancha vs. Bola de Nieve (simulateDebtSnowballVsAvalanche)", () => {
+  it("retorna null si no hay deudas válidas", () => {
+    expect(simulateDebtSnowballVsAvalanche([], 200_000)).toBeNull();
+    expect(
+      simulateDebtSnowballVsAvalanche(
+        [
+          {
+            id: "d1",
+            name: "Vacía",
+            balanceCop: 0,
+            eaPercent: 25,
+            minimumPaymentCop: 100_000,
+          },
+        ],
+        100_000,
+      ),
+    ).toBeNull();
+  });
+
+  it("muestra que Avalancha ahorra intereses frente a Bola de Nieve cuando la deuda grande tiene mayor tasa", () => {
+    const result = simulateDebtSnowballVsAvalanche(
+      [
+        {
+          id: "d-high-rate-big",
+          name: "Tarjeta cara",
+          balanceCop: 6_000_000,
+          eaPercent: 29.0,
+          minimumPaymentCop: 250_000,
+        },
+        {
+          id: "d-low-rate-small",
+          name: "Crédito pequeño barato",
+          balanceCop: 1_500_000,
+          eaPercent: 12.0,
+          minimumPaymentCop: 100_000,
+        },
+      ],
+      300_000,
+    );
+
+    expect(result).not.toBeNull();
+    expect(result!.debtCount).toBe(2);
+    expect(result!.avalanche.totalInterestCop).toBeLessThan(
+      result!.snowball.totalInterestCop,
+    );
+    expect(result!.interestSavedWithAvalancheVsSnowballCop).toBeGreaterThan(0);
+    expect(result!.recommendedStrategy).toBe("avalanche");
+    expect(result!.snowball.payoffOrder[0].id).toBe("d-low-rate-small");
+    expect(result!.avalanche.payoffOrder[0].id).toBe("d-high-rate-big");
+    expect(result!.monthsSavedWithExtra).toBeGreaterThan(0);
+    expect(result!.interestSavedWithExtraCop).toBeGreaterThan(0);
+  });
+
+  it("soporta los presets de hasta 5 deudas y recicla cuotas liberadas", () => {
+    const preset = DEBT_PLANNER_PRESETS[0];
+    const result = simulateDebtSnowballVsAvalanche(
+      preset.debts,
+      preset.extraMonthlyBudgetCop,
+    );
+
+    expect(result).not.toBeNull();
+    expect(result!.debtCount).toBe(3);
+    expect(result!.avalanche.payoffOrder).toHaveLength(3);
+    expect(result!.snowball.payoffOrder).toHaveLength(3);
+    expect(result!.avalanche.totalInterestCop).toBeLessThanOrEqual(
+      result!.snowball.totalInterestCop,
     );
   });
 });

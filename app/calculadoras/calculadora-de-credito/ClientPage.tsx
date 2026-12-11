@@ -41,6 +41,7 @@ import Tag from "@/components/CommonComponents/Tag";
 import AdBanner from "@/components/CommonComponents/Adsense/AdBanner";
 import CalculatorResultCta from "@/components/CommonComponents/CalculatorResultCta";
 import DebtBuyoutSimulator from "@/components/CommonComponents/DebtBuyoutSimulator";
+import DebtSnowballAvalanchePlanner from "@/components/CommonComponents/DebtSnowballAvalanchePlanner";
 import ExtraCapitalPaymentSimulator from "@/components/CommonComponents/ExtraCapitalPaymentSimulator";
 import { FAQ } from "@/components/CommonComponents/FAQ/FAQ";
 import { CALCULATOR_FAQS } from "@/lib/calculatorFaqs";
@@ -574,6 +575,7 @@ const Clientpage = () => {
         )}
       </div>
       <DebtBuyoutSimulator />
+      <DebtSnowballAvalanchePlanner />
       <ExtraCapitalPaymentSimulator context="credito" />
       <CalculatorResultCta calculatorId="credito" />
       <FAQ data={CALCULATOR_FAQS["calculadora-de-credito"]} />
