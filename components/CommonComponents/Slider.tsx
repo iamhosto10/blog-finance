@@ -56,6 +56,12 @@ const items = [
     icon: "/icons/calculadora.svg",
     href: "calculadoras/calculadora-de-prima-y-cesantias",
   },
+  {
+    title: "Comprar vs. Arrendar Vivienda",
+    subtitle: "🏡 ¿Conviene comprar o arrendar hoy?",
+    icon: "/icons/cdt.svg",
+    href: "calculadoras/comprar-o-arrendar-vivienda",
+  },
 ];
 
 // Carrusel infinito animado solo con CSS (.animate-marquee): antes se hacía

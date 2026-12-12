@@ -19,7 +19,8 @@ export type CalculatorSlug =
   | "simulador-de-leasing-y-vivienda"
   | "comparador-de-tarjetas"
   | "conversor-dolares"
-  | "calculadora-de-prima-y-cesantias";
+  | "calculadora-de-prima-y-cesantias"
+  | "comprar-o-arrendar-vivienda";
 
 export interface GuideCategoryLink {
   label: string;
@@ -276,6 +277,24 @@ const CALCULATOR_GUIDE_PROFILES: Record<CalculatorSlug, CalculatorGuideProfile> 
       },
     ],
     keywords: ["prima", "cesantias", "ahorro", "presupuesto", "vivienda", "cdt", "rentabilidad", "salario"],
+  },
+  "comprar-o-arrendar-vivienda": {
+    sectionTitle: "Guías para decidir entre comprar vivienda o arrendar e invertir",
+    sectionSubtitle:
+      "Compara gastos notariales, valorización, tasas hipotecarias y rendimiento en cuentas EA o CDTs.",
+    categoryLinks: [
+      {
+        label: "Comprar vivienda",
+        href: "/finanzas-personales/comprar-vivienda",
+        description: "Subsidios, cuota inicial, leasing habitacional y gastos de cierre.",
+      },
+      {
+        label: "Inversión y ahorro",
+        href: "/finanzas-personales/inversion",
+        description: "Dónde invertir tu cuota inicial si decides seguir arrendando.",
+      },
+    ],
+    keywords: ["vivienda", "arrendar", "arriendo", "comprar", "hipoteca", "leasing", "inversion", "cdt"],
   },
 };
 

@@ -135,3 +135,91 @@ export const RECURSOS_FAQS: RecursoFaq[] = [
     a: "60 minutos privados por videollamada revisando tus tasas reales, deudas, ahorro, 4x1000 y vivienda, más un plan escrito a 90 días en PDF y acceso incluido a la Plantilla Maestra de Finanzas Personales.",
   },
 ];
+
+export interface RecursoFinderOption {
+  id: string;
+  goalLabel: string;
+  shortPrompt: string;
+  recommendedProductId: string;
+  reason: string;
+  freeAlternativeSlug: string;
+  freeAlternativeLabel: string;
+}
+
+export const RECURSOS_FINDER_OPTIONS: RecursoFinderOption[] = [
+  {
+    id: "ordenar-deudas-quincenas",
+    goalLabel: "Salir de deudas y ordenar quincenas",
+    shortPrompt: "Tengo tarjetas o créditos y quiero bajar intereses rápido",
+    recommendedProductId: "plantilla-finanzas-colombia",
+    reason:
+      "Incluye tablero quincenal 50/30/20, simulador automático Avalancha vs. Bola de Nieve y control de cuentas exentas del 4x1000.",
+    freeAlternativeSlug: "plan-salida-deudas-y-tarjetas-colombia",
+    freeAlternativeLabel: "Probar hoja base de deudas (.CSV)",
+  },
+  {
+    id: "comprar-vivienda-colombia",
+    goalLabel: "Comprar vivienda VIS / No VIS",
+    shortPrompt: "Estoy cotizando crédito hipotecario, UVR o leasing",
+    recommendedProductId: "kit-comprador-vivienda",
+    reason:
+      "Compara en una sola hoja Pesos vs. UVR vs. Leasing Habitacional, cesantías, subsidios y gastos ocultos de notaría y registro.",
+    freeAlternativeSlug: "checklist-vivienda-vis-colombia",
+    freeAlternativeLabel: "Probar checklist de vivienda (.CSV)",
+  },
+  {
+    id: "optimizar-cuentas-cdt-4x1000",
+    goalLabel: "Optimizar cuentas EA, CDTs y 4x1000",
+    shortPrompt: "Quiero mover mis ahorros sin que el 4x1000 me quite ganancia",
+    recommendedProductId: "plantilla-finanzas-colombia",
+    reason:
+      "Centraliza tus cajitas (Nu, Lulo, Pibank, Bold, Global66), CDTs y tope mensual de 350 UVT del 4x1000 en Excel y Sheets.",
+    freeAlternativeSlug: "comparativa-cdt-vs-cuenta-remunerada-colombia",
+    freeAlternativeLabel: "Probar comparador CDT vs. Cuenta (.CSV)",
+  },
+  {
+    id: "plan-personalizado-1a1",
+    goalLabel: "Caso mixto o plan personalizado 1-a-1",
+    shortPrompt: "Necesito revisar mis números reales con acompañamiento",
+    recommendedProductId: "diagnostico-financiero-1a1",
+    reason:
+      "En 60 minutos auditamos tus deudas, cuentas EA, 4x1000 y metas de vivienda, e incluye acceso completo a la Plantilla Maestra PRO.",
+    freeAlternativeSlug: "guia-presupuesto-50-30-20-colombia",
+    freeAlternativeLabel: "Empezar con plantilla 50/30/20 (.CSV)",
+  },
+];
+
+export interface RecursoTierComparisonRow {
+  feature: string;
+  freeCsv: string;
+  proTemplate: string;
+  oneOnOne: string;
+}
+
+export const RECURSOS_TIER_COMPARISON: RecursoTierComparisonRow[] = [
+  {
+    feature: "Precio en Colombia",
+    freeCsv: "Gratis ($0)",
+    proTemplate: "$39.000 COP (pago único)",
+    oneOnOne: "$110.000 COP (sesión única)",
+  },
+  {
+    feature: "Fórmulas automáticas y tableros",
+    freeCsv: "Hoja base editable (.CSV)",
+    proTemplate: "Excel (.xlsx) + Google Sheets automatizado",
+    oneOnOne: "Incluye Plantilla Maestra PRO completa",
+  },
+  {
+    feature: "Reglas locales (4x1000, UVR, retención)",
+    freeCsv: "Referencia básica",
+    proTemplate: "Simuladores completos y actualizados 2026",
+    oneOnOne: "Aplicado a tus extractos y tasas reales",
+  },
+  {
+    feature: "Acompañamiento",
+    freeCsv: "Autoguiado",
+    proTemplate: "Video guía + soporte por correo",
+    oneOnOne: "Videollamada 60 min + plan PDF a 90 días",
+  },
+];
+

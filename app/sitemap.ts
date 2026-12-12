@@ -49,6 +49,7 @@ const structure = {
     "simulador-de-inversion",
     "simulador-de-leasing-y-vivienda",
     "calculadora-de-prima-y-cesantias",
+    "comprar-o-arrendar-vivienda",
   ],
 };
 

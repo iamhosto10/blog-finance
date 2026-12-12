@@ -211,9 +211,12 @@ const ClientPage = () => {
       <h1 className="text-center font-agrandir text-secondary font-bold text-2xl lg:text-4xl 2xl:text-6xl">
         Simulador de Leasing y Vivienda
       </h1>
-      <div className="flex ">
+      <div className="flex flex-wrap items-center gap-2">
         <Link href="/calculadoras">
           <Tag title="CALCULADORAS" />
+        </Link>
+        <Link href="/calculadoras/comprar-o-arrendar-vivienda">
+          <Tag title="¿COMPRAR O ARRENDAR?" />
         </Link>
       </div>
       <p className="text-left font-canva-sans text-tertiary text-lg lg:text-lg 2xl:text-3xl">

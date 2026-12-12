@@ -20,6 +20,8 @@ import {
   findRecursoById,
   RECURSOS_CATALOG,
   RECURSOS_FAQS,
+  RECURSOS_FINDER_OPTIONS,
+  RECURSOS_TIER_COMPARISON,
   RecursoItem,
 } from "@/lib/recursos";
 import { FREE_LEAD_MAGNET_OPTIONS } from "@/lib/leadMagnets";
@@ -55,6 +57,7 @@ export default function RecursosClient() {
     submittedEmail: string;
   } | null>(null);
   const [copiedKey, setCopiedKey] = useState(false);
+  const [finderId, setFinderId] = useState<string>(RECURSOS_FINDER_OPTIONS[0].id);
   const [freeSlug, setFreeSlug] = useState<string>(FREE_LEAD_MAGNET_OPTIONS[0].slug);
   const [freeEmail, setFreeEmail] = useState("");
   const [freeStatus, setFreeStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
@@ -75,6 +78,26 @@ export default function RecursosClient() {
 
   const selectedProduct =
     RECURSOS_CATALOG.find((item) => item.id === selectedId) ?? RECURSOS_CATALOG[0];
+
+  const activeFinder =
+    RECURSOS_FINDER_OPTIONS.find((item) => item.id === finderId) ??
+    RECURSOS_FINDER_OPTIONS[0];
+  const recommendedByFinder =
+    findRecursoById(activeFinder.recommendedProductId) ?? RECURSOS_CATALOG[0];
+
+  function handleSelectFinder(optionId: string) {
+    const opt = RECURSOS_FINDER_OPTIONS.find((item) => item.id === optionId);
+    if (!opt) return;
+    setFinderId(opt.id);
+    setSelectedId(opt.recommendedProductId);
+    setStatus("idle");
+    setFeedback("");
+    setBrebDetails(null);
+    trackEvent("recursos_finder_select", {
+      finder_id: opt.id,
+      recommended_product_id: opt.recommendedProductId,
+    });
+  }
 
   function handleSelectProduct(item: RecursoItem) {
     setSelectedId(item.id);
@@ -216,6 +239,104 @@ export default function RecursosClient() {
               <CheckCircle2 className="size-4 text-primary" />
               Creado con datos y tasas de Colombia 2026
             </span>
+          </div>
+        </div>
+      </section>
+
+      {/* Recomendador rápido de 5 segundos */}
+      <section
+        id="recomendador-recursos"
+        aria-labelledby="recomendador-titulo"
+        className="rounded-3xl border border-secondary/20 bg-primary-foreground p-5 md:p-7 shadow-sm flex flex-col gap-4"
+      >
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-2">
+          <div>
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-primary/30 px-3 py-1 text-xs font-agrandir font-bold uppercase text-secondary">
+              <Sparkles className="size-3.5" />
+              Recomendador rápido · 5 segundos
+            </span>
+            <h2
+              id="recomendador-titulo"
+              className="font-agrandir font-bold text-xl md:text-2xl text-secondary mt-2"
+            >
+              ¿Qué quieres resolver primero hoy?
+            </h2>
+          </div>
+          <p className="font-canva-sans text-xs md:text-sm text-tertiary/80">
+            Elige tu objetivo y pre-seleccionamos el recurso ideal para ti.
+          </p>
+        </div>
+
+        <div
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"
+          role="tablist"
+          aria-label="Objetivos financieros en Colombia"
+        >
+          {RECURSOS_FINDER_OPTIONS.map((opt) => {
+            const active = opt.id === activeFinder.id;
+            return (
+              <button
+                key={opt.id}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => handleSelectFinder(opt.id)}
+                className={`rounded-2xl p-4 text-left border-2 transition-all cursor-pointer flex flex-col gap-1 ${
+                  active
+                    ? "border-secondary bg-white shadow-md"
+                    : "border-secondary/15 bg-white/80 hover:border-secondary/40"
+                }`}
+              >
+                <span className="font-agrandir font-bold text-sm text-secondary">
+                  {opt.goalLabel}
+                </span>
+                <span className="font-canva-sans text-xs text-tertiary/80 leading-snug">
+                  {opt.shortPrompt}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
+        <div
+          data-testid="recursos-finder-recommendation"
+          className="rounded-2xl bg-white border border-secondary/20 p-4 md:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4"
+        >
+          <div className="space-y-1">
+            <p className="text-xs font-agrandir font-bold uppercase text-secondary">
+              Recomendación ideal · {recommendedByFinder.priceFormatted}
+            </p>
+            <h3 className="font-agrandir font-bold text-base md:text-lg text-tertiary">
+              {recommendedByFinder.title}
+            </h3>
+            <p className="font-canva-sans text-xs md:text-sm text-tertiary/85">
+              {activeFinder.reason}
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={() => {
+                setFreeSlug(activeFinder.freeAlternativeSlug);
+                setFreeStatus("idle");
+                setFreeFeedback("");
+                document
+                  .getElementById("recursos-gratuitos")
+                  ?.scrollIntoView({ behavior: "smooth", block: "start" });
+              }}
+              className="rounded-xl border border-secondary/25 bg-primary-foreground px-3.5 py-2 text-xs font-agrandir font-bold text-secondary hover:bg-primary/20 cursor-pointer"
+            >
+              {activeFinder.freeAlternativeLabel}
+            </button>
+            <Button
+              type="button"
+              variant="primary"
+              onClick={() => handleSelectProduct(recommendedByFinder)}
+              className="rounded-xl px-4 py-2 text-xs font-agrandir font-bold cursor-pointer"
+            >
+              Solicitar ahora ({recommendedByFinder.priceFormatted})
+            </Button>
           </div>
         </div>
       </section>
@@ -365,6 +486,51 @@ export default function RecursosClient() {
               correo y te ayudamos a ajustarla a tu caso colombiano.
             </p>
           </div>
+        </div>
+      </section>
+
+      {/* Comparativa rápida Gratis vs PRO vs 1-a-1 */}
+      <section
+        id="comparativa-planes"
+        aria-labelledby="comparativa-planes-titulo"
+        className="rounded-3xl border border-secondary/20 bg-white p-5 md:p-8 shadow-sm space-y-4"
+      >
+        <div>
+          <h2
+            id="comparativa-planes-titulo"
+            className="font-agrandir font-bold text-xl md:text-2xl text-secondary"
+          >
+            Compara de un vistazo: Gratis (.CSV) vs. Plantillas PRO vs. Diagnóstico 1-a-1
+          </h2>
+          <p className="font-canva-sans text-xs md:text-sm text-tertiary/80 mt-1">
+            Empieza sin costo si quieres probar la estructura básica o da el salto a hojas automatizadas y asesoría directa.
+          </p>
+        </div>
+
+        <div className="overflow-x-auto rounded-2xl border border-secondary/15">
+          <table className="w-full text-left border-collapse text-xs md:text-sm font-canva-sans">
+            <thead>
+              <tr className="bg-primary-foreground text-secondary font-agrandir">
+                <th className="p-3 border-b border-secondary/15">Qué incluye</th>
+                <th className="p-3 border-b border-secondary/15">Plantillas Gratis (.CSV)</th>
+                <th className="p-3 border-b border-secondary/15">Plantillas PRO ($39.000)</th>
+                <th className="p-3 border-b border-secondary/15">Diagnóstico 1-a-1 ($110.000)</th>
+              </tr>
+            </thead>
+            <tbody>
+              {RECURSOS_TIER_COMPARISON.map((row) => (
+                <tr
+                  key={row.feature}
+                  className="border-b border-secondary/10 odd:bg-white even:bg-tertiary-foreground/40"
+                >
+                  <td className="p-3 font-agrandir font-bold text-tertiary">{row.feature}</td>
+                  <td className="p-3 text-tertiary/85">{row.freeCsv}</td>
+                  <td className="p-3 font-semibold text-secondary">{row.proTemplate}</td>
+                  <td className="p-3 font-semibold text-secondary">{row.oneOnOne}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
       </section>
 

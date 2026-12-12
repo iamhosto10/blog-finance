@@ -109,6 +109,10 @@ const menuItems = [
         href: "/calculadoras/simulador-de-leasing-y-vivienda",
       },
       {
+        label: "Comprar vs. arrendar vivienda",
+        href: "/calculadoras/comprar-o-arrendar-vivienda",
+      },
+      {
         label: "Calculadora 4X1000",
         href: "/calculadoras/4x1000",
       },

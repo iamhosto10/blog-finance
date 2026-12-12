@@ -15,7 +15,8 @@ export type CalculatorCtaId =
   | "inversion"
   | "comparador-tarjetas"
   | "conversor-dolares"
-  | "prima-cesantias";
+  | "prima-cesantias"
+  | "comprar-arrendar";
 
 export interface CalculatorCtaConfig {
   id: CalculatorCtaId;
@@ -331,6 +332,18 @@ export const CALCULATOR_CTA_CONFIG: Record<CalculatorCtaId, CalculatorCtaConfig>
     proProductId: "plantilla-finanzas-colombia",
     proHref: "/recursos#plantilla-finanzas-colombia",
     proLabel: "Ver Plantilla Maestra PRO ($39.000 COP)",
+  },
+  "comprar-arrendar": {
+    id: "comprar-arrendar",
+    leadMagnetSlug: "checklist-vivienda-vis-colombia",
+    badge: "Checklist gratuito",
+    headline: "No firmes vivienda sin revisar estos costos reales en Colombia",
+    description:
+      "Descarga gratis el Checklist de Vivienda VIS/No VIS y Leasing para validar cuota inicial, escrituración, notaría, boleta fiscal y seguros frente a seguir arrendando.",
+    buttonLabel: "Descargar checklist de vivienda (.CSV)",
+    proProductId: "kit-comprador-vivienda",
+    proHref: "/recursos#kit-comprador-vivienda",
+    proLabel: "Ver Kit PRO Comprador de Vivienda ($39.000 COP)",
   },
 };
 
