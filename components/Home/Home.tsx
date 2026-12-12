@@ -18,8 +18,14 @@ export default async function Home() {
 
   const blogs = data || [];
 
-  const randomBlog =
-    blogs.length > 0 ? blogs[Math.floor(Math.random() * blogs.length)] : null;
+  // Selección determinista para evitar variaciones entre SSR/ISR y no repetir
+  // el artículo principal (blogs[0]) ni los primeros de News (blogs[1..6]).
+  const featuredBlog =
+    blogs.length > 7
+      ? blogs[7]
+      : blogs.length > 1
+        ? blogs[blogs.length - 1]
+        : (blogs[0] ?? null);
 
   return (
     <>
@@ -40,7 +46,7 @@ export default async function Home() {
 
         <div className="flex flex-col lg:flex-row py-10 gap-10">
           <div className="flex-[5]">
-            {randomBlog && <ArticleHome blog={randomBlog} />}
+            {featuredBlog && <ArticleHome blog={featuredBlog} />}
           </div>
           <div className="flex-[2] w-full h-auto bg-secondary-background rounded-lg p-6">
             <CategoriesHome />

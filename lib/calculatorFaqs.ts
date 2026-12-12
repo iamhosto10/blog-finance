@@ -8,7 +8,8 @@ export type NonBankCalculatorFaqKey =
   | "simulador-de-leasing-y-vivienda"
   | "comparador-de-tarjetas"
   | "conversor-dolares"
-  | "calculadora-de-prima-y-cesantias";
+  | "calculadora-de-prima-y-cesantias"
+  | "comprar-o-arrendar-vivienda";
 
 export const CALCULATOR_FAQS: Record<NonBankCalculatorFaqKey, FaqEntry[]> = {
   "calculadora-de-rentabilidad": [
@@ -200,6 +201,23 @@ export const CALCULATOR_FAQS: Record<NonBankCalculatorFaqKey, FaqEntry[]> = {
       title: "¿Qué conviene hacer con la prima de junio o diciembre en Colombia?",
       description:
         "Lo más recomendable es dividirla con propósito: destinar una parte a pagar deudas con tasas altas (tarjetas o créditos de consumo), otra parte a fortalecer tu fondo de emergencia en una cuenta remunerada EA o CDT, y reservar un porcentaje definido para gastos de temporada.",
+    },
+  ],
+  "comprar-o-arrendar-vivienda": [
+    {
+      title: "¿En Colombia siempre conviene más comprar vivienda que arrendar?",
+      description:
+        "No siempre. Aunque culturalmente se suele pensar que arrendar es 'botar la plata', si las tasas hipotecarias están altas frente a arriendos moderados y el horizonte es corto (menos de 5 a 7 años), invertir la cuota inicial y el ahorro mensual en cuentas remuneradas o CDTs puede construir mayor patrimonio neto.",
+    },
+    {
+      title: "¿Qué costos ocultos debe incluir una comparación justa entre comprar y arrendar?",
+      description:
+        "Además de la cuota inicial (20% en leasing o 30% en crédito hipotecario) y la cuota mensual del banco, debes incluir entre 2% y 3% de gastos de escrituración/notaría/registro al comprar, administración, impuesto predial anual y mantenimiento, además de comparar frente al incremento anual del arriendo por IPC.",
+    },
+    {
+      title: "¿Cómo se calcula el punto de equilibrio entre comprar y arrendar?",
+      description:
+        "Es el año a partir del cual el patrimonio neto del comprador (valor proyectado del inmueble menos saldo restante del crédito) iguala o supera al portafolio acumulado por el arrendatario que invirtió su cuota inicial y la diferencia mensual entre ambos egresos.",
     },
   ],
 };

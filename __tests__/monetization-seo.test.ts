@@ -95,6 +95,7 @@ describe("Lead Magnets y /api/files/[slug]", () => {
       "comparador-tarjetas",
       "conversor-dolares",
       "prima-cesantias",
+      "comprar-arrendar",
     ]);
 
     for (const id of ids) {
@@ -309,6 +310,7 @@ describe("Copy dinámico de tasas (profitabilityCopy) y validación de URLs de a
       "comparador-de-tarjetas",
       "conversor-dolares",
       "calculadora-de-prima-y-cesantias",
+      "comprar-o-arrendar-vivienda",
     ];
 
     for (const key of keys) {

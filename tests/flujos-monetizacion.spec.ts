@@ -494,4 +494,39 @@ test.describe("Flujos críticos de monetización y comparadores", () => {
       /Diferido a 24 cuotas/i,
     );
   });
+
+  test("Simulador Comprar vs Arrendar, recomendador en /recursos y directorio bancario en /calculadoras", async ({
+    page,
+  }) => {
+    await page.goto(
+      "http://localhost:3000/calculadoras/comprar-o-arrendar-vivienda",
+    );
+    await expect(page.locator("#comprar-vs-arrendar-titulo")).toBeVisible();
+    await expect(page.getByTestId("buy-vs-rent-verdict")).toBeVisible();
+    await expect(page.getByTestId("buy-vs-rent-buy-card")).toBeVisible();
+    await expect(page.getByTestId("buy-vs-rent-rent-card")).toBeVisible();
+
+    await page
+      .getByRole("button", { name: /Vivienda VIS \(\$210M/i })
+      .click();
+    await expect(page.getByTestId("buy-vs-rent-verdict")).toContainText(
+      /a 10 años/i,
+    );
+
+    await page.goto("http://localhost:3000/recursos");
+    await expect(page.locator("#recomendador-titulo")).toBeVisible();
+    await expect(page.locator("#comparativa-planes-titulo")).toBeVisible();
+    await page
+      .getByRole("tab", { name: /Comprar vivienda VIS \/ No VIS/i })
+      .click();
+    await expect(
+      page.getByTestId("recursos-finder-recommendation"),
+    ).toContainText(/Kit Comprador de Vivienda/i);
+
+    await page.goto("http://localhost:3000/calculadoras");
+    await expect(page.locator("#bancos-tasas-ea-titulo")).toBeVisible();
+    await expect(
+      page.locator("#bancos-tasas-ea").getByRole("link", { name: /Nu bank/i }),
+    ).toBeVisible();
+  });
 });

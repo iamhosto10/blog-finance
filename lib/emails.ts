@@ -50,7 +50,11 @@ export function resolveLeadMagnetForSource(source: string): {
   const normalized = source.toLowerCase();
   const isCalculatorLead = normalized.startsWith("calc_");
 
-  if (normalized.includes("vivienda") || normalized.includes("leasing")) {
+  if (
+    normalized.includes("vivienda") ||
+    normalized.includes("leasing") ||
+    normalized.includes("comprar-arrendar")
+  ) {
     return {
       leadMagnet: LEAD_MAGNETS["checklist-vivienda-vis-colombia"],
       isCalculatorLead,

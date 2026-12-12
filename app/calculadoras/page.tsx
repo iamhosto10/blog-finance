@@ -5,6 +5,10 @@ import Link from "next/link";
 import AdBanner from "@/components/CommonComponents/Adsense/AdBanner";
 import CalculatorCards from "@/components/CommonComponents/Cards/CalculatorCards";
 import JsonLd from "@/components/CommonComponents/JsonLd";
+import { formatRentabilidadCardInterest } from "@/lib/profitabilityCopy";
+import { BANK_DIRECTORY, type ProfitabilityRatesMap } from "@/lib/profitabilityRanking";
+import { profitabilityQuery } from "@/lib/queries";
+import { client } from "@/lib/sanity";
 import { buildCollectionPageJsonLd } from "@/lib/structuredData";
 
 export const metadata: Metadata = {
@@ -127,8 +131,32 @@ const subcategories = [
     icon: "/assets/calculadoras/calculadoraDeAhorro.png",
     buttonText: "Liquidar",
   },
+  {
+    label: "Comprar vs. Arrendar Vivienda",
+    href: "/calculadoras/comprar-o-arrendar-vivienda",
+    description:
+      "Compara tu patrimonio neto a 5, 10 o 15 años entre comprar inmueble con crédito/leasing en Colombia o arrendar e invertir la cuota inicial en cuentas EA.",
+    icon: "/assets/calculadoras/simuladorDeLeasingYVivienda.png",
+    buttonText: "Comparar",
+  },
 ];
-const Page = () => {
+
+async function fetchProfitabilitySafe(): Promise<Partial<ProfitabilityRatesMap> | null> {
+  if (!process.env.NEXT_PUBLIC_SANITY_PROJECT_ID) return null;
+  try {
+    return await client.fetch(
+      profitabilityQuery,
+      {},
+      { next: { tags: ["profitability"] } },
+    );
+  } catch (error) {
+    console.error("Error cargando tasas de rentabilidad para /calculadoras:", error);
+    return null;
+  }
+}
+
+const Page = async () => {
+  const profitability = await fetchProfitabilitySafe();
   return (
     <>
       <JsonLd
@@ -167,7 +195,7 @@ const Page = () => {
             <strong className="text-secondary font-agrandir">
               ¿No sabes por cuál calculadora empezar?
             </strong>{" "}
-            Explora nuestras 16 herramientas organizadas por meta financiera o accede a plantillas PRO en Excel y Sheets.
+            Explora nuestras 17 herramientas organizadas por meta financiera o accede a plantillas PRO en Excel y Sheets.
           </p>
           <div className="flex flex-wrap items-center gap-2 shrink-0">
             <Link
@@ -185,6 +213,53 @@ const Page = () => {
           </div>
         </div>
         <CalculatorCards subcategories={subcategories} />
+
+        {/* Directorio rápido de las 7 calculadoras bancarias con tasa EA */}
+        <section
+          id="bancos-tasas-ea"
+          aria-labelledby="bancos-tasas-ea-titulo"
+          className="rounded-3xl border border-secondary/20 bg-white p-5 md:p-7 shadow-sm space-y-4"
+        >
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-2">
+            <div>
+              <h2
+                id="bancos-tasas-ea-titulo"
+                className="font-agrandir font-bold text-xl md:text-2xl text-secondary"
+              >
+                Simuladores por banco en Colombia (Tasas EA reales)
+              </h2>
+              <p className="font-canva-sans text-xs md:text-sm text-tertiary/80">
+                Entra directo a la calculadora de cada entidad para proyectar rendimientos netos con retención del 7%.
+              </p>
+            </div>
+            <Link
+              href="/calculadoras/calculadora-de-rentabilidad"
+              className="text-xs md:text-sm font-agrandir font-bold text-secondary hover:underline shrink-0"
+            >
+              Ver ranking neto completo →
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-3">
+            {BANK_DIRECTORY.map((bank) => {
+              const rateLabel = formatRentabilidadCardInterest(profitability?.[bank.key]);
+              return (
+                <Link
+                  key={bank.key}
+                  href={bank.href}
+                  className="rounded-2xl border border-secondary/15 bg-primary-foreground p-3 flex flex-col gap-1 hover:border-secondary hover:bg-primary/20 transition-colors"
+                >
+                  <span className="font-agrandir font-bold text-sm text-secondary">
+                    {bank.label}
+                  </span>
+                  <span className="font-canva-sans text-xs text-tertiary/85">
+                    {rateLabel ? `${rateLabel}% EA` : "Simular tasa"}
+                  </span>
+                </Link>
+              );
+            })}
+          </div>
+        </section>
 
         <AdBanner
           dataAdFormat="auto"

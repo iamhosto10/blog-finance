@@ -87,7 +87,7 @@ export default function NotFound() {
             className="inline-flex items-center gap-2 rounded-xl border border-secondary/30 bg-white px-5 py-2.5 text-sm font-agrandir font-bold text-secondary hover:bg-secondary/5 transition-colors"
           >
             <Calculator className="size-4" />
-            Ver las 16 calculadoras
+            Ver las 17 calculadoras
           </Link>
         </div>
       </div>
