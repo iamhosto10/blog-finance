@@ -50,6 +50,7 @@ const structure = {
     "simulador-de-leasing-y-vivienda",
     "calculadora-de-prima-y-cesantias",
     "comprar-o-arrendar-vivienda",
+    "calculadora-retencion-y-salario",
   ],
 };
 

@@ -78,7 +78,14 @@ describe("Lead Magnets y /api/files/[slug]", () => {
     expect(csvPrima.startsWith("\uFEFF")).toBe(true);
     expect(csvPrima).toContain("PRIMA DE SERVICIOS");
     expect(csvPrima).toContain("CESANTÍAS");
-    expect(FREE_LEAD_MAGNET_OPTIONS).toHaveLength(5);
+
+    const retencion = getLeadMagnetBySlug("guia-retencion-y-salario-colombia");
+    expect(retencion).toBeDefined();
+    const csvRetencion = retencion!.buildContent();
+    expect(csvRetencion.startsWith("\uFEFF")).toBe(true);
+    expect(csvRetencion).toContain("RETENCIÓN EN LA FUENTE");
+    expect(csvRetencion).toContain("52374");
+    expect(FREE_LEAD_MAGNET_OPTIONS).toHaveLength(6);
 
     expect(getLeadMagnetBySlug("slug-que-no-existe")).toBeUndefined();
   });
@@ -96,6 +103,7 @@ describe("Lead Magnets y /api/files/[slug]", () => {
       "conversor-dolares",
       "prima-cesantias",
       "comprar-arrendar",
+      "retencion-salario",
     ]);
 
     for (const id of ids) {
@@ -311,6 +319,7 @@ describe("Copy dinámico de tasas (profitabilityCopy) y validación de URLs de a
       "conversor-dolares",
       "calculadora-de-prima-y-cesantias",
       "comprar-o-arrendar-vivienda",
+      "calculadora-retencion-y-salario",
     ];
 
     for (const key of keys) {

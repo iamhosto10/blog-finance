@@ -139,6 +139,14 @@ const subcategories = [
     icon: "/assets/calculadoras/simuladorDeLeasingYVivienda.png",
     buttonText: "Comparar",
   },
+  {
+    label: "Retención y Salario Integral",
+    href: "/calculadoras/calculadora-retencion-y-salario",
+    description:
+      "Calcula gratis tu salario neto 2026 (UVT $52.374), aportes de salud, pensión, FSP y retención Art. 383 ET, y compara salario ordinario vs. integral.",
+    icon: "/assets/calculadoras/calculadora4x1000.png",
+    buttonText: "Calcular",
+  },
 ];
 
 async function fetchProfitabilitySafe(): Promise<Partial<ProfitabilityRatesMap> | null> {
@@ -195,7 +203,7 @@ const Page = async () => {
             <strong className="text-secondary font-agrandir">
               ¿No sabes por cuál calculadora empezar?
             </strong>{" "}
-            Explora nuestras 17 herramientas organizadas por meta financiera o accede a plantillas PRO en Excel y Sheets.
+            Explora nuestras 18 herramientas organizadas por meta financiera o accede a plantillas PRO en Excel y Sheets.
           </p>
           <div className="flex flex-wrap items-center gap-2 shrink-0">
             <Link

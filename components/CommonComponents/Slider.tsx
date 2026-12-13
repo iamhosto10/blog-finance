@@ -62,6 +62,12 @@ const items = [
     icon: "/icons/cdt.svg",
     href: "calculadoras/comprar-o-arrendar-vivienda",
   },
+  {
+    title: "Retención y Salario Neto 2026",
+    subtitle: "🧾 Calcula Art. 383 ET e Integral",
+    icon: "/icons/calculadora.svg",
+    href: "calculadoras/calculadora-retencion-y-salario",
+  },
 ];
 
 // Carrusel infinito animado solo con CSS (.animate-marquee): antes se hacía

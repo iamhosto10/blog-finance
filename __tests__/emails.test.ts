@@ -90,6 +90,10 @@ describe("Correos automáticos de bienvenida y confirmación (Resend)", () => {
     const comprarArrendar = resolveLeadMagnetForSource("calc_comprar-arrendar_lead_magnet");
     expect(comprarArrendar.isCalculatorLead).toBe(true);
     expect(comprarArrendar.leadMagnet.slug).toBe("checklist-vivienda-vis-colombia");
+
+    const retencion = resolveLeadMagnetForSource("calc_retencion-salario_lead_magnet");
+    expect(retencion.isCalculatorLead).toBe(true);
+    expect(retencion.leadMagnet.slug).toBe("guia-retencion-y-salario-colombia");
   });
 
   it("escapa HTML en las plantillas de confirmación de /recursos y /anunciate", () => {
