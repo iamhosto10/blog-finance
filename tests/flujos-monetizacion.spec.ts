@@ -552,7 +552,10 @@ test.describe("Flujos críticos de monetización y comparadores", () => {
     );
     await expect(page.locator("#fondo-emergencia-fogafin-titulo")).toBeVisible();
     await page.locator("#fogafin-gastos-mensuales").fill("10,000,000");
-    await page.getByRole("button", { name: "12 meses" }).click();
+    await page
+      .locator("#fondo-emergencia-fogafin")
+      .getByRole("button", { name: "12 meses", exact: true })
+      .click();
     await expect(page.getByTestId("fogafin-target-fund")).toContainText(
       /120[.,]000[.,]000/,
     );
