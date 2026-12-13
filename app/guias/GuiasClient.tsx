@@ -83,7 +83,7 @@ export default function GuiasClient({ goals }: GuiasClientProps) {
           </h1>
 
           <p className="font-canva-sans text-base md:text-lg text-tertiary leading-relaxed">
-            Encuentra en un solo lugar las 17 calculadoras gratuitas, los artículos clave y las plantillas descargables de Monopolombiano según lo que necesites resolver hoy: ahorrar mejor, salir de deudas, comprar vivienda o pagar menos en 4x1000 y dólar.
+            Encuentra en un solo lugar las 18 calculadoras gratuitas, los artículos clave y las plantillas descargables de Monopolombiano según lo que necesites resolver hoy: ahorrar mejor, salir de deudas, comprar vivienda o pagar menos en 4x1000 y dólar.
           </p>
 
           <div className="flex flex-wrap gap-3 pt-2">
@@ -124,7 +124,7 @@ export default function GuiasClient({ goals }: GuiasClientProps) {
             Elige tu objetivo financiero
           </h2>
           <p className="font-canva-sans text-sm text-tertiary/80">
-            15 herramientas y guías organizadas para tomar acción hoy
+            18 herramientas y guías organizadas para tomar acción hoy
           </p>
         </div>
 

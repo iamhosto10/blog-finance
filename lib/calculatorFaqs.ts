@@ -9,7 +9,8 @@ export type NonBankCalculatorFaqKey =
   | "comparador-de-tarjetas"
   | "conversor-dolares"
   | "calculadora-de-prima-y-cesantias"
-  | "comprar-o-arrendar-vivienda";
+  | "comprar-o-arrendar-vivienda"
+  | "calculadora-retencion-y-salario";
 
 export const CALCULATOR_FAQS: Record<NonBankCalculatorFaqKey, FaqEntry[]> = {
   "calculadora-de-rentabilidad": [
@@ -32,6 +33,11 @@ export const CALCULATOR_FAQS: Record<NonBankCalculatorFaqKey, FaqEntry[]> = {
       title: "¿Qué conviene más en Colombia: un CDT o una Cuenta Remunerada?",
       description:
         "Depende de tu liquidez y del rendimiento neto después de impuestos: los CDTs en Colombia tienen retención en la fuente del 4% sobre intereses y amarran una tasa fija durante el plazo elegido, mientras que las cuentas remuneradas aplican 7% cuando el interés diario supera el umbral UVT vigente pero te dan disponibilidad inmediata 24/7.",
+    },
+    {
+      title: "¿Cómo diversificar un fondo de emergencia mayor a $50 millones con Fogafín?",
+      description:
+        "Como el seguro de depósitos de Fogafín cubre hasta $50.000.000 COP por depositante en cada entidad vigilada, puedes repartir tu colchón entre las 2 o 3 cuentas remuneradas mejor ubicadas sin superar $50M en cada banco y dejar la cuenta principal marcada como exenta del 4x1000.",
     },
   ],
   "calculadora-de-credito": [
@@ -218,6 +224,28 @@ export const CALCULATOR_FAQS: Record<NonBankCalculatorFaqKey, FaqEntry[]> = {
       title: "¿Cómo se calcula el punto de equilibrio entre comprar y arrendar?",
       description:
         "Es el año a partir del cual el patrimonio neto del comprador (valor proyectado del inmueble menos saldo restante del crédito) iguala o supera al portafolio acumulado por el arrendatario que invirtió su cuota inicial y la diferencia mensual entre ambos egresos.",
+    },
+  ],
+  "calculadora-retencion-y-salario": [
+    {
+      title: "¿Desde qué salario se paga retención en la fuente en Colombia en 2026?",
+      description:
+        "Bajo la tabla del Art. 383 del Estatuto Tributario, la base gravable laboral empieza a pagar retención a partir de 95 UVT mensuales ($4.975.530 COP con UVT 2026 de $52.374 COP). Tras descontar aportes obligatorios a salud y pensión (8%) y la renta exenta del 25%, un salario ordinario sin deducciones extra suele empezar a tener retención cerca de los $7.000.000 COP mensuales.",
+    },
+    {
+      title: "¿Qué deducciones reducen legalmente la retención en la fuente mensual?",
+      description:
+        "Puedes restar aportes obligatorios a salud, pensión y FSP (como ingresos no constitutivos de renta), más deducciones por un dependiente económico (hasta 32 UVT/mes), medicina prepagada (hasta 16 UVT/mes), intereses de vivienda (hasta 100 UVT/mes) y aportes voluntarios a cuentas AFC o fondos de pensiones voluntarias, respetando el límite global de la Ley 2277 (40% del ingreso neto o 1.340 UVT/año).",
+    },
+    {
+      title: "¿Cómo funciona el salario integral en Colombia y cuál es el mínimo en 2026?",
+      description:
+        "El salario integral exige un mínimo de 13 SMMLV ($22.761.765 COP en 2026): 10 SMMLV corresponden al factor salarial y 3 SMMLV (30%) al factor prestacional que incluye prima y cesantías. Su principal ventaja es que los aportes a salud, pensión y FSP se liquidan sobre el 70% del salario (IBC).",
+    },
+    {
+      title: "¿Cuándo se descuenta el Fondo de Solidaridad Pensional (FSP)?",
+      description:
+        "Cuando tu Ingreso Base de Cotización (IBC) es igual o superior a 4 SMMLV ($7.003.620 COP en 2026), aportas un porcentaje adicional a pensión que va desde el 1,0% hasta el 2,0% según el rango de SMMLV.",
     },
   ],
 };

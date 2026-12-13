@@ -124,6 +124,10 @@ const menuItems = [
         label: "Calculadora de prima y cesantías",
         href: "/calculadoras/calculadora-de-prima-y-cesantias",
       },
+      {
+        label: "Retención y salario integral",
+        href: "/calculadoras/calculadora-retencion-y-salario",
+      },
     ],
   },
   {

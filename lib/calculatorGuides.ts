@@ -20,7 +20,8 @@ export type CalculatorSlug =
   | "comparador-de-tarjetas"
   | "conversor-dolares"
   | "calculadora-de-prima-y-cesantias"
-  | "comprar-o-arrendar-vivienda";
+  | "comprar-o-arrendar-vivienda"
+  | "calculadora-retencion-y-salario";
 
 export interface GuideCategoryLink {
   label: string;
@@ -295,6 +296,24 @@ const CALCULATOR_GUIDE_PROFILES: Record<CalculatorSlug, CalculatorGuideProfile> 
       },
     ],
     keywords: ["vivienda", "arrendar", "arriendo", "comprar", "hipoteca", "leasing", "inversion", "cdt"],
+  },
+  "calculadora-retencion-y-salario": {
+    sectionTitle: "Guías sobre impuestos, retención en la fuente y salario en Colombia",
+    sectionSubtitle:
+      "Aprende a depurar tu base gravable con Ley 2277, usar cuentas AFC y optimizar tu flujo neto.",
+    categoryLinks: [
+      {
+        label: "Impuestos en Colombia",
+        href: "/economia-hoy/impuestos",
+        description: "Retención en la fuente, UVT, declaración de renta y 4x1000.",
+      },
+      {
+        label: "Ahorro y presupuesto",
+        href: "/finanzas-personales/ahorro-y-presupuesto",
+        description: "Cómo distribuir tu salario neto entre gastos, ahorro e inversión.",
+      },
+    ],
+    keywords: ["retencion", "impuesto", "dian", "uvt", "salario", "renta", "afc", "presupuesto"],
   },
 };
 

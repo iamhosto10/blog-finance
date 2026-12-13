@@ -6,6 +6,7 @@ import CalculatorResultCta from "@/components/CommonComponents/CalculatorResultC
 import CalculatorCard from "@/components/CommonComponents/Cards/CalculatorCard";
 import { FAQ } from "@/components/CommonComponents/FAQ/FAQ";
 import CdtVsAccountComparator from "@/components/CommonComponents/Profitability/CdtVsAccountComparator";
+import EmergencyFundFogafinSimulator from "@/components/CommonComponents/Profitability/EmergencyFundFogafinSimulator";
 import ProfitabilityRankingComparator from "@/components/CommonComponents/Profitability/ProfitabilityRankingComparator";
 import Tag from "@/components/CommonComponents/Tag";
 import { AFFILIATE_DISCLOSURE_TEXT } from "@/lib/affiliates";
@@ -94,6 +95,8 @@ const ClientPage = ({
       </div>
 
       <CdtVsAccountComparator profitability={profitability} />
+
+      <EmergencyFundFogafinSimulator profitability={profitability} />
 
       <CalculatorResultCta calculatorId="rentabilidad" />
 
