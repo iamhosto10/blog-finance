@@ -68,6 +68,12 @@ const items = [
     icon: "/icons/calculadora.svg",
     href: "calculadoras/calculadora-retencion-y-salario",
   },
+  {
+    title: "Tarifa Freelance y PILA 40%",
+    subtitle: "🧑‍💻 Liquida IBC, ARL y tarifa/hora",
+    icon: "/icons/calculadora.svg",
+    href: "calculadoras/tarifa-freelance-independientes",
+  },
 ];
 
 // Carrusel infinito animado solo con CSS (.animate-marquee): antes se hacía

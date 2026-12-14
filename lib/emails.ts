@@ -90,6 +90,17 @@ export function resolveLeadMagnetForSource(source: string): {
     };
   }
 
+  if (
+    normalized.includes("freelance") ||
+    normalized.includes("pila") ||
+    normalized.includes("independiente")
+  ) {
+    return {
+      leadMagnet: LEAD_MAGNETS["guia-tarifa-freelance-pila-colombia"],
+      isCalculatorLead,
+    };
+  }
+
   if (normalized.includes("retencion") || normalized.includes("salario")) {
     return {
       leadMagnet: LEAD_MAGNETS["guia-retencion-y-salario-colombia"],

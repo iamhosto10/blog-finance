@@ -164,47 +164,42 @@ export function computeArt383TaxUvt(taxableUvt: number): number {
   return (taxableUvt - 2300) * 0.39 + 770;
 }
 
+export interface Art383ReliefInput {
+  grossMonthlyCop: number;
+  netBeforeTaxCop: number;
+  uvtValueCop: number;
+  hasDependent?: boolean;
+  prepaidHealthMonthlyCop?: number;
+  mortgageInterestMonthlyCop?: number;
+  voluntaryAfcMonthlyCop?: number;
+}
+
+export interface Art383ReliefResult {
+  dependentDeductionCop: number;
+  prepaidHealthDeductionCop: number;
+  mortgageDeductionCop: number;
+  voluntaryAfcExemptCop: number;
+  exempt25RawCop: number;
+  exempt25CappedCop: number;
+  totalReliefRequestedCop: number;
+  totalReliefAppliedCop: number;
+  globalCapCop: number;
+  taxableBaseCop: number;
+  taxableBaseUvt: number;
+  withholdingUvt: number;
+  withholdingCop: number;
+}
+
 /**
- * Liquida aportes a seguridad social (Salud, Pensión, FSP), retención en la fuente (Art. 383 ET
- * con topes de Ley 2277 de 2022) y salario neto mensual y anual estimado en Colombia.
+ * Depura la base gravable mensual y calcula la retención en la fuente bajo Art. 383 ET
+ * con los topes vigentes de la Ley 2277 (790 UVT para renta exenta 25% y 40% / 1.340 UVT global).
  */
-export function calculateSalaryWithholding(
-  input: SalaryWithholdingInput,
-): SalaryWithholdingResult | null {
-  const gross =
-    Number.isFinite(input.monthlyGrossSalaryCop) && input.monthlyGrossSalaryCop > 0
-      ? Math.round(input.monthlyGrossSalaryCop)
-      : 0;
-  if (gross <= 0) return null;
-
-  const uvt =
-    input.uvtValueCop !== undefined &&
-    Number.isFinite(input.uvtValueCop) &&
-    input.uvtValueCop > 0
-      ? Math.round(input.uvtValueCop)
-      : DEFAULT_UVT_2026;
-
-  const contractType = input.contractType;
-  const maxIbcCop = SMMLV_2026_COP * MAX_IBC_SMMLV;
-  const rawIbc =
-    contractType === "integral"
-      ? Math.round(gross * INTEGRAL_IBC_FACTOR)
-      : gross;
-  const ibcCop = Math.min(maxIbcCop, Math.max(SMMLV_2026_COP, rawIbc));
-
-  const healthCop = Math.round(ibcCop * 0.04);
-  const pensionCop = Math.round(ibcCop * 0.04);
-  const fspRatePercent = calculateFspRatePercent(ibcCop, SMMLV_2026_COP);
-  const fspCop = Math.round(ibcCop * (fspRatePercent / 100));
-  const totalSocialSecurityCop = healthCop + pensionCop + fspCop;
-
-  const transportAllowanceCop =
-    contractType === "ordinario" && gross <= AUXILIO_TRANSPORTE_TOPE_COP
-      ? AUXILIO_TRANSPORTE_2026_COP
-      : 0;
-
-  // INCRNGO: aportes obligatorios de salud, pensión y FSP restan de la base laboral.
-  const netBeforeTaxCop = Math.max(0, gross - totalSocialSecurityCop);
+export function computeArt383MonthlyWithholding(
+  input: Art383ReliefInput,
+): Art383ReliefResult {
+  const gross = Math.max(0, Math.round(input.grossMonthlyCop));
+  const netBeforeTaxCop = Math.max(0, Math.round(input.netBeforeTaxCop));
+  const uvt = Math.max(1, Math.round(input.uvtValueCop));
 
   const dependentDeductionCop = input.hasDependent
     ? Math.min(Math.round(gross * 0.1), DEPENDENT_MAX_MONTHLY_UVT * uvt)
@@ -251,12 +246,81 @@ export function calculateSalaryWithholding(
   const withholdingUvt = computeArt383TaxUvt(taxableBaseUvt);
   const withholdingCop = Math.round(withholdingUvt * uvt);
 
+  return {
+    dependentDeductionCop,
+    prepaidHealthDeductionCop,
+    mortgageDeductionCop,
+    voluntaryAfcExemptCop,
+    exempt25RawCop,
+    exempt25CappedCop,
+    totalReliefRequestedCop,
+    totalReliefAppliedCop,
+    globalCapCop,
+    taxableBaseCop,
+    taxableBaseUvt: Number(taxableBaseUvt.toFixed(2)),
+    withholdingUvt: Number(withholdingUvt.toFixed(2)),
+    withholdingCop,
+  };
+}
+
+/**
+ * Liquida aportes a seguridad social (Salud, Pensión, FSP), retención en la fuente (Art. 383 ET
+ * con topes de Ley 2277 de 2022) y salario neto mensual y anual estimado en Colombia.
+ */
+export function calculateSalaryWithholding(
+  input: SalaryWithholdingInput,
+): SalaryWithholdingResult | null {
+  const gross =
+    Number.isFinite(input.monthlyGrossSalaryCop) && input.monthlyGrossSalaryCop > 0
+      ? Math.round(input.monthlyGrossSalaryCop)
+      : 0;
+  if (gross <= 0) return null;
+
+  const uvt =
+    input.uvtValueCop !== undefined &&
+    Number.isFinite(input.uvtValueCop) &&
+    input.uvtValueCop > 0
+      ? Math.round(input.uvtValueCop)
+      : DEFAULT_UVT_2026;
+
+  const contractType = input.contractType;
+  const maxIbcCop = SMMLV_2026_COP * MAX_IBC_SMMLV;
+  const rawIbc =
+    contractType === "integral"
+      ? Math.round(gross * INTEGRAL_IBC_FACTOR)
+      : gross;
+  const ibcCop = Math.min(maxIbcCop, Math.max(SMMLV_2026_COP, rawIbc));
+
+  const healthCop = Math.round(ibcCop * 0.04);
+  const pensionCop = Math.round(ibcCop * 0.04);
+  const fspRatePercent = calculateFspRatePercent(ibcCop, SMMLV_2026_COP);
+  const fspCop = Math.round(ibcCop * (fspRatePercent / 100));
+  const totalSocialSecurityCop = healthCop + pensionCop + fspCop;
+
+  const transportAllowanceCop =
+    contractType === "ordinario" && gross <= AUXILIO_TRANSPORTE_TOPE_COP
+      ? AUXILIO_TRANSPORTE_2026_COP
+      : 0;
+
+  // INCRNGO: aportes obligatorios de salud, pensión y FSP restan de la base laboral.
+  const netBeforeTaxCop = Math.max(0, gross - totalSocialSecurityCop);
+
+  const relief = computeArt383MonthlyWithholding({
+    grossMonthlyCop: gross,
+    netBeforeTaxCop,
+    uvtValueCop: uvt,
+    hasDependent: input.hasDependent,
+    prepaidHealthMonthlyCop: input.prepaidHealthMonthlyCop,
+    mortgageInterestMonthlyCop: input.mortgageInterestMonthlyCop,
+    voluntaryAfcMonthlyCop: input.voluntaryAfcMonthlyCop,
+  });
+
   const effectiveWithholdingPercent =
-    gross > 0 ? Number(((withholdingCop / gross) * 100).toFixed(2)) : 0;
+    gross > 0 ? Number(((relief.withholdingCop / gross) * 100).toFixed(2)) : 0;
 
   const netMonthlyTakeHomeCop = Math.max(
     0,
-    gross + transportAllowanceCop - totalSocialSecurityCop - withholdingCop,
+    gross + transportAllowanceCop - totalSocialSecurityCop - relief.withholdingCop,
   );
 
   // Prestaciones anuales directas/cesantías en salario ordinario (1 prima + 1 cesantías + 12% intereses).
@@ -280,19 +344,19 @@ export function calculateSalaryWithholding(
     totalSocialSecurityCop,
     transportAllowanceCop,
     netBeforeTaxCop,
-    dependentDeductionCop,
-    prepaidHealthDeductionCop,
-    mortgageDeductionCop,
-    voluntaryAfcExemptCop,
-    exempt25RawCop,
-    exempt25CappedCop,
-    totalReliefRequestedCop,
-    totalReliefAppliedCop,
-    globalCapCop,
-    taxableBaseCop,
-    taxableBaseUvt: Number(taxableBaseUvt.toFixed(2)),
-    withholdingUvt: Number(withholdingUvt.toFixed(2)),
-    withholdingCop,
+    dependentDeductionCop: relief.dependentDeductionCop,
+    prepaidHealthDeductionCop: relief.prepaidHealthDeductionCop,
+    mortgageDeductionCop: relief.mortgageDeductionCop,
+    voluntaryAfcExemptCop: relief.voluntaryAfcExemptCop,
+    exempt25RawCop: relief.exempt25RawCop,
+    exempt25CappedCop: relief.exempt25CappedCop,
+    totalReliefRequestedCop: relief.totalReliefRequestedCop,
+    totalReliefAppliedCop: relief.totalReliefAppliedCop,
+    globalCapCop: relief.globalCapCop,
+    taxableBaseCop: relief.taxableBaseCop,
+    taxableBaseUvt: relief.taxableBaseUvt,
+    withholdingUvt: relief.withholdingUvt,
+    withholdingCop: relief.withholdingCop,
     effectiveWithholdingPercent,
     netMonthlyTakeHomeCop,
     annualOrdinaryBenefitsCop,

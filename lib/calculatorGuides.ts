@@ -21,7 +21,8 @@ export type CalculatorSlug =
   | "conversor-dolares"
   | "calculadora-de-prima-y-cesantias"
   | "comprar-o-arrendar-vivienda"
-  | "calculadora-retencion-y-salario";
+  | "calculadora-retencion-y-salario"
+  | "tarifa-freelance-independientes";
 
 export interface GuideCategoryLink {
   label: string;
@@ -314,6 +315,24 @@ const CALCULATOR_GUIDE_PROFILES: Record<CalculatorSlug, CalculatorGuideProfile> 
       },
     ],
     keywords: ["retencion", "impuesto", "dian", "uvt", "salario", "renta", "afc", "presupuesto"],
+  },
+  "tarifa-freelance-independientes": {
+    sectionTitle: "Guías para trabajadores independientes, PILA y retención en Colombia",
+    sectionSubtitle:
+      "Complementa tu tarifa freelance con estrategias para optimizar impuestos, cuentas exentas de 4x1000 y ahorro mensual.",
+    categoryLinks: [
+      {
+        label: "Impuestos en Colombia",
+        href: "/economia-hoy/impuestos",
+        description: "Retención Art. 383 ET, honorarios, UVT y declaración de renta.",
+      },
+      {
+        label: "Ahorro y presupuesto",
+        href: "/finanzas-personales/ahorro-y-presupuesto",
+        description: "Cómo reservar impuestos, vacaciones y fondo de emergencia siendo independiente.",
+      },
+    ],
+    keywords: ["independiente", "freelance", "pila", "honorarios", "retencion", "impuesto", "uvt", "presupuesto"],
   },
 };
 

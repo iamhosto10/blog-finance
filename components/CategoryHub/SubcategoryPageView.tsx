@@ -36,6 +36,7 @@ interface SubcategoryPageViewProps {
   categoryLabel: string;
   blogs: Blog[];
   intro: React.ReactNode;
+  conversionBridge?: React.ReactNode;
 }
 
 export default function SubcategoryPageView({
@@ -46,6 +47,7 @@ export default function SubcategoryPageView({
   categoryLabel,
   blogs,
   intro,
+  conversionBridge,
 }: SubcategoryPageViewProps) {
   const featuredBlog = blogs.length > 0 ? blogs[0] : undefined;
   const jsonLdItems = buildArticleCollectionItems(blogs, sectionPath);
@@ -78,6 +80,7 @@ export default function SubcategoryPageView({
         />
         <ArticleList blogs={blogs} category={categoryLabel} indexes={[4, 7]} />
         {featuredBlog && <ArticleHome blog={featuredBlog} />}
+        {conversionBridge}
         <SubcategoryConversionCta
           sectionPath={sectionPath}
           subcategorySlug={subcategorySlug}

@@ -94,6 +94,10 @@ describe("Correos automáticos de bienvenida y confirmación (Resend)", () => {
     const retencion = resolveLeadMagnetForSource("calc_retencion-salario_lead_magnet");
     expect(retencion.isCalculatorLead).toBe(true);
     expect(retencion.leadMagnet.slug).toBe("guia-retencion-y-salario-colombia");
+
+    const freelance = resolveLeadMagnetForSource("calc_freelance-pila_lead_magnet");
+    expect(freelance.isCalculatorLead).toBe(true);
+    expect(freelance.leadMagnet.slug).toBe("guia-tarifa-freelance-pila-colombia");
   });
 
   it("escapa HTML en las plantillas de confirmación de /recursos y /anunciate", () => {
