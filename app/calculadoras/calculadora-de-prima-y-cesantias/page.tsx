@@ -3,6 +3,7 @@ import Link from "next/link";
 import AdBanner from "@/components/CommonComponents/Adsense/AdBanner";
 import CalculatorRelatedGuides from "@/components/CommonComponents/CalculatorRelatedGuides";
 import CalculatorResultCta from "@/components/CommonComponents/CalculatorResultCta";
+import CesantiasWithdrawalSimulator from "@/components/CommonComponents/CesantiasWithdrawalSimulator";
 import { FAQ } from "@/components/CommonComponents/FAQ/FAQ";
 import { InfoSection } from "@/components/CommonComponents/InfoSection/InfoSection";
 import JsonLd from "@/components/CommonComponents/JsonLd";
@@ -14,6 +15,9 @@ import {
   resolveCalculatorGuides,
 } from "@/lib/calculatorGuides";
 import { buildCalculatorJsonLd } from "@/lib/structuredData";
+import type { ProfitabilityRatesMap } from "@/lib/profitabilityRanking";
+import { profitabilityQuery } from "@/lib/queries";
+import { client } from "@/lib/sanity";
 
 export const metadata: Metadata = {
   title:
@@ -85,8 +89,25 @@ const info = [
   { title: "", description: "" },
 ];
 
+async function fetchProfitabilitySafe(): Promise<Partial<ProfitabilityRatesMap> | null> {
+  if (!process.env.NEXT_PUBLIC_SANITY_PROJECT_ID) return null;
+  try {
+    const data = await client.fetch<Partial<ProfitabilityRatesMap>>(
+      profitabilityQuery,
+      {},
+      { next: { tags: ["profitability", "global-data"] } },
+    );
+    return data ?? null;
+  } catch {
+    return null;
+  }
+}
+
 export default async function Page() {
-  const blogs = await fetchBlogsPreviewSafe();
+  const [blogs, profitability] = await Promise.all([
+    fetchBlogsPreviewSafe(),
+    fetchProfitabilitySafe(),
+  ]);
   const guides = resolveCalculatorGuides("calculadora-de-prima-y-cesantias", blogs);
   const faqs = CALCULATOR_FAQS["calculadora-de-prima-y-cesantias"];
 
@@ -122,6 +143,8 @@ export default async function Page() {
         </div>
 
         <PrimaCesantiasCalculator />
+
+        <CesantiasWithdrawalSimulator profitability={profitability} />
 
         <CalculatorResultCta calculatorId="prima-cesantias" />
 

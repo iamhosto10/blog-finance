@@ -74,6 +74,12 @@ const items = [
     icon: "/icons/calculadora.svg",
     href: "calculadoras/tarifa-freelance-independientes",
   },
+  {
+    title: "Topes Declarar Renta DIAN",
+    subtitle: "🧾 Valida patrimonio, ingresos y UVT",
+    icon: "/icons/calculadora.svg",
+    href: "calculadoras/topes-declarar-renta",
+  },
 ];
 
 // Carrusel infinito animado solo con CSS (.animate-marquee): antes se hacía

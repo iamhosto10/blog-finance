@@ -93,7 +93,7 @@ describe("Enlazado interno calculadoras -> artículos (resolveCalculatorGuides)"
     expect(gDolar.articles[0].href).toBe("/tips-financieros/entender-dolar-trm-viajes");
   });
 
-  it("resuelve guías y enlaces de categoría válidos para las 19 calculadoras incluso sin artículos", () => {
+  it("resuelve guías y enlaces de categoría válidos para las 20 calculadoras incluso sin artículos", () => {
     const allSlugs: CalculatorSlug[] = [
       "4x1000",
       "nu",
@@ -114,6 +114,7 @@ describe("Enlazado interno calculadoras -> artículos (resolveCalculatorGuides)"
       "comprar-o-arrendar-vivienda",
       "calculadora-retencion-y-salario",
       "tarifa-freelance-independientes",
+      "topes-declarar-renta",
     ];
 
     for (const slug of allSlugs) {

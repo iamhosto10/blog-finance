@@ -140,6 +140,9 @@ export default async function Page() {
           <Link href="/calculadoras/simulador-de-leasing-y-vivienda">
             <Tag title="CRÉDITO Y LEASING" />
           </Link>
+          <Link href="/calculadoras/calculadora-de-prima-y-cesantias#simulador-retiro-cesantias">
+            <Tag title="USAR CESANTÍAS EN CUOTA INICIAL" />
+          </Link>
         </div>
 
         <BuyVsRentCalculator profitability={profitability} />

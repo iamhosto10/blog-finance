@@ -22,7 +22,8 @@ export type CalculatorSlug =
   | "calculadora-de-prima-y-cesantias"
   | "comprar-o-arrendar-vivienda"
   | "calculadora-retencion-y-salario"
-  | "tarifa-freelance-independientes";
+  | "tarifa-freelance-independientes"
+  | "topes-declarar-renta";
 
 export interface GuideCategoryLink {
   label: string;
@@ -333,6 +334,24 @@ const CALCULATOR_GUIDE_PROFILES: Record<CalculatorSlug, CalculatorGuideProfile> 
       },
     ],
     keywords: ["independiente", "freelance", "pila", "honorarios", "retencion", "impuesto", "uvt", "presupuesto"],
+  },
+  "topes-declarar-renta": {
+    sectionTitle: "Guías sobre declaración de renta, DIAN y deducciones en Colombia",
+    sectionSubtitle:
+      "Aprende a controlar tus consignaciones bancarias, deducir el 4x1000 y alistar tus soportes tributarios sin sanciones.",
+    categoryLinks: [
+      {
+        label: "Impuestos en Colombia",
+        href: "/economia-hoy/impuestos",
+        description: "Topes DIAN, declaración de renta, UVT, retención en la fuente y 4x1000.",
+      },
+      {
+        label: "Ahorro y presupuesto",
+        href: "/finanzas-personales/ahorro-y-presupuesto",
+        description: "Cómo separar tu provisión tributaria en cuentas remuneradas sin mezclar flujo.",
+      },
+    ],
+    keywords: ["renta", "dian", "declarar", "impuesto", "uvt", "retencion", "patrimonio", "consignaciones"],
   },
 };
 

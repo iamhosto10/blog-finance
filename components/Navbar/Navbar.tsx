@@ -132,6 +132,10 @@ const menuItems = [
         label: "Tarifa freelance y PILA",
         href: "/calculadoras/tarifa-freelance-independientes",
       },
+      {
+        label: "Topes declarar renta (UVT)",
+        href: "/calculadoras/topes-declarar-renta",
+      },
     ],
   },
   {
