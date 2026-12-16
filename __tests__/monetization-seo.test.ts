@@ -92,7 +92,15 @@ describe("Lead Magnets y /api/files/[slug]", () => {
     expect(csvFreelance.startsWith("\uFEFF")).toBe(true);
     expect(csvFreelance).toContain("PILA INDEPENDIENTES");
     expect(csvFreelance).toContain("1750905");
-    expect(FREE_LEAD_MAGNET_OPTIONS).toHaveLength(7);
+
+    const renta = getLeadMagnetBySlug("guia-topes-declarar-renta-colombia");
+    expect(renta).toBeDefined();
+    const csvRenta = renta!.buildContent();
+    expect(csvRenta.startsWith("\uFEFF")).toBe(true);
+    expect(csvRenta).toContain("DECLARACIÓN DE RENTA");
+    expect(csvRenta).toContain("49.799");
+    expect(csvRenta).toContain("224095500");
+    expect(FREE_LEAD_MAGNET_OPTIONS).toHaveLength(8);
 
     expect(getLeadMagnetBySlug("slug-que-no-existe")).toBeUndefined();
   });
@@ -112,6 +120,7 @@ describe("Lead Magnets y /api/files/[slug]", () => {
       "comprar-arrendar",
       "retencion-salario",
       "freelance-pila",
+      "topes-renta",
     ]);
 
     for (const id of ids) {
@@ -329,6 +338,7 @@ describe("Copy dinámico de tasas (profitabilityCopy) y validación de URLs de a
       "comprar-o-arrendar-vivienda",
       "calculadora-retencion-y-salario",
       "tarifa-freelance-independientes",
+      "topes-declarar-renta",
     ];
 
     for (const key of keys) {

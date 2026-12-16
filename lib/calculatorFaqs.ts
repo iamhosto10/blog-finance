@@ -11,7 +11,8 @@ export type NonBankCalculatorFaqKey =
   | "calculadora-de-prima-y-cesantias"
   | "comprar-o-arrendar-vivienda"
   | "calculadora-retencion-y-salario"
-  | "tarifa-freelance-independientes";
+  | "tarifa-freelance-independientes"
+  | "topes-declarar-renta";
 
 export const CALCULATOR_FAQS: Record<NonBankCalculatorFaqKey, FaqEntry[]> = {
   "calculadora-de-rentabilidad": [
@@ -214,6 +215,11 @@ export const CALCULATOR_FAQS: Record<NonBankCalculatorFaqKey, FaqEntry[]> = {
       description:
         "Lo más recomendable es dividirla con propósito: destinar una parte a pagar deudas con tasas altas (tarjetas o créditos de consumo), otra parte a fortalecer tu fondo de emergencia en una cuenta remunerada EA o CDT, y reservar un porcentaje definido para gastos de temporada.",
     },
+    {
+      title: "¿Cuándo conviene retirar las cesantías para vivienda o educación en lugar de dejarlas en el fondo?",
+      description:
+        "Por ley solo puedes retirarlas parcialmente para compra/mejora de vivienda, liberación de hipoteca o educación superior (o totalmente al terminar el contrato). Financieramente conviene retirarlas cuando evitan un crédito hipotecario o educativo cuya tasa EA (12%–24% EA) supera la rentabilidad promedio del fondo (~7%–9% EA).",
+    },
   ],
   "comprar-o-arrendar-vivienda": [
     {
@@ -269,6 +275,28 @@ export const CALCULATOR_FAQS: Record<NonBankCalculatorFaqKey, FaqEntry[]> = {
       title: "¿Cuánto debo cobrar como freelance para igualar un salario ordinario en Colombia?",
       description:
         "Por regla práctica necesitas cobrar entre 1,35x y 1,55x del salario ordinario mensual equivalente, porque como independiente asumes el 100% de salud, pensión y ARL, no recibes prima de servicios, cesantías ni intereses del 12%, y debes provisionar tus días de vacaciones o incapacidad sin pago.",
+    },
+  ],
+  "topes-declarar-renta": [
+    {
+      title: "¿Cuáles son los topes para declarar renta como persona natural en Colombia?",
+      description:
+        "Debes presentar declaración si en el año gravable superas cualquiera de estos 5 topes en UVT o eres responsable de IVA: patrimonio bruto superior a 4.500 UVT ($224.095.500 COP para año gravable 2025 con UVT $49.799, o $235.683.000 COP con UVT 2026 de $52.374), ingresos brutos iguales o superiores a 1.400 UVT, consumos con tarjeta de crédito, compras totales o consignaciones bancarias superiores a 1.400 UVT ($69.718.600 en 2025 / $73.323.600 en 2026).",
+    },
+    {
+      title: "¿Transferir dinero entre mis propias cuentas o renovar un CDT cuenta como consignación?",
+      description:
+        "Sí suma en el reporte bruto de movimientos bancarios que recibe la DIAN. Si el acumulado de consignaciones, billeteras digitales e inversiones supera las 1.400 UVT debes presentar la declaración, aunque esos traslados entre cuentas propias no son ingreso gravado y no generan impuesto por sí solos si conservas tus extractos.",
+    },
+    {
+      title: "¿Estar obligado a declarar renta significa que siempre debo pagar impuesto?",
+      description:
+        "No. Declarar es la obligación formal de reportar tus ingresos, patrimonio y deducciones ante la DIAN. Muchas personas declaran con saldo a pagar $0 o incluso saldo a favor gracias a aportes de salud y pensión, renta exenta del 25%, medicina prepagada, dependientes, intereses de vivienda y las retenciones en la fuente ya descontadas.",
+    },
+    {
+      title: "¿Qué pasa si supero los topes y no presento la declaración de renta a tiempo?",
+      description:
+        "Se genera sanción por extemporaneidad (mínimo 10 UVT en 2026 = $523.740 COP, incluso si tu impuesto a cargo es $0) más intereses moratorios si había saldo por pagar. Por eso conviene verificar tus topes y preparar los certificados bancarios y Formulario 220 con anticipación.",
     },
   ],
 };

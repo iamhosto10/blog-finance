@@ -52,6 +52,7 @@ const structure = {
     "comprar-o-arrendar-vivienda",
     "calculadora-retencion-y-salario",
     "tarifa-freelance-independientes",
+    "topes-declarar-renta",
   ],
 };
 

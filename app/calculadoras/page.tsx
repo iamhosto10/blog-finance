@@ -155,6 +155,14 @@ const subcategories = [
     icon: "/assets/calculadoras/calculadoraDeCredito.png",
     buttonText: "Calcular",
   },
+  {
+    label: "Topes Declarar Renta (UVT)",
+    href: "/calculadoras/topes-declarar-renta",
+    description:
+      "Verifica en segundos si superas alguno de los 5 topes DIAN en UVT (4.500 UVT patrimonio y 1.400 UVT ingresos, tarjeta, compras o consignaciones).",
+    icon: "/assets/calculadoras/calculadora4x1000.png",
+    buttonText: "Verificar",
+  },
 ];
 
 async function fetchProfitabilitySafe(): Promise<Partial<ProfitabilityRatesMap> | null> {

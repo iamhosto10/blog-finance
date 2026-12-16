@@ -86,9 +86,9 @@ export const BUDGET_RANGES = [
 
 export const AUDIENCE_HIGHLIGHTS = [
   {
-    value: "19",
+    value: "20",
     label: "Calculadoras activas",
-    detail: "Rentabilidad bancaria, 4x1000, crédito, ahorro, inversión, TRM, prima/cesantías, retención salarial, tarifa freelance PILA y vivienda VIS/Leasing.",
+    detail: "Rentabilidad bancaria, 4x1000, crédito, ahorro, inversión, TRM, prima/cesantías, retención salarial, tarifa freelance PILA, topes DIAN de renta y vivienda VIS/Leasing.",
   },
   {
     value: "20+",

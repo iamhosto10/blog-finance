@@ -595,4 +595,37 @@ test.describe("Flujos críticos de monetización y comparadores", () => {
     await page.goto("http://localhost:3000/economia-hoy/tasas-de-interes");
     await expect(page.locator("#puente-rentabilidad-real")).toBeVisible();
   });
+
+  test("Verificador de topes para declarar renta (UVT) y simulador de retiro de cesantías", async ({
+    page,
+  }) => {
+    await page.goto("http://localhost:3000/calculadoras/topes-declarar-renta");
+    await expect(page.locator("#verificador-renta-titulo")).toBeVisible();
+    await expect(page.getByTestId("renta-verdict")).toBeVisible();
+    await expect(page.getByTestId("renta-triggered-count")).toContainText(
+      "2 topes superados",
+    );
+
+    await page
+      .getByRole("button", { name: /Empleado ~\$4,5M\/mes \(bajo topes\)/i })
+      .click();
+    await expect(page.getByTestId("renta-triggered-count")).toContainText(
+      "0 topes superados",
+    );
+
+    await page.goto(
+      "http://localhost:3000/calculadoras/calculadora-de-prima-y-cesantias",
+    );
+    await expect(
+      page.locator("#simulador-retiro-cesantias-titulo"),
+    ).toBeVisible();
+    await expect(page.getByTestId("cesantias-withdrawal-verdict")).toBeVisible();
+    await expect(
+      page.getByTestId("cesantias-withdrawal-advantage"),
+    ).toBeVisible();
+    await page.getByRole("button", { name: /Desempleo \/ Liquidez/i }).click();
+    await expect(
+      page.getByTestId("cesantias-withdrawal-advantage"),
+    ).toContainText(/meses/i);
+  });
 });

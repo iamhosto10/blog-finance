@@ -18,7 +18,8 @@ export type CalculatorCtaId =
   | "prima-cesantias"
   | "comprar-arrendar"
   | "retencion-salario"
-  | "freelance-pila";
+  | "freelance-pila"
+  | "topes-renta";
 
 export interface CalculatorCtaConfig {
   id: CalculatorCtaId;
@@ -234,6 +235,33 @@ export const LEAD_MAGNETS: Record<string, BuiltInLeadMagnet> = {
         ["Calcula tu tarifa exacta en https://monopolombiano.com/calculadoras/tarifa-freelance-independientes o reserva un Diagnóstico 1-a-1 en https://monopolombiano.com/recursos", "", "", "", ""],
       ]),
   },
+  "guia-topes-declarar-renta-colombia": {
+    slug: "guia-topes-declarar-renta-colombia",
+    title: "Checklist Gratis: Topes para Declarar Renta en Colombia (UVT 2025/2026)",
+    filename: "monopolombiano-topes-y-checklist-declarar-renta-colombia.csv",
+    contentType: "text/csv; charset=utf-8",
+    buildContent: () =>
+      toCsv([
+        ["MONOPOLOMBIANO.COM — VERIFICADOR DE TOPES Y CHECKLIST DECLARACIÓN DE RENTA DIAN (COLOMBIA)", "", "", "", ""],
+        ["Instrucciones: Revisa los 5 topes en UVT y marca tus documentos soporte antes de tu fecha límite DIAN.", "", "", "", ""],
+        ["", "", "", "", ""],
+        ["1. TOPES LEGALES PERSONAS NATURALES", "Tope en UVT", "Base 2025 (Declaras 2026 · UVT $49.799)", "Proyección 2026 (UVT $52.374)", "Tu Valor Real (COP)"],
+        ["Patrimonio bruto a 31 de diciembre", "Mayor a 4.500 UVT", "224095500", "235683000", ""],
+        ["Ingresos brutos totales del año", "Igual o mayor a 1.400 UVT", "69718600", "73323600", ""],
+        ["Consumos con tarjeta de crédito", "Mayor a 1.400 UVT", "69718600", "73323600", ""],
+        ["Valor total de compras y consumos", "Mayor a 1.400 UVT", "69718600", "73323600", ""],
+        ["Consignaciones bancarias, depósitos o inversiones", "Mayor a 1.400 UVT", "69718600", "73323600", ""],
+        ["", "", "", "", ""],
+        ["2. CHECKLIST DE DOCUMENTOS Y DEDUCCIONES (LEY 2277)", "Documento / Certificado", "Beneficio Tributario", "Aplica (SI/NO)", "Estado"],
+        ["Ingresos laborales y retenciones", "Certificado Formulario 220 + extractos", "Descuenta retenciones ya practicadas", "SI", "Pendiente"],
+        ["Cuentas, CDTs, cajitas y 4x1000", "Certificados bancarios a dic 31", "50% del GMF (4x1000) es deducible", "SI", "Pendiente"],
+        ["Medicina prepagada y dependientes", "Certificado anual prepagada / registro", "Hasta 16 UVT/mes prepagada y 72 UVT/año por dependiente", "Revisar", "Pendiente"],
+        ["Intereses de vivienda / Leasing", "Certificado entidad financiera", "Deducible hasta 1.200 UVT anuales", "Revisar", "Pendiente"],
+        ["Facturas electrónicas con pago bancario", "Resumen DIAN / facturación electrónica", "1% adicional deducible hasta 240 UVT anuales", "Revisar", "Pendiente"],
+        ["", "", "", "", ""],
+        ["Verifica tus topes al instante en https://monopolombiano.com/calculadoras/topes-declarar-renta o agenda tu Diagnóstico 1-a-1 en https://monopolombiano.com/recursos", "", "", "", ""],
+      ]),
+  },
 };
 
 export interface FreeLeadMagnetOption {
@@ -285,6 +313,12 @@ export const FREE_LEAD_MAGNET_OPTIONS: FreeLeadMagnetOption[] = [
     badge: "Freelance + PILA",
     title: "Control de Tarifa Freelance y PILA 40% (Colombia 2026)",
     summary: "Calcula aportes de salud, pensión, ARL, retención y reserva de vacaciones.",
+  },
+  {
+    slug: "guia-topes-declarar-renta-colombia",
+    badge: "Renta + UVT",
+    title: "Checklist Topes Declarar Renta DIAN (UVT 2025/2026)",
+    summary: "Controla patrimonio, ingresos, tarjetas, consignaciones y deducciones Ley 2277.",
   },
 ];
 
@@ -432,6 +466,18 @@ export const CALCULATOR_CTA_CONFIG: Record<CalculatorCtaId, CalculatorCtaConfig>
     proProductId: "plantilla-finanzas-colombia",
     proHref: "/recursos#plantilla-finanzas-colombia",
     proLabel: "Ver Plantilla PRO o Diagnóstico 1-a-1",
+  },
+  "topes-renta": {
+    id: "topes-renta",
+    leadMagnetSlug: "guia-topes-declarar-renta-colombia",
+    badge: "Checklist DIAN gratis",
+    headline: "Prepara tus documentos y controla tus topes de renta sin afanes",
+    description:
+      "Descarga gratis el checklist en Excel/Sheets (.CSV) con los 5 topes en UVT, soportes bancarios de 4x1000 y deducciones válidas bajo la Ley 2277.",
+    buttonLabel: "Descargar checklist de renta (.CSV)",
+    proProductId: "diagnostico-financiero-1a1",
+    proHref: "/recursos#diagnostico-financiero-1a1",
+    proLabel: "Diagnóstico 1-a-1 o Plantilla PRO",
   },
 };
 

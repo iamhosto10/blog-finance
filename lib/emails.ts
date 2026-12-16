@@ -108,6 +108,13 @@ export function resolveLeadMagnetForSource(source: string): {
     };
   }
 
+  if (normalized.includes("renta") || normalized.includes("topes")) {
+    return {
+      leadMagnet: LEAD_MAGNETS["guia-topes-declarar-renta-colombia"],
+      isCalculatorLead,
+    };
+  }
+
   return {
     leadMagnet: LEAD_MAGNETS["guia-presupuesto-50-30-20-colombia"],
     isCalculatorLead,
