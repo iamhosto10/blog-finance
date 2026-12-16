@@ -628,4 +628,31 @@ test.describe("Flujos críticos de monetización y comparadores", () => {
       page.getByTestId("cesantias-withdrawal-advantage"),
     ).toContainText(/meses/i);
   });
+
+  test("Simulador de liquidación laboral y comparador de pensión Colpensiones vs. RAIS", async ({
+    page,
+  }) => {
+    await page.goto(
+      "http://localhost:3000/calculadoras/liquidacion-laboral-colombia",
+    );
+    await expect(page.locator("#simulador-liquidacion-titulo")).toBeVisible();
+    await expect(page.getByTestId("liquidation-total")).toBeVisible();
+    await expect(page.getByTestId("liquidation-indemnity")).not.toHaveText(
+      "$ 0",
+    );
+
+    await page
+      .getByRole("button", { name: /Renuncia voluntaria \(1 SMMLV/i })
+      .click();
+    await expect(page.getByTestId("liquidation-indemnity")).toHaveText("$ 0");
+
+    await page.goto(
+      "http://localhost:3000/calculadoras/pension-colpensiones-vs-rais",
+    );
+    await expect(page.locator("#simulador-pension-titulo")).toBeVisible();
+    await expect(page.getByTestId("pension-rpm-amount")).toBeVisible();
+    await expect(page.getByTestId("pension-rais-amount")).toBeVisible();
+    await expect(page.getByTestId("pension-reforma-amount")).toBeVisible();
+    await expect(page.getByTestId("pension-verdict")).toBeVisible();
+  });
 });

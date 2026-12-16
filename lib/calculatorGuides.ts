@@ -23,7 +23,9 @@ export type CalculatorSlug =
   | "comprar-o-arrendar-vivienda"
   | "calculadora-retencion-y-salario"
   | "tarifa-freelance-independientes"
-  | "topes-declarar-renta";
+  | "topes-declarar-renta"
+  | "liquidacion-laboral-colombia"
+  | "pension-colpensiones-vs-rais";
 
 export interface GuideCategoryLink {
   label: string;
@@ -352,6 +354,42 @@ const CALCULATOR_GUIDE_PROFILES: Record<CalculatorSlug, CalculatorGuideProfile> 
       },
     ],
     keywords: ["renta", "dian", "declarar", "impuesto", "uvt", "retencion", "patrimonio", "consignaciones"],
+  },
+  "liquidacion-laboral-colombia": {
+    sectionTitle: "Guías sobre derechos laborales, ahorro de liquidación e impuestos en Colombia",
+    sectionSubtitle:
+      "Aprende dónde proteger el efectivo de tu liquidación con Fogafín, optimizar el 4x1000 y revisar topes tributarios.",
+    categoryLinks: [
+      {
+        label: "Ahorro y presupuesto",
+        href: "/finanzas-personales/ahorro-y-presupuesto",
+        description: "Cómo construir y proteger tu fondo de emergencia mientras cambias de empleo.",
+      },
+      {
+        label: "Bancos en Colombia",
+        href: "/economia-hoy/bancos-en-colombia",
+        description: "Cuentas remuneradas y cajitas para hacer rendir tu liquidez sin ataduras.",
+      },
+    ],
+    keywords: ["liquidacion", "despido", "cesantias", "prima", "ahorro", "fondo de emergencia", "rentabilidad", "banco"],
+  },
+  "pension-colpensiones-vs-rais": {
+    sectionTitle: "Guías sobre pensión, inversión a largo plazo y ahorro tributario en Colombia",
+    sectionSubtitle:
+      "Complementa tu proyección entre Colpensiones y RAIS con estrategias de inversión, CDTs y beneficios tributarios.",
+    categoryLinks: [
+      {
+        label: "Inversión en Colombia",
+        href: "/finanzas-personales/inversion",
+        description: "Estrategias de largo plazo, interés compuesto y portafolios para tu retiro.",
+      },
+      {
+        label: "Impuestos en Colombia",
+        href: "/economia-hoy/impuestos",
+        description: "Aportes voluntarios a pensión (FPV), cuentas AFC y optimización de renta.",
+      },
+    ],
+    keywords: ["pension", "colpensiones", "inversion", "retiro", "ahorro", "etf", "cdt", "impuesto"],
   },
 };
 

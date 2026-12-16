@@ -84,6 +84,20 @@ export const FINANCIAL_GOALS: FinancialGoalDefinition[] = [
         isFeatured: true,
       },
       {
+        slug: "liquidacion-laboral-colombia",
+        label: "Liquidación Laboral e Indemnización",
+        href: "/calculadoras/liquidacion-laboral-colombia",
+        summary: "Calcula salario pendiente, prima, cesantías, vacaciones e indemnización Art. 64 CST.",
+        isFeatured: true,
+      },
+      {
+        slug: "pension-colpensiones-vs-rais",
+        label: "Pensión Colpensiones vs. RAIS",
+        href: "/calculadoras/pension-colpensiones-vs-rais",
+        summary: "Compara tu mesada estimada en Colpensiones, Fondo Privado y Pilar 2,3 SMMLV.",
+        isFeatured: true,
+      },
+      {
         slug: "nu",
         label: "Simulador Nu Colombia",
         href: "/calculadoras/nu",
@@ -345,7 +359,7 @@ export const GUIAS_FAQS: FaqEntry[] = [
       "Si necesitas disponibilidad inmediata (fondo de emergencia), una cuenta remunerada suele ser mejor; si no tocarás el dinero por 6 a 12 meses, compara ambos netos tras retención en la fuente (7% en cuentas vs. 4% en CDT) en nuestro comparador CDT vs. Cuenta.",
   },
   {
-    title: "¿Las 20 calculadoras y las guías del hub son gratuitas?",
+    title: "¿Las 22 calculadoras y las guías del hub son gratuitas?",
     description:
       "Sí. Todas las calculadoras, comparadores y artículos educativos de Monopolombiano son 100% gratuitos. Adicionalmente, en /recursos ofrecemos plantillas PRO en Excel/Google Sheets y diagnóstico financiero 1-a-1 opcional.",
   },

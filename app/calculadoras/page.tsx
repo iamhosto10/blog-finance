@@ -163,6 +163,22 @@ const subcategories = [
     icon: "/assets/calculadoras/calculadora4x1000.png",
     buttonText: "Verificar",
   },
+  {
+    label: "Liquidación Laboral Colombia",
+    href: "/calculadoras/liquidacion-laboral-colombia",
+    description:
+      "Calcula salario pendiente, prima, cesantías, intereses del 12%, vacaciones e indemnización Art. 64 CST por despido, renuncia o mutuo acuerdo.",
+    icon: "/assets/calculadoras/calculadoraDeAhorro.png",
+    buttonText: "Liquidar",
+  },
+  {
+    label: "Pensión Colpensiones vs. RAIS",
+    href: "/calculadoras/pension-colpensiones-vs-rais",
+    description:
+      "Compara tu mesada estimada en Colpensiones, Fondo Privado (RAIS) y el esquema de 2,3 SMMLV, y calcula cuánto ahorrar para cerrar tu brecha.",
+    icon: "/assets/calculadoras/simuladorDeInversion.png",
+    buttonText: "Comparar",
+  },
 ];
 
 async function fetchProfitabilitySafe(): Promise<Partial<ProfitabilityRatesMap> | null> {

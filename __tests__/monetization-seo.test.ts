@@ -100,7 +100,22 @@ describe("Lead Magnets y /api/files/[slug]", () => {
     expect(csvRenta).toContain("DECLARACIÓN DE RENTA");
     expect(csvRenta).toContain("49.799");
     expect(csvRenta).toContain("224095500");
-    expect(FREE_LEAD_MAGNET_OPTIONS).toHaveLength(8);
+
+    const liquidacion = getLeadMagnetBySlug("guia-liquidacion-laboral-colombia");
+    expect(liquidacion).toBeDefined();
+    const csvLiquidacion = liquidacion!.buildContent();
+    expect(csvLiquidacion.startsWith("\uFEFF")).toBe(true);
+    expect(csvLiquidacion).toContain("LIQUIDACIÓN LABORAL");
+    expect(csvLiquidacion).toContain("Art. 64 CST");
+
+    const pension = getLeadMagnetBySlug("guia-pension-colpensiones-vs-rais-colombia");
+    expect(pension).toBeDefined();
+    const csvPension = pension!.buildContent();
+    expect(csvPension.startsWith("\uFEFF")).toBe(true);
+    expect(csvPension).toContain("COLPENSIONES VS. RAIS");
+    expect(csvPension).toContain("2,3 SMMLV");
+
+    expect(FREE_LEAD_MAGNET_OPTIONS).toHaveLength(10);
 
     expect(getLeadMagnetBySlug("slug-que-no-existe")).toBeUndefined();
   });
@@ -121,6 +136,8 @@ describe("Lead Magnets y /api/files/[slug]", () => {
       "retencion-salario",
       "freelance-pila",
       "topes-renta",
+      "liquidacion-laboral",
+      "pension-comparador",
     ]);
 
     for (const id of ids) {
@@ -339,6 +356,8 @@ describe("Copy dinámico de tasas (profitabilityCopy) y validación de URLs de a
       "calculadora-retencion-y-salario",
       "tarifa-freelance-independientes",
       "topes-declarar-renta",
+      "liquidacion-laboral-colombia",
+      "pension-colpensiones-vs-rais",
     ];
 
     for (const key of keys) {

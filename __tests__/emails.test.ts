@@ -102,6 +102,14 @@ describe("Correos automáticos de bienvenida y confirmación (Resend)", () => {
     const renta = resolveLeadMagnetForSource("calc_topes-renta_lead_magnet");
     expect(renta.isCalculatorLead).toBe(true);
     expect(renta.leadMagnet.slug).toBe("guia-topes-declarar-renta-colombia");
+
+    const liquidacion = resolveLeadMagnetForSource("calc_liquidacion-laboral_lead_magnet");
+    expect(liquidacion.isCalculatorLead).toBe(true);
+    expect(liquidacion.leadMagnet.slug).toBe("guia-liquidacion-laboral-colombia");
+
+    const pension = resolveLeadMagnetForSource("calc_pension-comparador_lead_magnet");
+    expect(pension.isCalculatorLead).toBe(true);
+    expect(pension.leadMagnet.slug).toBe("guia-pension-colpensiones-vs-rais-colombia");
   });
 
   it("escapa HTML en las plantillas de confirmación de /recursos y /anunciate", () => {

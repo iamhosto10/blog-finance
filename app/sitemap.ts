@@ -53,6 +53,8 @@ const structure = {
     "calculadora-retencion-y-salario",
     "tarifa-freelance-independientes",
     "topes-declarar-renta",
+    "liquidacion-laboral-colombia",
+    "pension-colpensiones-vs-rais",
   ],
 };
 
