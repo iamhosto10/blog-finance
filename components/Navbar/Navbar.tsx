@@ -128,6 +128,10 @@ const menuItems = [
         label: "Retención y salario integral",
         href: "/calculadoras/calculadora-retencion-y-salario",
       },
+      {
+        label: "Tarifa freelance y PILA",
+        href: "/calculadoras/tarifa-freelance-independientes",
+      },
     ],
   },
   {

@@ -17,7 +17,8 @@ export type CalculatorCtaId =
   | "conversor-dolares"
   | "prima-cesantias"
   | "comprar-arrendar"
-  | "retencion-salario";
+  | "retencion-salario"
+  | "freelance-pila";
 
 export interface CalculatorCtaConfig {
   id: CalculatorCtaId;
@@ -208,6 +209,31 @@ export const LEAD_MAGNETS: Record<string, BuiltInLeadMagnet> = {
         ["Simula en vivo tu caso en https://monopolombiano.com/calculadoras/calculadora-retencion-y-salario o agenda un Diagnóstico 1-a-1 en https://monopolombiano.com/recursos", "", "", "", ""],
       ]),
   },
+  "guia-tarifa-freelance-pila-colombia": {
+    slug: "guia-tarifa-freelance-pila-colombia",
+    title: "Plantilla Gratis: Tarifa Freelance y Control PILA 40% (Colombia 2026)",
+    filename: "monopolombiano-tarifa-freelance-y-pila-2026-colombia.csv",
+    contentType: "text/csv; charset=utf-8",
+    buildContent: () =>
+      toCsv([
+        ["MONOPOLOMBIANO.COM — CONTROL DE TARIFA FREELANCE Y PILA INDEPENDIENTES (COLOMBIA 2026)", "", "", "", ""],
+        ["Instrucciones: Ingresa tus contratos mensuales y controla IBC al 40%, aportes PILA, retención y reserva de vacaciones.", "", "", "", ""],
+        ["", "", "", "", ""],
+        ["1. PARÁMETROS PILA INDEPENDIENTES 2026", "Valor / Porcentaje", "Base Legal / Regla", "Ejemplo $8.000.000", "Notas"],
+        ["SMMLV 2026 (Piso mínimo IBC)", "1750905", "Decreto salarial 2026", "3200000", "IBC = MAX(SMMLV, 40% del ingreso)"],
+        ["UVT 2026", "52374", "Resolución DIAN 000238", "Base Art. 383 ET", "Aplica si entregas carta ≤1 trabajador"],
+        ["Salud Independiente", "12.5%", "Sobre IBC (40%)", "400000", "Obligatorio mes vencido"],
+        ["Pensión Independiente", "16.0%", "Sobre IBC (40%)", "512000", "Obligatorio (FSP si IBC >= 4 SMMLV)"],
+        ["ARL Riesgo I (Oficina / Tech)", "0.522%", "Sobre IBC (40%)", "16704", "Desde Riesgo I hasta Riesgo V"],
+        ["", "", "", "", ""],
+        ["2. RESERVA MENSUAL PARA IGUALAR SALARIO ORDINARIO", "Concepto", "Porcentaje Sugerido", "Valor Mensual (COP)", "Destino Sugerido"],
+        ["Planilla PILA mensual", "Seguridad social", "11.6% - 13% del contrato", "928704", "Pagar por operador PILA"],
+        ["Provisión Renta / Retención", "Impuesto anual DIAN", "8% - 12% según deducciones", "640000", "Cuenta remunerada EA separada"],
+        ["Fondo vacaciones e incapacidades", "15 días hábiles al año", "4.5% - 6% del ingreso", "400000", "Cajita / bolsillo independiente"],
+        ["", "", "", "", ""],
+        ["Calcula tu tarifa exacta en https://monopolombiano.com/calculadoras/tarifa-freelance-independientes o reserva un Diagnóstico 1-a-1 en https://monopolombiano.com/recursos", "", "", "", ""],
+      ]),
+  },
 };
 
 export interface FreeLeadMagnetOption {
@@ -253,6 +279,12 @@ export const FREE_LEAD_MAGNET_OPTIONS: FreeLeadMagnetOption[] = [
     badge: "Retención + Salario",
     title: "Guía de Retención en la Fuente (UVT 2026) y Deducciones",
     summary: "Controla deducciones por dependientes, prepagada, hipoteca y AFC bajo Ley 2277.",
+  },
+  {
+    slug: "guia-tarifa-freelance-pila-colombia",
+    badge: "Freelance + PILA",
+    title: "Control de Tarifa Freelance y PILA 40% (Colombia 2026)",
+    summary: "Calcula aportes de salud, pensión, ARL, retención y reserva de vacaciones.",
   },
 ];
 
@@ -388,6 +420,18 @@ export const CALCULATOR_CTA_CONFIG: Record<CalculatorCtaId, CalculatorCtaConfig>
     proProductId: "diagnostico-financiero-1a1",
     proHref: "/recursos#diagnostico-financiero-1a1",
     proLabel: "Diagnóstico 1-a-1 para optimizar flujo ($110.000 COP)",
+  },
+  "freelance-pila": {
+    id: "freelance-pila",
+    leadMagnetSlug: "guia-tarifa-freelance-pila-colombia",
+    badge: "Plantilla gratuita PILA 40%",
+    headline: "Organiza tu PILA, reserva tributaria y vacaciones como independiente",
+    description:
+      "Descarga gratis la plantilla en Excel/Sheets (.CSV) para separar tus aportes PILA al 40%, provisión de renta y fondo de días no facturados en Colombia.",
+    buttonLabel: "Descargar plantilla freelance (.CSV)",
+    proProductId: "plantilla-finanzas-colombia",
+    proHref: "/recursos#plantilla-finanzas-colombia",
+    proLabel: "Ver Plantilla PRO o Diagnóstico 1-a-1",
   },
 };
 

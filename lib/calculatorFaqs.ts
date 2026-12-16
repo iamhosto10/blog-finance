@@ -10,7 +10,8 @@ export type NonBankCalculatorFaqKey =
   | "conversor-dolares"
   | "calculadora-de-prima-y-cesantias"
   | "comprar-o-arrendar-vivienda"
-  | "calculadora-retencion-y-salario";
+  | "calculadora-retencion-y-salario"
+  | "tarifa-freelance-independientes";
 
 export const CALCULATOR_FAQS: Record<NonBankCalculatorFaqKey, FaqEntry[]> = {
   "calculadora-de-rentabilidad": [
@@ -38,6 +39,11 @@ export const CALCULATOR_FAQS: Record<NonBankCalculatorFaqKey, FaqEntry[]> = {
       title: "¿Cómo diversificar un fondo de emergencia mayor a $50 millones con Fogafín?",
       description:
         "Como el seguro de depósitos de Fogafín cubre hasta $50.000.000 COP por depositante en cada entidad vigilada, puedes repartir tu colchón entre las 2 o 3 cuentas remuneradas mejor ubicadas sin superar $50M en cada banco y dejar la cuenta principal marcada como exenta del 4x1000.",
+    },
+    {
+      title: "¿Cómo sé si mi cuenta remunerada, CDT o FIC realmente le gana a la inflación en Colombia?",
+      description:
+        "Debes calcular la rentabilidad real mediante la fórmula de Fisher: ((1 + tasa neta después de retención, comisión y 4x1000) / (1 + inflación anual IPC)) - 1. Si una cuenta paga 9,5% EA neta y la inflación es del 5,2%, tu rentabilidad real es aproximadamente 4,09% EA.",
     },
   ],
   "calculadora-de-credito": [
@@ -246,6 +252,23 @@ export const CALCULATOR_FAQS: Record<NonBankCalculatorFaqKey, FaqEntry[]> = {
       title: "¿Cuándo se descuenta el Fondo de Solidaridad Pensional (FSP)?",
       description:
         "Cuando tu Ingreso Base de Cotización (IBC) es igual o superior a 4 SMMLV ($7.003.620 COP en 2026), aportas un porcentaje adicional a pensión que va desde el 1,0% hasta el 2,0% según el rango de SMMLV.",
+    },
+  ],
+  "tarifa-freelance-independientes": [
+    {
+      title: "¿Cómo se calcula la seguridad social (PILA) de un trabajador independiente en Colombia?",
+      description:
+        "El Ingreso Base de Cotización (IBC) corresponde al 40% del valor mensual bruto del contrato o ingresos netos, con un mínimo de 1 SMMLV ($1.750.905 COP en 2026) y un máximo de 25 SMMLV. Sobre ese IBC aportas 12,5% a salud, 16% a pensión, ARL según tu nivel de riesgo (desde 0,522% en Riesgo I) y FSP si tu IBC llega a 4 SMMLV o más.",
+    },
+    {
+      title: "¿Qué diferencia hay entre retención por Art. 383 ET y tarifa de honorarios del 10% u 11%?",
+      description:
+        "Si entregas a tu contratante la manifestación bajo gravedad de juramento de que no vinculas 2 o más trabajadores por 90 días o más, te aplican la tabla progresiva del Art. 383 ET (donde descuentas tu PILA y la renta exenta del 25%), pagando mucho menos que el 10% u 11% pleno sobre el total facturado.",
+    },
+    {
+      title: "¿Cuánto debo cobrar como freelance para igualar un salario ordinario en Colombia?",
+      description:
+        "Por regla práctica necesitas cobrar entre 1,35x y 1,55x del salario ordinario mensual equivalente, porque como independiente asumes el 100% de salud, pensión y ARL, no recibes prima de servicios, cesantías ni intereses del 12%, y debes provisionar tus días de vacaciones o incapacidad sin pago.",
     },
   ],
 };

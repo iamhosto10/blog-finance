@@ -291,6 +291,13 @@ export const FINANCIAL_GOALS: FinancialGoalDefinition[] = [
         summary: "Calcula salud, pensión, FSP, retención Art. 383 (UVT 2026) y salario neto.",
         isFeatured: true,
       },
+      {
+        slug: "tarifa-freelance-independientes",
+        label: "Tarifa Freelance y PILA 40%",
+        href: "/calculadoras/tarifa-freelance-independientes",
+        summary: "Liquida seguridad social independiente (IBC 40%), Art. 383 vs. 11% y tarifa equivalente.",
+        isFeatured: true,
+      },
     ],
     subcategories: [
       {
@@ -331,7 +338,7 @@ export const GUIAS_FAQS: FaqEntry[] = [
       "Si necesitas disponibilidad inmediata (fondo de emergencia), una cuenta remunerada suele ser mejor; si no tocarás el dinero por 6 a 12 meses, compara ambos netos tras retención en la fuente (7% en cuentas vs. 4% en CDT) en nuestro comparador CDT vs. Cuenta.",
   },
   {
-    title: "¿Las 18 calculadoras y las guías del hub son gratuitas?",
+    title: "¿Las 19 calculadoras y las guías del hub son gratuitas?",
     description:
       "Sí. Todas las calculadoras, comparadores y artículos educativos de Monopolombiano son 100% gratuitos. Adicionalmente, en /recursos ofrecemos plantillas PRO en Excel/Google Sheets y diagnóstico financiero 1-a-1 opcional.",
   },

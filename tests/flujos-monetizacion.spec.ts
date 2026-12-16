@@ -563,4 +563,36 @@ test.describe("Flujos críticos de monetización y comparadores", () => {
       page.getByTestId("fogafin-diversification-alert"),
     ).toBeVisible();
   });
+
+  test("Tarifa Freelance / PILA 40% y comparador de Rentabilidad Real vs. Inflación IPC", async ({
+    page,
+  }) => {
+    await page.goto(
+      "http://localhost:3000/calculadoras/tarifa-freelance-independientes",
+    );
+    await expect(page.locator("#simulador-freelance-titulo")).toBeVisible();
+    await expect(page.getByTestId("freelance-net-takehome")).toBeVisible();
+    await expect(page.getByTestId("freelance-total-pila")).toBeVisible();
+    await expect(page.getByTestId("freelance-required-monthly-fee")).toBeVisible();
+
+    await page.getByRole("button", { name: /Tech \/ Senior/i }).click();
+    await expect(page.getByTestId("freelance-total-pila")).not.toHaveText("$ 0");
+
+    await page.goto(
+      "http://localhost:3000/calculadoras/calculadora-de-rentabilidad",
+    );
+    await expect(page.locator("#rentabilidad-real-titulo")).toBeVisible();
+    await expect(page.getByTestId("real-return-verdict")).toBeVisible();
+    await expect(page.getByTestId("real-return-card-cdt")).toBeVisible();
+    await expect(page.getByTestId("real-return-card-fic")).toBeVisible();
+
+    await page
+      .locator("#rentabilidad-real-inflacion")
+      .getByRole("button", { name: "8.0%" })
+      .click();
+    await expect(page.getByTestId("real-return-verdict")).toContainText("8.0%");
+
+    await page.goto("http://localhost:3000/economia-hoy/tasas-de-interes");
+    await expect(page.locator("#puente-rentabilidad-real")).toBeVisible();
+  });
 });

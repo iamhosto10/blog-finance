@@ -147,6 +147,14 @@ const subcategories = [
     icon: "/assets/calculadoras/calculadora4x1000.png",
     buttonText: "Calcular",
   },
+  {
+    label: "Tarifa Freelance y PILA",
+    href: "/calculadoras/tarifa-freelance-independientes",
+    description:
+      "Liquida PILA al 40% de IBC (salud, pensión, ARL y FSP), compara retención Art. 383 vs. 10%/11% y calcula tu tarifa mínima mensual o por hora.",
+    icon: "/assets/calculadoras/calculadoraDeCredito.png",
+    buttonText: "Calcular",
+  },
 ];
 
 async function fetchProfitabilitySafe(): Promise<Partial<ProfitabilityRatesMap> | null> {

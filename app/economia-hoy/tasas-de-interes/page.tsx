@@ -1,5 +1,6 @@
 import React from "react";
 import type { Metadata } from "next";
+import RealReturnRatesBridge from "@/components/CategoryHub/RealReturnRatesBridge";
 import SubcategoryPageView from "@/components/CategoryHub/SubcategoryPageView";
 import { getBlogsByCategory } from "@/lib/queries";
 import { buildSubcategoryMetadata } from "@/lib/structuredData";
@@ -41,6 +42,7 @@ export default async function Page() {
       subcategorySlug="tasas-de-interes"
       categoryLabel="tasas de interes"
       blogs={blogs}
+      conversionBridge={<RealReturnRatesBridge />}
       intro={
         <>
           Mantente informado sobre las{" "}

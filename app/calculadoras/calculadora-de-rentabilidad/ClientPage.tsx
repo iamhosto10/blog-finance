@@ -8,6 +8,7 @@ import { FAQ } from "@/components/CommonComponents/FAQ/FAQ";
 import CdtVsAccountComparator from "@/components/CommonComponents/Profitability/CdtVsAccountComparator";
 import EmergencyFundFogafinSimulator from "@/components/CommonComponents/Profitability/EmergencyFundFogafinSimulator";
 import ProfitabilityRankingComparator from "@/components/CommonComponents/Profitability/ProfitabilityRankingComparator";
+import RealReturnInflationComparator from "@/components/CommonComponents/Profitability/RealReturnInflationComparator";
 import Tag from "@/components/CommonComponents/Tag";
 import { AFFILIATE_DISCLOSURE_TEXT } from "@/lib/affiliates";
 import { CALCULATOR_FAQS } from "@/lib/calculatorFaqs";
@@ -95,6 +96,8 @@ const ClientPage = ({
       </div>
 
       <CdtVsAccountComparator profitability={profitability} />
+
+      <RealReturnInflationComparator profitability={profitability} />
 
       <EmergencyFundFogafinSimulator profitability={profitability} />
 

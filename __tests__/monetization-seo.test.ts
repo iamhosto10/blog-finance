@@ -85,7 +85,14 @@ describe("Lead Magnets y /api/files/[slug]", () => {
     expect(csvRetencion.startsWith("\uFEFF")).toBe(true);
     expect(csvRetencion).toContain("RETENCIÓN EN LA FUENTE");
     expect(csvRetencion).toContain("52374");
-    expect(FREE_LEAD_MAGNET_OPTIONS).toHaveLength(6);
+
+    const freelance = getLeadMagnetBySlug("guia-tarifa-freelance-pila-colombia");
+    expect(freelance).toBeDefined();
+    const csvFreelance = freelance!.buildContent();
+    expect(csvFreelance.startsWith("\uFEFF")).toBe(true);
+    expect(csvFreelance).toContain("PILA INDEPENDIENTES");
+    expect(csvFreelance).toContain("1750905");
+    expect(FREE_LEAD_MAGNET_OPTIONS).toHaveLength(7);
 
     expect(getLeadMagnetBySlug("slug-que-no-existe")).toBeUndefined();
   });
@@ -104,6 +111,7 @@ describe("Lead Magnets y /api/files/[slug]", () => {
       "prima-cesantias",
       "comprar-arrendar",
       "retencion-salario",
+      "freelance-pila",
     ]);
 
     for (const id of ids) {
@@ -320,6 +328,7 @@ describe("Copy dinámico de tasas (profitabilityCopy) y validación de URLs de a
       "calculadora-de-prima-y-cesantias",
       "comprar-o-arrendar-vivienda",
       "calculadora-retencion-y-salario",
+      "tarifa-freelance-independientes",
     ];
 
     for (const key of keys) {
