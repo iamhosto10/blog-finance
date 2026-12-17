@@ -55,6 +55,8 @@ const structure = {
     "topes-declarar-renta",
     "liquidacion-laboral-colombia",
     "pension-colpensiones-vs-rais",
+    "gastos-notariales-y-escrituracion",
+    "presupuesto-50-30-20-colombia",
   ],
 };
 

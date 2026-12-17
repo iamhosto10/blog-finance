@@ -92,6 +92,18 @@ const items = [
     icon: "/icons/cdt.svg",
     href: "calculadoras/pension-colpensiones-vs-rais",
   },
+  {
+    title: "Gastos Notariales y Escritura",
+    subtitle: "🏡 Calcula notaría, registro y subsidio",
+    icon: "/icons/cdt.svg",
+    href: "calculadoras/gastos-notariales-y-escrituracion",
+  },
+  {
+    title: "Presupuesto Quincenal 50/30/20",
+    subtitle: "💰 Reparte tu sueldo en cajitas EA",
+    icon: "/icons/calculadora.svg",
+    href: "calculadoras/presupuesto-50-30-20-colombia",
+  },
 ];
 
 // Carrusel infinito animado solo con CSS (.animate-marquee): antes se hacía

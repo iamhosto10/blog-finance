@@ -179,6 +179,22 @@ const subcategories = [
     icon: "/assets/calculadoras/simuladorDeInversion.png",
     buttonText: "Comparar",
   },
+  {
+    label: "Gastos Notariales y Escrituración",
+    href: "/calculadoras/gastos-notariales-y-escrituracion",
+    description:
+      "Calcula notaría, beneficencia (boleta fiscal), registro ORIP, avalúo, estudio de títulos y cuota inicial neta con subsidio o cesantías VIS/No VIS.",
+    icon: "/assets/calculadoras/simuladorDeLeasingYVivienda.png",
+    buttonText: "Calcular",
+  },
+  {
+    label: "Presupuesto Quincenal 50/30/20",
+    href: "/calculadoras/presupuesto-50-30-20-colombia",
+    description:
+      "Divide tu ingreso quincenal o mensual entre necesidades, estilo de vida y ahorro/deudas, detecta fugas y proyecta tus cajitas en cuentas EA.",
+    icon: "/assets/calculadoras/calculadoraDeAhorro.png",
+    buttonText: "Organizar",
+  },
 ];
 
 async function fetchProfitabilitySafe(): Promise<Partial<ProfitabilityRatesMap> | null> {
@@ -235,7 +251,7 @@ const Page = async () => {
             <strong className="text-secondary font-agrandir">
               ¿No sabes por cuál calculadora empezar?
             </strong>{" "}
-            Explora nuestras 18 herramientas organizadas por meta financiera o accede a plantillas PRO en Excel y Sheets.
+            Explora nuestras 24 herramientas organizadas por meta financiera o accede a plantillas PRO en Excel y Sheets.
           </p>
           <div className="flex flex-wrap items-center gap-2 shrink-0">
             <Link

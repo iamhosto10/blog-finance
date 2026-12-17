@@ -21,7 +21,9 @@ export type CalculatorCtaId =
   | "freelance-pila"
   | "topes-renta"
   | "liquidacion-laboral"
-  | "pension-comparador";
+  | "pension-comparador"
+  | "gastos-notariales"
+  | "presupuesto-50-30-20";
 
 export interface CalculatorCtaConfig {
   id: CalculatorCtaId;
@@ -558,6 +560,30 @@ export const CALCULATOR_CTA_CONFIG: Record<CalculatorCtaId, CalculatorCtaConfig>
     proProductId: "diagnostico-financiero-1a1",
     proHref: "/recursos#diagnostico-financiero-1a1",
     proLabel: "Diagnóstico 1-a-1 o Plantilla PRO",
+  },
+  "gastos-notariales": {
+    id: "gastos-notariales",
+    leadMagnetSlug: "checklist-vivienda-vis-colombia",
+    badge: "Checklist de cierre gratis",
+    headline: "No firmes escritura sin revisar estos gastos ocultos en Colombia",
+    description:
+      "Descarga gratis el Checklist de Vivienda VIS/No VIS con notaría, beneficencia, registro ORIP, avalúo, cesantías y cuota inicial antes de escriturar.",
+    buttonLabel: "Descargar checklist de escrituración (.CSV)",
+    proProductId: "kit-comprador-vivienda",
+    proHref: "/recursos#kit-comprador-vivienda",
+    proLabel: "Ver Kit PRO Comprador de Vivienda ($39.000 COP)",
+  },
+  "presupuesto-50-30-20": {
+    id: "presupuesto-50-30-20",
+    leadMagnetSlug: "guia-presupuesto-50-30-20-colombia",
+    badge: "Plantilla 50/30/20 gratis",
+    headline: "Lleva tu presupuesto quincenal 50/30/20 y control 4x1000 en Excel",
+    description:
+      "Descarga gratis la hoja en Excel/Google Sheets (.CSV) para registrar tu quincena, cajitas remuneradas, tope de 350 UVT y salida de deudas.",
+    buttonLabel: "Descargar plantilla 50/30/20 gratis (.CSV)",
+    proProductId: "plantilla-finanzas-colombia",
+    proHref: "/recursos#plantilla-finanzas-colombia",
+    proLabel: "Ver Plantilla Maestra PRO ($39.000 COP)",
   },
 };
 

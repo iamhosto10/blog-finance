@@ -25,7 +25,9 @@ export type CalculatorSlug =
   | "tarifa-freelance-independientes"
   | "topes-declarar-renta"
   | "liquidacion-laboral-colombia"
-  | "pension-colpensiones-vs-rais";
+  | "pension-colpensiones-vs-rais"
+  | "gastos-notariales-y-escrituracion"
+  | "presupuesto-50-30-20-colombia";
 
 export interface GuideCategoryLink {
   label: string;
@@ -390,6 +392,42 @@ const CALCULATOR_GUIDE_PROFILES: Record<CalculatorSlug, CalculatorGuideProfile> 
       },
     ],
     keywords: ["pension", "colpensiones", "inversion", "retiro", "ahorro", "etf", "cdt", "impuesto"],
+  },
+  "gastos-notariales-y-escrituracion": {
+    sectionTitle: "Guías sobre compra de vivienda, escrituración, subsidios y cesantías",
+    sectionSubtitle:
+      "Revisa cómo optimizar tu cuota inicial, elegir entre hipoteca y leasing y evitar sorpresas en notaría y registro.",
+    categoryLinks: [
+      {
+        label: "Comprar vivienda",
+        href: "/finanzas-personales/comprar-vivienda",
+        description: "Crédito hipotecario, leasing habitacional, VIS/No VIS y gastos de cierre.",
+      },
+      {
+        label: "Tasas de interés",
+        href: "/economia-hoy/tasas-de-interes",
+        description: "Evolución de tasas hipotecarias y decisiones del Banco de la República.",
+      },
+    ],
+    keywords: ["vivienda", "escrituracion", "notarial", "vis", "hipoteca", "leasing", "subsidio", "cesantias"],
+  },
+  "presupuesto-50-30-20-colombia": {
+    sectionTitle: "Guías para dominar tu presupuesto 50/30/20, cajitas y salida de deudas",
+    sectionSubtitle:
+      "Complementa tu reparto quincenal con cuentas remuneradas libres de 4x1000 y estrategias para pagar menos intereses.",
+    categoryLinks: [
+      {
+        label: "Ahorro y presupuesto",
+        href: "/finanzas-personales/ahorro-y-presupuesto",
+        description: "Regla 50/30/20, fondo de emergencia y control de gastos hormiga.",
+      },
+      {
+        label: "Deudas y créditos",
+        href: "/finanzas-personales/deudas-y-creditos",
+        description: "Métodos Avalancha y Bola de Nieve para liberar flujo mensual.",
+      },
+    ],
+    keywords: ["presupuesto", "50/30/20", "ahorro", "cajita", "4x1000", "deuda", "fondo de emergencia", "quincena"],
   },
 };
 

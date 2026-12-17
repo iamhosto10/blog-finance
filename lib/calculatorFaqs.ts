@@ -14,7 +14,9 @@ export type NonBankCalculatorFaqKey =
   | "tarifa-freelance-independientes"
   | "topes-declarar-renta"
   | "liquidacion-laboral-colombia"
-  | "pension-colpensiones-vs-rais";
+  | "pension-colpensiones-vs-rais"
+  | "gastos-notariales-y-escrituracion"
+  | "presupuesto-50-30-20-colombia";
 
 export const CALCULATOR_FAQS: Record<NonBankCalculatorFaqKey, FaqEntry[]> = {
   "calculadora-de-rentabilidad": [
@@ -333,6 +335,40 @@ export const CALCULATOR_FAQS: Record<NonBankCalculatorFaqKey, FaqEntry[]> = {
       title: "¿Qué porcentaje de mi cotización entra realmente a mi cuenta individual en un Fondo Privado?",
       description:
         "Del 16% de aporte obligatorio a pensión (12% empleador y 4% trabajador), el 11,5% se deposita en tu cuenta de ahorro individual (CAI) y el 4,5% restante financia el seguro previsional de invalidez y sobrevivencia, la comisión de administración y el Fondo de Garantía de Pensión Mínima.",
+    },
+  ],
+  "gastos-notariales-y-escrituracion": [
+    {
+      title: "¿Cuánto cuestan en total los gastos de escrituración al comprar vivienda en Colombia?",
+      description:
+        "Por lo general debes presupuestar entre 2,0% y 3,5% del valor del inmueble en vivienda No VIS con crédito hipotecario (incluyendo 50% de derechos notariales de compraventa, 100% de constitución de hipoteca, boleta fiscal o beneficencia departamental, registro ORIP, avalúo y estudio de títulos), y entre 1,4% y 2,2% en vivienda VIS.",
+    },
+    {
+      title: "¿Quién paga los gastos notariales, la beneficencia, el registro y la retención en la fuente?",
+      description:
+        "Los derechos notariales de la compraventa suelen dividirse 50% comprador y 50% vendedor. Si el vendedor es persona natural en vivienda usada, asume el 1% de retención en la fuente en notaría; el comprador asume el 100% de la hipoteca, beneficencia departamental, registro en Instrumentos Públicos, avalúo y estudio de títulos.",
+    },
+    {
+      title: "¿Los subsidios de Caja de Compensación y las cesantías sirven para la cuota inicial?",
+      description:
+        "Sí. En vivienda VIS (hasta 135 SMMLV o 150 SMMLV en aglomeraciones urbanas) puedes sumar el subsidio de tu Caja de Compensación (20 o 30 SMMLV según ingresos) más tus cesantías y ahorro programado AFC para reducir el efectivo faltante de cuota inicial.",
+    },
+  ],
+  "presupuesto-50-30-20-colombia": [
+    {
+      title: "¿Cómo funciona la regla de presupuesto 50/30/20 en Colombia si me pagan por quincena?",
+      description:
+        "Consiste en dividir tus ingresos netos quincenales en tres bloques: 50% para necesidades esenciales (arriendo, mercado, servicios, transporte), 30% para estilo de vida y ocio, y 20% para ahorro, fondo de emergencia o abono extra a deudas. Lo ideal es transferir ese 20% a tus cajitas el mismo día que recibes cada quincena.",
+    },
+    {
+      title: "¿Qué pasa si mi arriendo y gastos fijos superan el 50% del sueldo?",
+      description:
+        "En ciudades principales es frecuente que los gastos fijos lleguen al 55% o 60%. En ese caso conviene usar la variante 60/20/20, ajustando temporalmente el bloque de estilo de vida al 20% para no sacrificar tu meta mensual de ahorro ni atrasarte en deudas.",
+    },
+    {
+      title: "¿Cómo evitar el 4x1000 al repartir mi quincena entre varias cuentas o cajitas?",
+      description:
+        "Recibe tu nómina en tu cuenta principal marcada como exenta del 4x1000 (hasta 350 UVT = $18.330.900 COP mensuales en 2026) y aprovecha las cajitas o bolsillos internos del mismo banco para no generar retiros gravados al mover tu ahorro.",
     },
   ],
 };

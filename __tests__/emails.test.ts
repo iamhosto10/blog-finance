@@ -110,6 +110,14 @@ describe("Correos automáticos de bienvenida y confirmación (Resend)", () => {
     const pension = resolveLeadMagnetForSource("calc_pension-comparador_lead_magnet");
     expect(pension.isCalculatorLead).toBe(true);
     expect(pension.leadMagnet.slug).toBe("guia-pension-colpensiones-vs-rais-colombia");
+
+    const notarial = resolveLeadMagnetForSource("calc_gastos-notariales_lead_magnet");
+    expect(notarial.isCalculatorLead).toBe(true);
+    expect(notarial.leadMagnet.slug).toBe("checklist-vivienda-vis-colombia");
+
+    const presupuestoCalc = resolveLeadMagnetForSource("calc_presupuesto-50-30-20_lead_magnet");
+    expect(presupuestoCalc.isCalculatorLead).toBe(true);
+    expect(presupuestoCalc.leadMagnet.slug).toBe("guia-presupuesto-50-30-20-colombia");
   });
 
   it("escapa HTML en las plantillas de confirmación de /recursos y /anunciate", () => {

@@ -144,6 +144,14 @@ const menuItems = [
         label: "Pensión Colpensiones vs. RAIS",
         href: "/calculadoras/pension-colpensiones-vs-rais",
       },
+      {
+        label: "Gastos notariales y escritura",
+        href: "/calculadoras/gastos-notariales-y-escrituracion",
+      },
+      {
+        label: "Presupuesto quincenal 50/30/20",
+        href: "/calculadoras/presupuesto-50-30-20-colombia",
+      },
     ],
   },
   {
