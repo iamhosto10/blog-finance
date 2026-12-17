@@ -51,9 +51,21 @@ export function resolveLeadMagnetForSource(source: string): {
   const isCalculatorLead = normalized.startsWith("calc_");
 
   if (
+    normalized.includes("presupuesto") ||
+    normalized.includes("50-30-20")
+  ) {
+    return {
+      leadMagnet: LEAD_MAGNETS["guia-presupuesto-50-30-20-colombia"],
+      isCalculatorLead,
+    };
+  }
+
+  if (
     normalized.includes("vivienda") ||
     normalized.includes("leasing") ||
-    normalized.includes("comprar-arrendar")
+    normalized.includes("comprar-arrendar") ||
+    normalized.includes("notarial") ||
+    normalized.includes("escrituracion")
   ) {
     return {
       leadMagnet: LEAD_MAGNETS["checklist-vivienda-vis-colombia"],

@@ -138,6 +138,8 @@ describe("Lead Magnets y /api/files/[slug]", () => {
       "topes-renta",
       "liquidacion-laboral",
       "pension-comparador",
+      "gastos-notariales",
+      "presupuesto-50-30-20",
     ]);
 
     for (const id of ids) {
@@ -358,6 +360,8 @@ describe("Copy dinámico de tasas (profitabilityCopy) y validación de URLs de a
       "topes-declarar-renta",
       "liquidacion-laboral-colombia",
       "pension-colpensiones-vs-rais",
+      "gastos-notariales-y-escrituracion",
+      "presupuesto-50-30-20-colombia",
     ];
 
     for (const key of keys) {

@@ -71,6 +71,13 @@ export const FINANCIAL_GOALS: FinancialGoalDefinition[] = [
         isFeatured: true,
       },
       {
+        slug: "presupuesto-50-30-20-colombia",
+        label: "Presupuesto Quincenal 50/30/20",
+        href: "/calculadoras/presupuesto-50-30-20-colombia",
+        summary: "Reparte tu quincena entre fijos, disfrute, deudas y cajitas remuneradas.",
+        isFeatured: true,
+      },
+      {
         slug: "simulador-de-inversion",
         label: "Simulador de Inversión",
         href: "/calculadoras/simulador-de-inversion",
@@ -247,6 +254,13 @@ export const FINANCIAL_GOALS: FinancialGoalDefinition[] = [
         summary: "Compara patrimonio neto de comprar con crédito frente a arrendar e invertir.",
         isFeatured: true,
       },
+      {
+        slug: "gastos-notariales-y-escrituracion",
+        label: "Gastos Notariales y Escrituración",
+        href: "/calculadoras/gastos-notariales-y-escrituracion",
+        summary: "Estima notaría, boleta fiscal, registro ORIP, avalúo y cuota inicial VIS/No VIS.",
+        isFeatured: true,
+      },
     ],
     subcategories: [
       {
@@ -359,7 +373,7 @@ export const GUIAS_FAQS: FaqEntry[] = [
       "Si necesitas disponibilidad inmediata (fondo de emergencia), una cuenta remunerada suele ser mejor; si no tocarás el dinero por 6 a 12 meses, compara ambos netos tras retención en la fuente (7% en cuentas vs. 4% en CDT) en nuestro comparador CDT vs. Cuenta.",
   },
   {
-    title: "¿Las 22 calculadoras y las guías del hub son gratuitas?",
+    title: "¿Las 24 calculadoras y las guías del hub son gratuitas?",
     description:
       "Sí. Todas las calculadoras, comparadores y artículos educativos de Monopolombiano son 100% gratuitos. Adicionalmente, en /recursos ofrecemos plantillas PRO en Excel/Google Sheets y diagnóstico financiero 1-a-1 opcional.",
   },

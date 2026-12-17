@@ -655,4 +655,37 @@ test.describe("Flujos críticos de monetización y comparadores", () => {
     await expect(page.getByTestId("pension-reforma-amount")).toBeVisible();
     await expect(page.getByTestId("pension-verdict")).toBeVisible();
   });
+
+  test("Calculadora de gastos notariales/vivienda y presupuesto quincenal 50/30/20", async ({
+    page,
+  }) => {
+    await page.goto(
+      "http://localhost:3000/calculadoras/gastos-notariales-y-escrituracion",
+    );
+    await expect(page.locator("#simulador-notarial-titulo")).toBeVisible();
+    await expect(page.getByTestId("notarial-closing-total")).toBeVisible();
+    await expect(page.getByTestId("notarial-net-downpayment")).toBeVisible();
+    await expect(page.getByTestId("notarial-total-cash")).toBeVisible();
+
+    await page
+      .getByRole("button", { name: /Usada de Contado \(\$300M\)/i })
+      .click();
+    await expect(page.getByTestId("notarial-gap-status")).toContainText(
+      /efectivo total para el cierre/i,
+    );
+
+    await page.goto(
+      "http://localhost:3000/calculadoras/presupuesto-50-30-20-colombia",
+    );
+    await expect(page.locator("#simulador-presupuesto-titulo")).toBeVisible();
+    await expect(page.getByTestId("budget-needs-target")).toBeVisible();
+    await expect(page.getByTestId("budget-wants-target")).toBeVisible();
+    await expect(page.getByTestId("budget-savings-target")).toBeVisible();
+    await expect(page.getByTestId("budget-12m-projection")).toBeVisible();
+
+    await page
+      .getByRole("button", { name: /Quincena \$10M \(\$20M\/mes/i })
+      .click();
+    await expect(page.getByTestId("budget-gmf-alert")).toBeVisible();
+  });
 });

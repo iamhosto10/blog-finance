@@ -93,7 +93,7 @@ describe("Enlazado interno calculadoras -> artículos (resolveCalculatorGuides)"
     expect(gDolar.articles[0].href).toBe("/tips-financieros/entender-dolar-trm-viajes");
   });
 
-  it("resuelve guías y enlaces de categoría válidos para las 22 calculadoras incluso sin artículos", () => {
+  it("resuelve guías y enlaces de categoría válidos para las 24 calculadoras incluso sin artículos", () => {
     const allSlugs: CalculatorSlug[] = [
       "4x1000",
       "nu",
@@ -117,6 +117,8 @@ describe("Enlazado interno calculadoras -> artículos (resolveCalculatorGuides)"
       "topes-declarar-renta",
       "liquidacion-laboral-colombia",
       "pension-colpensiones-vs-rais",
+      "gastos-notariales-y-escrituracion",
+      "presupuesto-50-30-20-colombia",
     ];
 
     for (const slug of allSlugs) {
