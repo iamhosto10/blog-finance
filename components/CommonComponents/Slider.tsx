@@ -80,6 +80,18 @@ const items = [
     icon: "/icons/calculadora.svg",
     href: "calculadoras/topes-declarar-renta",
   },
+  {
+    title: "Liquidación Laboral CST 2026",
+    subtitle: "💼 Prima, cesantías e indemnización",
+    icon: "/icons/calculadora.svg",
+    href: "calculadoras/liquidacion-laboral-colombia",
+  },
+  {
+    title: "Pensión Colpensiones vs. RAIS",
+    subtitle: "📈 Compara mesada y pilar 2,3 SMMLV",
+    icon: "/icons/cdt.svg",
+    href: "calculadoras/pension-colpensiones-vs-rais",
+  },
 ];
 
 // Carrusel infinito animado solo con CSS (.animate-marquee): antes se hacía

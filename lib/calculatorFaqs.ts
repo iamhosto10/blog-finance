@@ -12,7 +12,9 @@ export type NonBankCalculatorFaqKey =
   | "comprar-o-arrendar-vivienda"
   | "calculadora-retencion-y-salario"
   | "tarifa-freelance-independientes"
-  | "topes-declarar-renta";
+  | "topes-declarar-renta"
+  | "liquidacion-laboral-colombia"
+  | "pension-colpensiones-vs-rais";
 
 export const CALCULATOR_FAQS: Record<NonBankCalculatorFaqKey, FaqEntry[]> = {
   "calculadora-de-rentabilidad": [
@@ -297,6 +299,40 @@ export const CALCULATOR_FAQS: Record<NonBankCalculatorFaqKey, FaqEntry[]> = {
       title: "¿Qué pasa si supero los topes y no presento la declaración de renta a tiempo?",
       description:
         "Se genera sanción por extemporaneidad (mínimo 10 UVT en 2026 = $523.740 COP, incluso si tu impuesto a cargo es $0) más intereses moratorios si había saldo por pagar. Por eso conviene verificar tus topes y preparar los certificados bancarios y Formulario 220 con anticipación.",
+    },
+  ],
+  "liquidacion-laboral-colombia": [
+    {
+      title: "¿Qué conceptos me deben pagar en la liquidación laboral por renuncia voluntaria en Colombia?",
+      description:
+        "Si renuncias voluntariamente no recibes indemnización, pero la empresa sí debe pagarte los días de salario trabajados del último periodo, prima de servicios proporcional del semestre, cesantías del año no consignadas al fondo, intereses a las cesantías del 12% anual y las vacaciones causadas y no disfrutadas.",
+    },
+    {
+      title: "¿Cómo se calcula la indemnización por despido sin justa causa (Art. 64 CST)?",
+      description:
+        "En contrato a término indefinido, si tu salario es inferior a 10 SMMLV ($17.509.050 COP en 2026) te corresponden 30 días de salario por el primer año (o fracción) y 20 días adicionales por cada año siguiente proporcional. Si ganas 10 SMMLV o más, corresponden 20 días por el primer año y 15 días por cada año adicional proporcional. En contrato a término fijo equivale a los salarios del tiempo faltante para terminar el plazo pactado.",
+    },
+    {
+      title: "¿El auxilio de transporte entra en vacaciones o en la indemnización por despido?",
+      description:
+        "No. El auxilio de transporte ($249.095 COP en 2026 para salarios hasta 2 SMMLV) se suma únicamente para liquidar prima de servicios y cesantías, pero se excluye al calcular vacaciones compensadas en dinero e indemnización del Art. 64 CST.",
+    },
+  ],
+  "pension-colpensiones-vs-rais": [
+    {
+      title: "¿Cuándo conviene más Colpensiones (RPM) frente a un Fondo Privado (RAIS) en Colombia?",
+      description:
+        "Bajo la Ley 100/797, si logras completar las semanas exigidas (1.300 en hombres / 1.250 en mujeres en 2026) y tienes ingresos medios o altos en los últimos 10 años, Colpensiones suele entregar una tasa de reemplazo mayor (entre 55% y 80% del IBL). En cambio, en el RAIS puedes pensionarte anticipadamente si tu capital alcanza o acceder a Garantía de Pensión Mínima con 1.150 semanas (150 semanas menos) o recibir devolución de saldos si no completas semanas.",
+    },
+    {
+      title: "¿Cómo funciona el umbral de 2,3 SMMLV de la Reforma Pensional (Ley 2381)?",
+      description:
+        "En el Pilar Contributivo mixto, los primeros 2,3 SMMLV de tu ingreso base de cotización ($4.027.082 COP en 2026) cotizan en Colpensiones (Componente de Prima Media) y el excedente por encima de 2,3 SMMLV cotiza en una Administradora del Componente Complementario de Ahorro Individual (ACCAI). Quienes ya tenían 900 semanas (hombres) o 750 semanas (mujeres) al corte legal conservan el régimen de transición.",
+    },
+    {
+      title: "¿Qué porcentaje de mi cotización entra realmente a mi cuenta individual en un Fondo Privado?",
+      description:
+        "Del 16% de aporte obligatorio a pensión (12% empleador y 4% trabajador), el 11,5% se deposita en tu cuenta de ahorro individual (CAI) y el 4,5% restante financia el seguro previsional de invalidez y sobrevivencia, la comisión de administración y el Fondo de Garantía de Pensión Mínima.",
     },
   ],
 };

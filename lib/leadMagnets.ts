@@ -19,7 +19,9 @@ export type CalculatorCtaId =
   | "comprar-arrendar"
   | "retencion-salario"
   | "freelance-pila"
-  | "topes-renta";
+  | "topes-renta"
+  | "liquidacion-laboral"
+  | "pension-comparador";
 
 export interface CalculatorCtaConfig {
   id: CalculatorCtaId;
@@ -262,6 +264,48 @@ export const LEAD_MAGNETS: Record<string, BuiltInLeadMagnet> = {
         ["Verifica tus topes al instante en https://monopolombiano.com/calculadoras/topes-declarar-renta o agenda tu Diagnóstico 1-a-1 en https://monopolombiano.com/recursos", "", "", "", ""],
       ]),
   },
+  "guia-liquidacion-laboral-colombia": {
+    slug: "guia-liquidacion-laboral-colombia",
+    title: "Plantilla Gratis: Checklist Liquidación Laboral e Indemnización Colombia",
+    filename: "monopolombiano-checklist-liquidacion-laboral-colombia.csv",
+    contentType: "text/csv; charset=utf-8",
+    buildContent: () =>
+      toCsv([
+        ["MONOPOLOMBIANO.COM — CHECKLIST LIQUIDACIÓN LABORAL E INDEMNIZACIÓN (COLOMBIA 2026)", "", "", "", ""],
+        ["Instrucciones: Verifica cada rubro antes de firmar paz y salvo laboral y asigna tu efectivo entre colchón EA y gastos.", "", "", "", ""],
+        ["", "", "", "", ""],
+        ["Concepto", "Base Legal CST", "Incluye Auxilio Transporte ($249.095)", "Monto Estimado (COP)", "Verificado (SI/NO)"],
+        ["Salarios pendientes del último periodo", "Art. 134 CST", "Proporcional si <= 2 SMMLV", "1750000", "Pendiente"],
+        ["Prima de servicios proporcional", "Art. 306 CST", "SI (si salario <= 2 SMMLV)", "1166667", "Pendiente"],
+        ["Cesantías del año no consignadas", "Art. 249 CST", "SI (si salario <= 2 SMMLV)", "2333333", "Pendiente"],
+        ["Intereses a las cesantías (12% anual)", "Ley 52 de 1975", "Calculado sobre cesantías", "186667", "Pendiente"],
+        ["Vacaciones no disfrutadas", "Art. 186 / 189 CST", "NO (solo salario ordinario)", "1166667", "Pendiente"],
+        ["Indemnización despido sin justa causa", "Art. 64 CST", "NO (30+20 días o 20+15 días)", "8166667", "Pendiente"],
+        ["", "", "", "", ""],
+        ["Calcula tu liquidación exacta en https://monopolombiano.com/calculadoras/liquidacion-laboral-colombia o agenda un Diagnóstico 1-a-1 en https://monopolombiano.com/recursos", "", "", "", ""],
+      ]),
+  },
+  "guia-pension-colpensiones-vs-rais-colombia": {
+    slug: "guia-pension-colpensiones-vs-rais-colombia",
+    title: "Guía Gratis: Comparativa Colpensiones vs. RAIS y Brecha Pensional (2,3 SMMLV)",
+    filename: "monopolombiano-guia-pension-colpensiones-vs-rais-colombia.csv",
+    contentType: "text/csv; charset=utf-8",
+    buildContent: () =>
+      toCsv([
+        ["MONOPOLOMBIANO.COM — COMPARATIVA PENSIÓN COLPENSIONES VS. RAIS Y PILAR 2,3 SMMLV (2026)", "", "", "", ""],
+        ["Instrucciones: Revisa tus semanas en historia laboral, compara tu mesada estimada y planea tu ahorro complementario.", "", "", "", ""],
+        ["", "", "", "", ""],
+        ["Paso / Variable", "Regla en Colombia (2026)", "Tu Dato Actual", "Meta / Referencia", "Estado"],
+        ["Edad de pensión legal", "62 años hombres / 57 años mujeres", "", "Verificar años faltantes", "Pendiente"],
+        ["Semanas mínimas Colpensiones", "1.300 hombres / 1.250 mujeres (2026)", "", "Descargar historia laboral", "Pendiente"],
+        ["Umbral Pilar Contributivo", "2,3 SMMLV ($4.027.082 COP)", "", "RPM hasta 2,3 + ACCAI excedente", "Pendiente"],
+        ["Régimen de Transición Ley 2381", "900 semanas hombres / 750 mujeres", "", "Validar fecha de corte", "Pendiente"],
+        ["Aporte neto cuenta RAIS", "11,5% del IBC al ahorro individual", "", "Revisar extracto y multifondo", "Pendiente"],
+        ["Ahorro voluntario / FPV / ETF", "Cerrar brecha vs. 80% salario actual", "", "Deducible en retención (AFC/FPV)", "Pendiente"],
+        ["", "", "", "", ""],
+        ["Simula tu pensión en https://monopolombiano.com/calculadoras/pension-colpensiones-vs-rais o reserva un Diagnóstico 1-a-1 en https://monopolombiano.com/recursos", "", "", "", ""],
+      ]),
+  },
 };
 
 export interface FreeLeadMagnetOption {
@@ -319,6 +363,18 @@ export const FREE_LEAD_MAGNET_OPTIONS: FreeLeadMagnetOption[] = [
     badge: "Renta + UVT",
     title: "Checklist Topes Declarar Renta DIAN (UVT 2025/2026)",
     summary: "Controla patrimonio, ingresos, tarjetas, consignaciones y deducciones Ley 2277.",
+  },
+  {
+    slug: "guia-liquidacion-laboral-colombia",
+    badge: "Liquidación CST",
+    title: "Checklist Liquidación Laboral e Indemnización Art. 64 CST",
+    summary: "Valida prima, cesantías, vacaciones (sin auxilio) e indemnización antes de firmar.",
+  },
+  {
+    slug: "guia-pension-colpensiones-vs-rais-colombia",
+    badge: "Pensión + 2,3 SMMLV",
+    title: "Guía Colpensiones vs. RAIS y Plan Brecha Pensional",
+    summary: "Revisa semanas, transición, pilar 2,3 SMMLV y ahorro voluntario FPV/ETF.",
   },
 ];
 
@@ -475,6 +531,30 @@ export const CALCULATOR_CTA_CONFIG: Record<CalculatorCtaId, CalculatorCtaConfig>
     description:
       "Descarga gratis el checklist en Excel/Sheets (.CSV) con los 5 topes en UVT, soportes bancarios de 4x1000 y deducciones válidas bajo la Ley 2277.",
     buttonLabel: "Descargar checklist de renta (.CSV)",
+    proProductId: "diagnostico-financiero-1a1",
+    proHref: "/recursos#diagnostico-financiero-1a1",
+    proLabel: "Diagnóstico 1-a-1 o Plantilla PRO",
+  },
+  "liquidacion-laboral": {
+    id: "liquidacion-laboral",
+    leadMagnetSlug: "guia-liquidacion-laboral-colombia",
+    badge: "Checklist CST gratis",
+    headline: "Revisa tu liquidación paso a paso antes de firmar el paz y salvo",
+    description:
+      "Descarga gratis el checklist en Excel/Sheets (.CSV) para validar prima, cesantías, vacaciones e indemnización Art. 64 CST y organizar tu colchón financiero.",
+    buttonLabel: "Descargar checklist de liquidación (.CSV)",
+    proProductId: "diagnostico-financiero-1a1",
+    proHref: "/recursos#diagnostico-financiero-1a1",
+    proLabel: "Diagnóstico 1-a-1 o Plantilla PRO",
+  },
+  "pension-comparador": {
+    id: "pension-comparador",
+    leadMagnetSlug: "guia-pension-colpensiones-vs-rais-colombia",
+    badge: "Guía pensional gratis",
+    headline: "Lleva el control de tus semanas y cierra tu brecha pensional",
+    description:
+      "Descarga gratis la guía práctica en Excel/Sheets (.CSV) con requisitos de Colpensiones, RAIS, umbral de 2,3 SMMLV y plan de ahorro voluntario.",
+    buttonLabel: "Descargar guía pensional gratis (.CSV)",
     proProductId: "diagnostico-financiero-1a1",
     proHref: "/recursos#diagnostico-financiero-1a1",
     proLabel: "Diagnóstico 1-a-1 o Plantilla PRO",

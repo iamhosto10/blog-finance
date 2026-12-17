@@ -115,6 +115,24 @@ export function resolveLeadMagnetForSource(source: string): {
     };
   }
 
+  if (normalized.includes("liquidacion")) {
+    return {
+      leadMagnet: LEAD_MAGNETS["guia-liquidacion-laboral-colombia"],
+      isCalculatorLead,
+    };
+  }
+
+  if (
+    normalized.includes("pension") ||
+    normalized.includes("rais") ||
+    normalized.includes("colpensiones")
+  ) {
+    return {
+      leadMagnet: LEAD_MAGNETS["guia-pension-colpensiones-vs-rais-colombia"],
+      isCalculatorLead,
+    };
+  }
+
   return {
     leadMagnet: LEAD_MAGNETS["guia-presupuesto-50-30-20-colombia"],
     isCalculatorLead,

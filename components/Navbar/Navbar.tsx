@@ -136,6 +136,14 @@ const menuItems = [
         label: "Topes declarar renta (UVT)",
         href: "/calculadoras/topes-declarar-renta",
       },
+      {
+        label: "Liquidación laboral Colombia",
+        href: "/calculadoras/liquidacion-laboral-colombia",
+      },
+      {
+        label: "Pensión Colpensiones vs. RAIS",
+        href: "/calculadoras/pension-colpensiones-vs-rais",
+      },
     ],
   },
   {
