@@ -152,6 +152,22 @@ const menuItems = [
         label: "Presupuesto quincenal 50/30/20",
         href: "/calculadoras/presupuesto-50-30-20-colombia",
       },
+      {
+        label: "Compra de vehículo (crédito vs. contado)",
+        href: "/calculadoras/compra-vehiculo-colombia",
+      },
+      {
+        label: "Inversión en ETFs y S&P 500 (TRM)",
+        href: "/calculadoras/inversion-etfs-colombia",
+      },
+      {
+        label: "Compra de cartera y deudas",
+        href: "/calculadoras/compra-de-cartera-colombia",
+      },
+      {
+        label: "CDT escalera (90/180/360 días)",
+        href: "/calculadoras/cdt-escalera-colombia",
+      },
     ],
   },
   {

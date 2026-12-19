@@ -195,6 +195,38 @@ const subcategories = [
     icon: "/assets/calculadoras/calculadoraDeAhorro.png",
     buttonText: "Organizar",
   },
+  {
+    label: "Compra de Vehículo (Crédito vs. Contado)",
+    href: "/calculadoras/compra-vehiculo-colombia",
+    description:
+      "Calcula el costo real de comprar carro o moto en Colombia: cuota, SOAT, seguro todo riesgo, impuesto vehicular, depreciación y costo de oportunidad.",
+    icon: "/assets/calculadoras/calculadoraDeCredito.png",
+    buttonText: "Simular",
+  },
+  {
+    label: "Inversión en ETFs y S&P 500 (TRM)",
+    href: "/calculadoras/inversion-etfs-colombia",
+    description:
+      "Compara invertir en ETFs internacionales por MGC Colombia (Art. 36-1 ET) vs. bróker en USD ajustando TRM, dividendos e inflación.",
+    icon: "/assets/calculadoras/simuladorDeInversion.png",
+    buttonText: "Proyectar",
+  },
+  {
+    label: "Compra de Cartera y Deudas",
+    href: "/calculadoras/compra-de-cartera-colombia",
+    description:
+      "Compara consolidar hasta 5 tarjetas o créditos frente a seguir por separado o aplicar Avalancha, incluyendo seguros y cuotas de manejo.",
+    icon: "/assets/calculadoras/calculadoraDeCredito.png",
+    buttonText: "Comparar",
+  },
+  {
+    label: "CDT Escalera (90/180/360 días)",
+    href: "/calculadoras/cdt-escalera-colombia",
+    description:
+      "Combina cajita remunerada EA en vivo con CDTs a 90, 180 y 360 días para obtener liquidez trimestral, retención del 4% y alerta Fogafín.",
+    icon: "/assets/calculadoras/calculadoraDeRentabilidad.png",
+    buttonText: "Simular",
+  },
 ];
 
 async function fetchProfitabilitySafe(): Promise<Partial<ProfitabilityRatesMap> | null> {

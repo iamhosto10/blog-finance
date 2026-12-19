@@ -27,7 +27,11 @@ export type CalculatorSlug =
   | "liquidacion-laboral-colombia"
   | "pension-colpensiones-vs-rais"
   | "gastos-notariales-y-escrituracion"
-  | "presupuesto-50-30-20-colombia";
+  | "presupuesto-50-30-20-colombia"
+  | "compra-vehiculo-colombia"
+  | "inversion-etfs-colombia"
+  | "compra-de-cartera-colombia"
+  | "cdt-escalera-colombia";
 
 export interface GuideCategoryLink {
   label: string;
@@ -428,6 +432,78 @@ const CALCULATOR_GUIDE_PROFILES: Record<CalculatorSlug, CalculatorGuideProfile> 
       },
     ],
     keywords: ["presupuesto", "50/30/20", "ahorro", "cajita", "4x1000", "deuda", "fondo de emergencia", "quincena"],
+  },
+  "compra-vehiculo-colombia": {
+    sectionTitle: "Guías sobre crédito vehicular, ahorro para cuota inicial y control de gastos",
+    sectionSubtitle:
+      "Evalúa cómo financiar sin pagar de más, ahorrar tu cuota inicial en cuentas EA y cuidar tu flujo mensual en Colombia.",
+    categoryLinks: [
+      {
+        label: "Deudas y créditos",
+        href: "/finanzas-personales/deudas-y-creditos",
+        description: "Tasas EA, compra de cartera, abonos extra y control de cuotas.",
+      },
+      {
+        label: "Ahorro y presupuesto",
+        href: "/finanzas-personales/ahorro-y-presupuesto",
+        description: "Regla 50/30/20 y cómo reunir cuota inicial sin descuadrar tu flujo.",
+      },
+    ],
+    keywords: ["vehiculo", "carro", "credito", "cuota", "tasa", "seguro", "ahorro", "presupuesto"],
+  },
+  "inversion-etfs-colombia": {
+    sectionTitle: "Guías sobre inversión en ETFs, acciones internacionales y TRM en Colombia",
+    sectionSubtitle:
+      "Profundiza en cómo invertir en el S&P 500, optimizar comisiones en dólares y comparar frente a CDTs o cuentas EA.",
+    categoryLinks: [
+      {
+        label: "Inversión en Colombia",
+        href: "/finanzas-personales/inversion",
+        description: "ETFs, interés compuesto, portafolios globales y diversificación.",
+      },
+      {
+        label: "Dinero en el extranjero",
+        href: "/tips-financieros/manejo-de-dinero-en-el-extranjero",
+        description: "TRM, transferencias internacionales en USD y comisiones bancarias.",
+      },
+    ],
+    keywords: ["etf", "inversion", "sp500", "acciones", "dolar", "trm", "divisa", "rentabilidad"],
+  },
+  "compra-de-cartera-colombia": {
+    sectionTitle: "Guías para negociar compra de cartera y salir de deudas en Colombia",
+    sectionSubtitle:
+      "Aprende a comparar tasas EA, cancelar tarjetas con cuota de manejo y usar el método Avalancha.",
+    categoryLinks: [
+      {
+        label: "Deudas y créditos",
+        href: "/finanzas-personales/deudas-y-creditos",
+        description: "Compra de cartera, consolidación, usura y abonos extraordinarios.",
+      },
+      {
+        label: "Historial crediticio",
+        href: "/tips-financieros/historial-crediticio",
+        description: "Cómo mejorar tu puntaje en Datacrédito mientras reduces cupos.",
+      },
+    ],
+    keywords: ["cartera", "deuda", "tarjeta", "credito", "tasa", "usura", "cuota", "avalancha"],
+  },
+  "cdt-escalera-colombia": {
+    sectionTitle: "Guías sobre CDTs, tasas EA y cuentas remuneradas en Colombia",
+    sectionSubtitle:
+      "Compara retención del 4% vs. 7%, decisiones de tasas del BanRep y cobertura Fogafín.",
+    categoryLinks: [
+      {
+        label: "Bancos en Colombia",
+        href: "/economia-hoy/bancos-en-colombia",
+        description: "Tasas EA en cajitas, neobancos y mejores CDTs del mercado.",
+      },
+      {
+        label: "Ahorro y presupuesto",
+        href: "/finanzas-personales/ahorro-y-presupuesto",
+        description: "Fondo de emergencia, liquidez escalonada y ahorro sin 4x1000.",
+      },
+    ],
+    keywords: ["cdt", "rentabilidad", "ahorro", "tasa", "banco", "fogafin", "nu", "lulo"],
   },
 };
 

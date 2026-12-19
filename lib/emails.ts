@@ -73,6 +73,20 @@ export function resolveLeadMagnetForSource(source: string): {
     };
   }
 
+  if (normalized.includes("cartera") || normalized.includes("consolid")) {
+    return {
+      leadMagnet: LEAD_MAGNETS["guia-compra-cartera-colombia"],
+      isCalculatorLead,
+    };
+  }
+
+  if (normalized.includes("escalera") || normalized.includes("ladder")) {
+    return {
+      leadMagnet: LEAD_MAGNETS["guia-cdt-escalera-colombia"],
+      isCalculatorLead,
+    };
+  }
+
   if (
     normalized.includes("deuda") ||
     normalized.includes("tarjeta") ||
@@ -80,6 +94,28 @@ export function resolveLeadMagnetForSource(source: string): {
   ) {
     return {
       leadMagnet: LEAD_MAGNETS["plan-salida-deudas-y-tarjetas-colombia"],
+      isCalculatorLead,
+    };
+  }
+
+  if (
+    normalized.includes("vehiculo") ||
+    normalized.includes("carro") ||
+    normalized.includes("moto")
+  ) {
+    return {
+      leadMagnet: LEAD_MAGNETS["guia-compra-vehiculo-colombia"],
+      isCalculatorLead,
+    };
+  }
+
+  if (
+    normalized.includes("etf") ||
+    normalized.includes("sp500") ||
+    normalized.includes("accion")
+  ) {
+    return {
+      leadMagnet: LEAD_MAGNETS["guia-inversion-etfs-colombia"],
       isCalculatorLead,
     };
   }

@@ -64,6 +64,13 @@ export const FINANCIAL_GOALS: FinancialGoalDefinition[] = [
         isFeatured: true,
       },
       {
+        slug: "cdt-escalera-colombia",
+        label: "Calculadora de CDT Escalera (90/180/360d)",
+        href: "/calculadoras/cdt-escalera-colombia",
+        summary: "Combina cajita EA en vivo y CDTs escalonados con liquidez trimestral.",
+        isFeatured: true,
+      },
+      {
         slug: "calculadora-de-ahorro",
         label: "Calculadora de Ahorro",
         href: "/calculadoras/calculadora-de-ahorro",
@@ -82,6 +89,13 @@ export const FINANCIAL_GOALS: FinancialGoalDefinition[] = [
         label: "Simulador de Inversión",
         href: "/calculadoras/simulador-de-inversion",
         summary: "Calcula el crecimiento de tu capital a mediano y largo plazo.",
+      },
+      {
+        slug: "inversion-etfs-colombia",
+        label: "Inversión en ETFs y S&P 500 (TRM)",
+        href: "/calculadoras/inversion-etfs-colombia",
+        summary: "Compara MGC Colombia vs. bróker en USD, dividendos (15% vs. 30%) y cuenta EA.",
+        isFeatured: true,
       },
       {
         slug: "calculadora-de-prima-y-cesantias",
@@ -201,6 +215,20 @@ export const FINANCIAL_GOALS: FinancialGoalDefinition[] = [
         label: "Calculadora de Crédito y Cuotas",
         href: "/calculadoras/calculadora-de-credito",
         summary: "Simula cuotas, intereses totales y ahorro con abonos extra.",
+        isFeatured: true,
+      },
+      {
+        slug: "compra-de-cartera-colombia",
+        label: "Simulador de Compra de Cartera",
+        href: "/calculadoras/compra-de-cartera-colombia",
+        summary: "Consolida hasta 5 tarjetas/créditos con seguros, cuotas de manejo y Avalancha.",
+        isFeatured: true,
+      },
+      {
+        slug: "compra-vehiculo-colombia",
+        label: "Compra de Vehículo (Crédito vs. Contado)",
+        href: "/calculadoras/compra-vehiculo-colombia",
+        summary: "Calcula cuota, SOAT, todo riesgo, impuesto, depreciación y costo de oportunidad.",
         isFeatured: true,
       },
     ],
@@ -373,7 +401,7 @@ export const GUIAS_FAQS: FaqEntry[] = [
       "Si necesitas disponibilidad inmediata (fondo de emergencia), una cuenta remunerada suele ser mejor; si no tocarás el dinero por 6 a 12 meses, compara ambos netos tras retención en la fuente (7% en cuentas vs. 4% en CDT) en nuestro comparador CDT vs. Cuenta.",
   },
   {
-    title: "¿Las 24 calculadoras y las guías del hub son gratuitas?",
+    title: "¿Las 26 calculadoras y las guías del hub son gratuitas?",
     description:
       "Sí. Todas las calculadoras, comparadores y artículos educativos de Monopolombiano son 100% gratuitos. Adicionalmente, en /recursos ofrecemos plantillas PRO en Excel/Google Sheets y diagnóstico financiero 1-a-1 opcional.",
   },

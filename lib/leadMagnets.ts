@@ -23,7 +23,11 @@ export type CalculatorCtaId =
   | "liquidacion-laboral"
   | "pension-comparador"
   | "gastos-notariales"
-  | "presupuesto-50-30-20";
+  | "presupuesto-50-30-20"
+  | "compra-vehiculo"
+  | "inversion-etfs"
+  | "compra-cartera"
+  | "cdt-escalera";
 
 export interface CalculatorCtaConfig {
   id: CalculatorCtaId;
@@ -308,6 +312,98 @@ export const LEAD_MAGNETS: Record<string, BuiltInLeadMagnet> = {
         ["Simula tu pensión en https://monopolombiano.com/calculadoras/pension-colpensiones-vs-rais o reserva un Diagnóstico 1-a-1 en https://monopolombiano.com/recursos", "", "", "", ""],
       ]),
   },
+  "guia-compra-vehiculo-colombia": {
+    slug: "guia-compra-vehiculo-colombia",
+    title: "Checklist Gratis: Costo Real de Comprar Carro o Moto en Colombia",
+    filename: "monopolombiano-checklist-compra-vehiculo-colombia.csv",
+    contentType: "text/csv; charset=utf-8",
+    buildContent: () =>
+      toCsv([
+        ["MONOPOLOMBIANO.COM — CHECKLIST COSTO REAL DE VEHÍCULO EN COLOMBIA (CRÉDITO VS. CONTADO)", "", "", "", ""],
+        ["Instrucciones: Reemplaza los valores de ejemplo antes de firmar crédito vehicular o comprar de contado en Colombia.", "", "", "", ""],
+        ["", "", "", "", ""],
+        ["1. COSTOS INICIALES Y FINANCIACIÓN", "Concepto", "Referencia Colombia", "Valor Estimado (COP)", "Estado"],
+        ["Precio vehículo", "Carro / Moto", "Nuevo o usado", "68000000", "Pendiente"],
+        ["Cuota inicial (20% - 30%)", "Regla saludable", "Ideal >= 20% para bajar intereses", "13600000", "Pendiente"],
+        ["Matrícula o traspaso + retención 1%", "Trámite RUNT / Secretaría", "1.4% - 1.8% del valor", "1224000", "Pendiente"],
+        ["", "", "", "", ""],
+        ["2. COSTOS ANUALES Y MENSUALES OBLIGATORIOS", "Periodicidad", "Notas Clave", "Valor Anual (COP)", "Equivalente Mensual (COP)"],
+        ["SOAT vigente", "Anual", "Tarifa regulada por cilindraje/antigüedad", "520000", "43333"],
+        ["Seguro Todo Riesgo", "Anual", "Comparar deducibles y asistencias", "2600000", "216667"],
+        ["Impuesto vehicular departamental", "Anual", "1.5% / 2.5% / 3.5% según avalúo", "1700000", "141667"],
+        ["Mantenimiento + tecnomecánica", "Anual", "Aceite, llantas, frenos y revisión", "2200000", "183333"],
+        ["Gasolina, peajes y parqueadero", "Mensual", "Presupuesto operativo mensual", "7800000", "650000"],
+        ["", "", "", "", ""],
+        ["Simula crédito vs. contado en https://monopolombiano.com/calculadoras/compra-vehiculo-colombia o descarga la Plantilla PRO en https://monopolombiano.com/recursos", "", "", "", ""],
+      ]),
+  },
+  "guia-inversion-etfs-colombia": {
+    slug: "guia-inversion-etfs-colombia",
+    title: "Plantilla Gratis: Inversión en ETFs / S&P 500 desde Colombia (TRM y Tributación)",
+    filename: "monopolombiano-guia-etfs-y-acciones-colombia.csv",
+    contentType: "text/csv; charset=utf-8",
+    buildContent: () =>
+      toCsv([
+        ["MONOPOLOMBIANO.COM — PLANIFICADOR DE INVERSIÓN EN ETFS Y ACCIONES DESDE COLOMBIA", "", "", "", ""],
+        ["Instrucciones: Compara comisiones cambiarias, retención de dividendos y regla tributaria entre MGC local y bróker en USD.", "", "", "", ""],
+        ["", "", "", "", ""],
+        ["1. PARÁMETROS DEL PORTAFOLIO", "MGC / Bróker Local (BVC)", "Bróker Exterior (EE. UU.)", "Bróker Exterior (UCITS Irlanda)", "Notas"],
+        ["Moneda de operación", "COP", "USD", "USD", "MGC replica subyacentes en USD"],
+        ["Retención sobre dividendos", "15% - 30% en origen", "30% (Formulario W-8BEN)", "15% (domicilio Irlanda)", "UCITS reduce retención a la mitad"],
+        ["Venta / Ganancia ocasional (>2 años)", "Exento Art. 36-1 ET (verificar ETF)", "15% sobre ganancia neta", "15% sobre ganancia neta", "Validar requisitos Art. 36-1 ET"],
+        ["Comisión entrada / giro FX", "0.25% - 0.35% + IVA", "0.6% - 2.5% giro + comisión", "0.6% - 2.5% giro + comisión", "Comparar spread TRM"],
+        ["", "", "", "", ""],
+        ["2. SEGUIMIENTO DE APORTES MENSUALES (DCA)", "Fecha", "Aporte COP", "TRM del Día", "ETF / Fondo"],
+        ["Mes 1", "2027-01-15", "800000", "4150", "CSPX / VOO / MGC"],
+        ["Mes 2", "2027-02-15", "800000", "4180", "CSPX / VOO / MGC"],
+        ["", "", "", "", ""],
+        ["Simula tu portafolio en https://monopolombiano.com/calculadoras/inversion-etfs-colombia o reserva tu Diagnóstico 1-a-1 en https://monopolombiano.com/recursos", "", "", "", ""],
+      ]),
+  },
+  "guia-compra-cartera-colombia": {
+    slug: "guia-compra-cartera-colombia",
+    title: "Plantilla Gratis: Evaluación de Compra de Cartera y Plan de Flujo (Colombia)",
+    filename: "monopolombiano-guia-compra-de-cartera-colombia.csv",
+    contentType: "text/csv; charset=utf-8",
+    buildContent: () =>
+      toCsv([
+        ["MONOPOLOMBIANO.COM — EVALUADOR DE COMPRA DE CARTERA Y UNIFICACIÓN DE DEUDAS (COLOMBIA)", "", "", "", ""],
+        ["Instrucciones: Lista tus tarjetas y créditos actuales incluyendo cuota de manejo y seguro antes de aceptar una compra de cartera.", "", "", "", ""],
+        ["", "", "", "", ""],
+        ["1. INVENTARIO DE DEUDAS ACTUALES", "Saldo (COP)", "Tasa EA (%)", "Cuota Mensual (COP)", "Manejo / Seguro Mes (COP)"],
+        ["Tarjeta Banco A", "9500000", "28.5", "520000", "32000"],
+        ["Tarjeta Banco B", "5500000", "27.8", "310000", "26000"],
+        ["Crédito Libre Inversión", "14000000", "19.8", "520000", "35000"],
+        ["", "", "", "", ""],
+        ["2. CHECKLIST ANTES DE FIRMAR COMPRA DE CARTERA", "Qué validar", "Meta recomendada", "Estado", "Notas"],
+        ["Reducción real de tasa EA", "Nueva EA vs. promedio ponderado", "Al menos -4 a -5 puntos EA", "Pendiente", "Validar tasa en pagaré"],
+        ["No caer en trampa de plazo largo", "Interés total a nuevo plazo", "Igualar o acortar plazo restante", "Pendiente", "Reinvertir flujo liberado"],
+        ["Seguro de deudores y estudio", "Costo mensual + desembolso + 4x1000", "Que no borre el ahorro de tasa", "Pendiente", "Pedir paz y salvo tarjetas"],
+        ["", "", "", "", ""],
+        ["Simula tu compra de cartera en https://monopolombiano.com/calculadoras/compra-de-cartera-colombia o agenda un Diagnóstico 1-a-1 en https://monopolombiano.com/recursos", "", "", "", ""],
+      ]),
+  },
+  "guia-cdt-escalera-colombia": {
+    slug: "guia-cdt-escalera-colombia",
+    title: "Plantilla Gratis: Escalera de CDTs (90/180/360 días) y Control Fogafín",
+    filename: "monopolombiano-escalera-cdt-y-cajitas-colombia.csv",
+    contentType: "text/csv; charset=utf-8",
+    buildContent: () =>
+      toCsv([
+        ["MONOPOLOMBIANO.COM — PLANIFICADOR DE ESCALERA DE CDTs Y CAJITA REMUNERADA (COLOMBIA)", "", "", "", ""],
+        ["Instrucciones: Reparte tu capital entre liquidez 24/7 y CDTs escalonados a 90, 180 y 360 días cuidando el tope Fogafín de $50M por banco.", "", "", "", ""],
+        ["", "", "", "", ""],
+        ["Tramo", "% Sugerido", "Capital Ejemplo ($20M)", "Retención en la Fuente", "Disponibilidad"],
+        ["Cajita Remunerada Líquida", "25%", "5000000", "7% sobre rendimientos diarios", "Inmediata 24/7"],
+        ["Peldaño CDT 90 días", "25%", "5000000", "4% sobre intereses al vencer", "Mes 3 (renovable a 360d)"],
+        ["Peldaño CDT 180 días", "25%", "5000000", "4% sobre intereses al vencer", "Mes 6 (renovable a 360d)"],
+        ["Peldaño CDT 360 días", "25%", "5000000", "4% sobre intereses al vencer", "Mes 12 (renovable a 360d)"],
+        ["", "", "", "", ""],
+        ["Control Fogafín ($50.000.000 por banco)", "Si tu total > $50M divide entre 2 entidades", "Revisar exención 4x1000 (350 UVT)", "Pendiente", ""],
+        ["", "", "", "", ""],
+        ["Simula tu escalera en https://monopolombiano.com/calculadoras/cdt-escalera-colombia o descarga la Plantilla PRO en https://monopolombiano.com/recursos", "", "", "", ""],
+      ]),
+  },
 };
 
 export interface FreeLeadMagnetOption {
@@ -377,6 +473,30 @@ export const FREE_LEAD_MAGNET_OPTIONS: FreeLeadMagnetOption[] = [
     badge: "Pensión + 2,3 SMMLV",
     title: "Guía Colpensiones vs. RAIS y Plan Brecha Pensional",
     summary: "Revisa semanas, transición, pilar 2,3 SMMLV y ahorro voluntario FPV/ETF.",
+  },
+  {
+    slug: "guia-compra-vehiculo-colombia",
+    badge: "Vehículo + SOAT",
+    title: "Checklist Costo Real de Comprar Vehículo en Colombia",
+    summary: "Valida cuota, SOAT, todo riesgo, impuesto vehicular y crédito vs. contado.",
+  },
+  {
+    slug: "guia-inversion-etfs-colombia",
+    badge: "ETFs + TRM",
+    title: "Planificador de Inversión en ETFs / S&P 500 desde Colombia",
+    summary: "Compara MGC local (Art. 36-1 ET) vs. bróker en USD, dividendos y TRM.",
+  },
+  {
+    slug: "guia-compra-cartera-colombia",
+    badge: "Compra de Cartera",
+    title: "Evaluador de Compra de Cartera y Unificación de Deudas",
+    summary: "Audita tasas EA, cuotas de manejo, seguros y plan para reinvertir el flujo liberado.",
+  },
+  {
+    slug: "guia-cdt-escalera-colombia",
+    badge: "CDT Escalera",
+    title: "Planificador de Escalera de CDTs (90/180/360d) + Fogafín",
+    summary: "Combina cajita remunerada EA y vencimientos trimestrales con retención del 4%.",
   },
 ];
 
@@ -581,6 +701,54 @@ export const CALCULATOR_CTA_CONFIG: Record<CalculatorCtaId, CalculatorCtaConfig>
     description:
       "Descarga gratis la hoja en Excel/Google Sheets (.CSV) para registrar tu quincena, cajitas remuneradas, tope de 350 UVT y salida de deudas.",
     buttonLabel: "Descargar plantilla 50/30/20 gratis (.CSV)",
+    proProductId: "plantilla-finanzas-colombia",
+    proHref: "/recursos#plantilla-finanzas-colombia",
+    proLabel: "Ver Plantilla Maestra PRO ($39.000 COP)",
+  },
+  "compra-vehiculo": {
+    id: "compra-vehiculo",
+    leadMagnetSlug: "guia-compra-vehiculo-colombia",
+    badge: "Checklist vehículo gratis",
+    headline: "Calcula todos los gastos ocultos antes de comprar carro o moto",
+    description:
+      "Descarga gratis el checklist en Excel/Sheets (.CSV) con matrícula/traspaso, SOAT, todo riesgo, impuesto vehicular y regla del 20% del ingreso.",
+    buttonLabel: "Descargar checklist de vehículo (.CSV)",
+    proProductId: "plantilla-finanzas-colombia",
+    proHref: "/recursos#plantilla-finanzas-colombia",
+    proLabel: "Ver Plantilla Maestra PRO ($39.000 COP)",
+  },
+  "inversion-etfs": {
+    id: "inversion-etfs",
+    leadMagnetSlug: "guia-inversion-etfs-colombia",
+    badge: "Plantilla ETFs gratis",
+    headline: "Compara MGC Colombia vs. Bróker en USD y lleva tu control de aportes",
+    description:
+      "Descarga gratis la hoja en Excel/Sheets (.CSV) con retención de dividendos (15% vs. 30%), Art. 36-1 ET y registro mensual de aportes en TRM.",
+    buttonLabel: "Descargar plantilla ETFs gratis (.CSV)",
+    proProductId: "diagnostico-financiero-1a1",
+    proHref: "/recursos#diagnostico-financiero-1a1",
+    proLabel: "Diagnóstico 1-a-1 para tu portafolio",
+  },
+  "compra-cartera": {
+    id: "compra-cartera",
+    leadMagnetSlug: "guia-compra-cartera-colombia",
+    badge: "Plantilla compra de cartera gratis",
+    headline: "Audita tus tarjetas, seguros y plan de compra de cartera en Excel",
+    description:
+      "Descarga gratis la hoja en Excel/Google Sheets (.CSV) para listar tus deudas actuales, validar si la nueva tasa EA sí conviene y evitar la trampa del plazo largo.",
+    buttonLabel: "Descargar guía de compra de cartera (.CSV)",
+    proProductId: "diagnostico-financiero-1a1",
+    proHref: "/recursos#diagnostico-financiero-1a1",
+    proLabel: "Diagnóstico 1-a-1 para tus deudas ($110.000 COP)",
+  },
+  "cdt-escalera": {
+    id: "cdt-escalera",
+    leadMagnetSlug: "guia-cdt-escalera-colombia",
+    badge: "Plantilla CDT Escalera gratis",
+    headline: "Organiza tus vencimientos de CDT (90/180/360 días) y cajita EA en Excel",
+    description:
+      "Descarga gratis la plantilla en Excel/Sheets (.CSV) para programar tu escalera trimestral de CDTs, controlar retención del 4% y respetar el tope Fogafín de $50M.",
+    buttonLabel: "Descargar plantilla CDT Escalera (.CSV)",
     proProductId: "plantilla-finanzas-colombia",
     proHref: "/recursos#plantilla-finanzas-colombia",
     proLabel: "Ver Plantilla Maestra PRO ($39.000 COP)",

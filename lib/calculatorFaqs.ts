@@ -16,7 +16,11 @@ export type NonBankCalculatorFaqKey =
   | "liquidacion-laboral-colombia"
   | "pension-colpensiones-vs-rais"
   | "gastos-notariales-y-escrituracion"
-  | "presupuesto-50-30-20-colombia";
+  | "presupuesto-50-30-20-colombia"
+  | "compra-vehiculo-colombia"
+  | "inversion-etfs-colombia"
+  | "compra-de-cartera-colombia"
+  | "cdt-escalera-colombia";
 
 export const CALCULATOR_FAQS: Record<NonBankCalculatorFaqKey, FaqEntry[]> = {
   "calculadora-de-rentabilidad": [
@@ -369,6 +373,74 @@ export const CALCULATOR_FAQS: Record<NonBankCalculatorFaqKey, FaqEntry[]> = {
       title: "¿Cómo evitar el 4x1000 al repartir mi quincena entre varias cuentas o cajitas?",
       description:
         "Recibe tu nómina en tu cuenta principal marcada como exenta del 4x1000 (hasta 350 UVT = $18.330.900 COP mensuales en 2026) y aprovecha las cajitas o bolsillos internos del mismo banco para no generar retiros gravados al mover tu ahorro.",
+    },
+  ],
+  "compra-vehiculo-colombia": [
+    {
+      title: "¿Cuándo conviene comprar carro o moto a crédito vs. de contado en Colombia?",
+      description:
+        "Si la tasa EA del crédito vehicular (habitualmente entre 15% y 22% EA) supera el rendimiento neto de una cuenta remunerada o CDT (aproximadamente 8%–10% EA tras retención del 7%), pagar de contado ahorra millones en intereses. Solo conviene financiar si consigues una tasa promocional subsidiada por debajo del rendimiento neto de tu capital.",
+    },
+    {
+      title: "¿Qué gastos fijos anuales debo sumar además de la cuota del crédito?",
+      description:
+        "Debes incluir SOAT, seguro todo riesgo (obligatorio si el vehículo queda pignorado), impuesto vehicular departamental (1,5%, 2,5% o 3,5% según avalúo; motos hasta 125 cc están exentas del impuesto departamental), mantenimiento preventivo, revisión técnico-mecánica y depreciación anual.",
+    },
+    {
+      title: "¿Cuánto debería ganar para comprar carro sin descuadrar mis finanzas?",
+      description:
+        "Una referencia práctica es la regla del 20%: que la suma de cuota del crédito más seguro todo riesgo, SOAT prorrateado, impuesto, mantenimiento y gasolina/parqueadero no supere el 20% de tus ingresos netos mensuales.",
+    },
+  ],
+  "inversion-etfs-colombia": [
+    {
+      title: "¿Qué conviene más desde Colombia: invertir en ETFs por el MGC (Trii/BVC) o en bróker del exterior en USD?",
+      description:
+        "Depende de tus costos cambiarios, horizonte y tributación. En el Mercado Global Colombiano (MGC) operas en pesos colombianos y las acciones/ETFs que cumplan los requisitos del Art. 36-1 del Estatuto Tributario pueden estar exentos de ganancia ocasional en venta, mientras que en un bróker del exterior en USD tienes acceso a miles de ETFs (incluidos UCITS domiciliados en Irlanda con 15% de retención en dividendos frente al 30% de EE. UU.), pagando spread de giro y hasta 15% de ganancia ocasional al vender después de 2 años.",
+    },
+    {
+      title: "¿Cuál es la diferencia tributaria en dividendos entre un ETF domiciliado en EE. UU. (VOO) y uno UCITS en Irlanda (CSPX)?",
+      description:
+        "Para residentes fiscales en Colombia sin tratado de doble tributación con Estados Unidos, los ETFs domiciliados en EE. UU. sufren una retención automática del 30% sobre dividendos, mientras que muchos ETFs irlandeses UCITS acumulan o reciben dividendos de acciones estadounidenses con una retención interna del 15%.",
+    },
+    {
+      title: "¿Cómo afecta la TRM y la inflación a mi inversión en ETFs desde Colombia?",
+      description:
+        "Aunque un ETF cotice en dólares, tu poder de compra local depende tanto del retorno del índice en USD como de la variación de la TRM frente al peso colombiano y de la inflación (IPC) en Colombia. Por eso el simulador muestra el saldo proyectado en COP, en USD y en poder adquisitivo real de hoy.",
+    },
+  ],
+  "compra-de-cartera-colombia": [
+    {
+      title: "¿Cuándo conviene realmente una compra de cartera en Colombia?",
+      description:
+        "Conviene cuando la nueva tasa EA es al menos 3 a 5 puntos porcentuales menor que tu tasa promedio ponderada actual, eliminas cuotas de manejo repetidas y mantienes un plazo igual o más corto (o reinviertes el flujo liberado como abono extra a capital).",
+    },
+    {
+      title: "¿Por qué puede salir más cara una compra de cartera si bajo la cuota mensual?",
+      description:
+        "Si alargas el plazo a 48 o 60 meses, la cuota mensual disminuye pero pagas intereses y seguro de deudores durante muchos meses adicionales, elevando el total pagado frente a tus créditos vigentes.",
+    },
+    {
+      title: "¿Qué pasa si mejor aplico el método Avalancha sin cambiar de banco?",
+      description:
+        "Cuando la oferta de compra de cartera tiene tasa alta o costos de desembolso elevados, ordenar tus tarjetas y créditos de mayor a menor tasa EA y reciclar cada cuota liberada puede ahorrarte intereses sin abrir un nuevo crédito.",
+    },
+  ],
+  "cdt-escalera-colombia": [
+    {
+      title: "¿Qué es una escalera de CDTs y por qué combinarla con una cajita remunerada?",
+      description:
+        "Consiste en dividir tu ahorro entre una cuenta remunerada líquida y varios CDTs a 90, 180 y 360 días. Así tienes efectivo inmediato en la cajita y liberas un CDT cada trimestre sin penalidades mientras aseguras tasas fijas largas.",
+    },
+    {
+      title: "¿Qué impuestos pagan los CDTs frente a las cuentas remuneradas en Colombia?",
+      description:
+        "Los CDTs tienen retención en la fuente del 4% sobre intereses ganados al vencimiento, mientras que en cuentas remuneradas la tarifa general es del 7% cuando los rendimientos diarios superan el umbral UVT. Además, revisa el 4x1000 al mover capital entre entidades distintas.",
+    },
+    {
+      title: "¿La escalera de CDTs está cubierta por el seguro de depósitos Fogafín?",
+      description:
+        "Sí, tanto CDTs como cuentas de ahorro en entidades vigiladas en Colombia cuentan con cobertura Fogafín de hasta $50.000.000 COP por depositante en cada banco. Si superas ese monto, divide tus tramos entre dos o más entidades.",
     },
   ],
 };

@@ -86,9 +86,9 @@ export const BUDGET_RANGES = [
 
 export const AUDIENCE_HIGHLIGHTS = [
   {
-    value: "24",
+    value: "28",
     label: "Calculadoras activas",
-    detail: "Rentabilidad bancaria, 4x1000, presupuesto 50/30/20, crédito, ahorro, inversión, TRM, prima/cesantías, liquidación laboral, pensión Colpensiones vs. RAIS, retención salarial, tarifa freelance PILA, topes DIAN de renta y gastos notariales/vivienda VIS/Leasing.",
+    detail: "Rentabilidad bancaria, CDT escalera (90/180/360d), 4x1000, presupuesto 50/30/20, crédito, compra de cartera, vehículo, ahorro, inversión y ETFs (TRM), prima/cesantías, liquidación laboral, pensión Colpensiones vs. RAIS, retención salarial, tarifa freelance PILA, topes DIAN de renta y gastos notariales/vivienda VIS/Leasing.",
   },
   {
     value: "20+",
