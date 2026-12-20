@@ -20,7 +20,9 @@ export type NonBankCalculatorFaqKey =
   | "compra-vehiculo-colombia"
   | "inversion-etfs-colombia"
   | "compra-de-cartera-colombia"
-  | "cdt-escalera-colombia";
+  | "cdt-escalera-colombia"
+  | "fpv-vs-afc-vs-etf-colombia"
+  | "costo-real-tarjeta-credito-colombia";
 
 export const CALCULATOR_FAQS: Record<NonBankCalculatorFaqKey, FaqEntry[]> = {
   "calculadora-de-rentabilidad": [
@@ -441,6 +443,40 @@ export const CALCULATOR_FAQS: Record<NonBankCalculatorFaqKey, FaqEntry[]> = {
       title: "¿La escalera de CDTs está cubierta por el seguro de depósitos Fogafín?",
       description:
         "Sí, tanto CDTs como cuentas de ahorro en entidades vigiladas en Colombia cuentan con cobertura Fogafín de hasta $50.000.000 COP por depositante en cada banco. Si superas ese monto, divide tus tramos entre dos o más entidades.",
+    },
+  ],
+  "fpv-vs-afc-vs-etf-colombia": [
+    {
+      title: "¿Cuánto puedo deducir realmente con FPV o Cuenta AFC bajo la Ley 2277?",
+      description:
+        "Aunque los aportes voluntarios a FPV o AFC pueden llegar hasta el 30% del ingreso laboral (máximo 3.800 UVT al año), la Ley 2277 fija un tope global del 40% del ingreso neto sin exceder 1.340 UVT anuales sumando el 25% exento y demás deducciones. Si ya llenas ese tope, el aporte adicional no baja la retención mensual.",
+    },
+    {
+      title: "¿Cuándo conviene más invertir directo en ETFs que usar un Fondo de Pensión Voluntaria?",
+      description:
+        "En horizontes largos (12 a 20 años) o cuando tu tope global de 1.340 UVT ya está saturado, la comisión anual típica de un FPV (1,5% a 2,5% EA) suele superar el beneficio tributario inicial frente a un ETF de bajo costo (0,07% a 0,30% EA), especialmente si operas en el MGC con potencial exención del Art. 36-1 ET.",
+    },
+    {
+      title: "¿Cuándo es mejor la Cuenta AFC frente al FPV?",
+      description:
+        "Si tu meta es comprar vivienda o amortizar un crédito hipotecario/leasing habitacional en Colombia, la Cuenta AFC te da el mismo ahorro en retención en la fuente sin cobrar comisión anual de administración de fondo y sin exigir esperar 10 años para conservar la exención.",
+    },
+  ],
+  "costo-real-tarjeta-credito-colombia": [
+    {
+      title: "¿Por qué un avance en efectivo es mucho más caro que una compra a 1 cuota?",
+      description:
+        "Las compras nacionales a 1 cuota tienen periodo de gracia sin intereses hasta el pago del extracto; en cambio, un avance en efectivo cobra intereses diarios desde el día 1, comisión fija por retiro o transferencia y, en muchos casos, 4x1000 sobre el efectivo.",
+    },
+    {
+      title: "¿Cómo influyen la cuota de manejo y el seguro en la TEA real de mi tarjeta?",
+      description:
+        "Para compras de $1.000.000 a $4.000.000 COP, sumar $28.000 de cuota de manejo y $9.000 de seguro mensual puede elevar tu costo financiero efectivo muy por encima de la tasa de usura nominal anunciada en el extracto.",
+    },
+    {
+      title: "¿Qué hago si ya diferí compras a 18 o 36 cuotas con tasa cercana a usura?",
+      description:
+        "Evalúa trasladar el saldo con una compra de cartera o un crédito de libre inversión a menor tasa EA, o consolida tus deudas para cancelar las tarjetas con cuota de manejo alta.",
     },
   ],
 };

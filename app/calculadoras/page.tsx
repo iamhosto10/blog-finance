@@ -227,6 +227,22 @@ const subcategories = [
     icon: "/assets/calculadoras/calculadoraDeRentabilidad.png",
     buttonText: "Simular",
   },
+  {
+    label: "FPV vs. Cuenta AFC vs. ETF Directo",
+    href: "/calculadoras/fpv-vs-afc-vs-etf-colombia",
+    description:
+      "Mide tu ahorro en retención en la fuente (Ley 2277, tope 1.340 UVT) frente a comisiones en FPV, AFC para vivienda e inversión directa en ETFs.",
+    icon: "/assets/calculadoras/simuladorDeInversion.png",
+    buttonText: "Comparar",
+  },
+  {
+    label: "Costo Real Tarjeta (Cuotas vs. Avance)",
+    href: "/calculadoras/costo-real-tarjeta-credito-colombia",
+    description:
+      "Calcula el costo total y TEA real todo incluido de diferir a 6–36 cuotas o hacer avances (interés día 1, cuota de manejo y usura) vs. libre inversión.",
+    icon: "/assets/calculadoras/comparadorDeTarjetas.png",
+    buttonText: "Simular",
+  },
 ];
 
 async function fetchProfitabilitySafe(): Promise<Partial<ProfitabilityRatesMap> | null> {

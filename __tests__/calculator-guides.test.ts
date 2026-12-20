@@ -93,7 +93,7 @@ describe("Enlazado interno calculadoras -> artículos (resolveCalculatorGuides)"
     expect(gDolar.articles[0].href).toBe("/tips-financieros/entender-dolar-trm-viajes");
   });
 
-  it("resuelve guías y enlaces de categoría válidos para las 28 calculadoras incluso sin artículos", () => {
+  it("resuelve guías y enlaces de categoría válidos para las 30 calculadoras incluso sin artículos", () => {
     const allSlugs: CalculatorSlug[] = [
       "4x1000",
       "nu",
@@ -123,6 +123,8 @@ describe("Enlazado interno calculadoras -> artículos (resolveCalculatorGuides)"
       "inversion-etfs-colombia",
       "compra-de-cartera-colombia",
       "cdt-escalera-colombia",
+      "fpv-vs-afc-vs-etf-colombia",
+      "costo-real-tarjeta-credito-colombia",
     ];
 
     for (const slug of allSlugs) {

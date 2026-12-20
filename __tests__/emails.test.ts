@@ -134,6 +134,14 @@ describe("Correos automáticos de bienvenida y confirmación (Resend)", () => {
     const cdtEscalera = resolveLeadMagnetForSource("calc_cdt-escalera_lead_magnet");
     expect(cdtEscalera.isCalculatorLead).toBe(true);
     expect(cdtEscalera.leadMagnet.slug).toBe("guia-cdt-escalera-colombia");
+
+    const fpvAfc = resolveLeadMagnetForSource("calc_fpv-afc-etf_lead_magnet");
+    expect(fpvAfc.isCalculatorLead).toBe(true);
+    expect(fpvAfc.leadMagnet.slug).toBe("guia-fpv-afc-vs-etf-colombia");
+
+    const costoTarjeta = resolveLeadMagnetForSource("calc_costo-real-tarjeta_lead_magnet");
+    expect(costoTarjeta.isCalculatorLead).toBe(true);
+    expect(costoTarjeta.leadMagnet.slug).toBe("guia-costo-real-tarjeta-colombia");
   });
 
   it("escapa HTML en las plantillas de confirmación de /recursos y /anunciate", () => {

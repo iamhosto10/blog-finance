@@ -168,6 +168,14 @@ const menuItems = [
         label: "CDT escalera (90/180/360 días)",
         href: "/calculadoras/cdt-escalera-colombia",
       },
+      {
+        label: "FPV vs. Cuenta AFC vs. ETF",
+        href: "/calculadoras/fpv-vs-afc-vs-etf-colombia",
+      },
+      {
+        label: "Costo real tarjeta y avances",
+        href: "/calculadoras/costo-real-tarjeta-credito-colombia",
+      },
     ],
   },
   {

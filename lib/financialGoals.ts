@@ -98,6 +98,13 @@ export const FINANCIAL_GOALS: FinancialGoalDefinition[] = [
         isFeatured: true,
       },
       {
+        slug: "fpv-vs-afc-vs-etf-colombia",
+        label: "FPV vs. Cuenta AFC vs. ETF Directo",
+        href: "/calculadoras/fpv-vs-afc-vs-etf-colombia",
+        summary: "Mide el ahorro en retención (tope 1.340 UVT) frente a comisiones en FPV, AFC y ETFs.",
+        isFeatured: true,
+      },
+      {
         slug: "calculadora-de-prima-y-cesantias",
         label: "Calculadora de Prima y Cesantías",
         href: "/calculadoras/calculadora-de-prima-y-cesantias",
@@ -222,6 +229,13 @@ export const FINANCIAL_GOALS: FinancialGoalDefinition[] = [
         label: "Simulador de Compra de Cartera",
         href: "/calculadoras/compra-de-cartera-colombia",
         summary: "Consolida hasta 5 tarjetas/créditos con seguros, cuotas de manejo y Avalancha.",
+        isFeatured: true,
+      },
+      {
+        slug: "costo-real-tarjeta-credito-colombia",
+        label: "Costo Real Tarjeta (Cuotas vs. Avance)",
+        href: "/calculadoras/costo-real-tarjeta-credito-colombia",
+        summary: "Compara 1 cuota, diferido a 6–36 meses, avance día 1 y crédito de libre inversión.",
         isFeatured: true,
       },
       {
@@ -401,7 +415,7 @@ export const GUIAS_FAQS: FaqEntry[] = [
       "Si necesitas disponibilidad inmediata (fondo de emergencia), una cuenta remunerada suele ser mejor; si no tocarás el dinero por 6 a 12 meses, compara ambos netos tras retención en la fuente (7% en cuentas vs. 4% en CDT) en nuestro comparador CDT vs. Cuenta.",
   },
   {
-    title: "¿Las 26 calculadoras y las guías del hub son gratuitas?",
+    title: "¿Las 30 calculadoras y las guías del hub son gratuitas?",
     description:
       "Sí. Todas las calculadoras, comparadores y artículos educativos de Monopolombiano son 100% gratuitos. Adicionalmente, en /recursos ofrecemos plantillas PRO en Excel/Google Sheets y diagnóstico financiero 1-a-1 opcional.",
   },

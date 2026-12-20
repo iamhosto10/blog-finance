@@ -27,7 +27,9 @@ export type CalculatorCtaId =
   | "compra-vehiculo"
   | "inversion-etfs"
   | "compra-cartera"
-  | "cdt-escalera";
+  | "cdt-escalera"
+  | "fpv-afc-etf"
+  | "costo-real-tarjeta";
 
 export interface CalculatorCtaConfig {
   id: CalculatorCtaId;
@@ -404,6 +406,45 @@ export const LEAD_MAGNETS: Record<string, BuiltInLeadMagnet> = {
         ["Simula tu escalera en https://monopolombiano.com/calculadoras/cdt-escalera-colombia o descarga la Plantilla PRO en https://monopolombiano.com/recursos", "", "", "", ""],
       ]),
   },
+  "guia-fpv-afc-vs-etf-colombia": {
+    slug: "guia-fpv-afc-vs-etf-colombia",
+    title: "Planificador Tributario Gratis: FPV vs. Cuenta AFC vs. ETF (Ley 2277)",
+    filename: "monopolombiano-fpv-vs-afc-vs-etf-colombia.csv",
+    contentType: "text/csv; charset=utf-8",
+    buildContent: () =>
+      toCsv([
+        ["MONOPOLOMBIANO.COM — COMPARADOR FPV VS. CUENTA AFC VS. ETF DIRECTO (LEY 2277 COLOMBIA)", "", "", "", ""],
+        ["Instrucciones: Revisa tu cupo en el tope global (40% / 1.340 UVT anuales) antes de aportar por nómina a FPV o AFC.", "", "", "", ""],
+        ["", "", "", "", ""],
+        ["Vehículo", "Beneficio Art. 383 ET", "Comisión Típica Anual", "Requisito de Retiro Exento", "Ideal para"],
+        ["Fondo de Pensión Voluntaria (FPV)", "Sí (dentro de 30% y tope 1.340 UVT)", "1.5% - 2.5% EA", "10 años de permanencia, pensión o vivienda", "Horizontes medios con cupo tributario"],
+        ["Cuenta AFC", "Sí (dentro de 30% y tope 1.340 UVT)", "0% comisión de administración", "Compra de vivienda / cuota hipoteca o 10 años", "Cuota inicial o abonos a vivienda"],
+        ["ETF Directo / MGC (BVC)", "No deduce retención mensual", "0.07% - 0.30% EA", "Liquidez total (Art. 36-1 ET en MGC)", "Largo plazo >10 años o tope 1.340 UVT lleno"],
+        ["", "", "", "", ""],
+        ["Regla Ley 2277 (2026 · UVT $52.374)", "Tope 25% exento: 790 UVT/año", "Tope global: menor entre 40% neto o 1.340 UVT/año", "Pendiente verificar en desprendible", ""],
+        ["", "", "", "", ""],
+        ["Simula tu caso exacto en https://monopolombiano.com/calculadoras/fpv-vs-afc-vs-etf-colombia o agenda un Diagnóstico 1-a-1 en https://monopolombiano.com/recursos", "", "", "", ""],
+      ]),
+  },
+  "guia-costo-real-tarjeta-colombia": {
+    slug: "guia-costo-real-tarjeta-colombia",
+    title: "Auditoría Gratis: Costo Real Tarjeta en Cuotas vs. Avance vs. Libre Inversión",
+    filename: "monopolombiano-costo-real-tarjeta-y-avances-colombia.csv",
+    contentType: "text/csv; charset=utf-8",
+    buildContent: () =>
+      toCsv([
+        ["MONOPOLOMBIANO.COM — AUDITORÍA DE COSTO REAL EN TARJETA DE CRÉDITO (USURA SFC)", "", "", "", ""],
+        ["Instrucciones: Compara la TEA real todo incluido antes de diferir compras a 12-36 cuotas o hacer un avance en efectivo.", "", "", "", ""],
+        ["", "", "", "", ""],
+        ["Alternativa", "Interés desde Día 1", "Costos Fijos Mensuales", "Riesgo Principal", "Recomendación"],
+        ["Compra a 1 cuota", "No (periodo de gracia)", "Solo cuota de manejo si aplica", "Atrasarse del pago mínimo total", "Usar tarjeta $0 cuota y pagar total"],
+        ["Diferido 12-36 cuotas", "Desde fecha de corte", "Cuota de manejo + seguro deudores", "Tasa cercana a usura SFC (~29% EA)", "Evitar o migrar a libre inversión"],
+        ["Avance en efectivo", "Sí (desde el día 1)", "Comisión avance + 4x1000 + seguro + cuota", "Sobrecosto máximo por intereses diarios", "Reemplazar por libre inversión o fondo"],
+        ["Crédito Libre Inversión", "Amortización mensual", "Seguro de vida deudores", "Alargar plazo innecesariamente", "Comparar TEA y cuota total"],
+        ["", "", "", "", ""],
+        ["Simula tu compra o avance en https://monopolombiano.com/calculadoras/costo-real-tarjeta-credito-colombia", "", "", "", ""],
+      ]),
+  },
 };
 
 export interface FreeLeadMagnetOption {
@@ -497,6 +538,18 @@ export const FREE_LEAD_MAGNET_OPTIONS: FreeLeadMagnetOption[] = [
     badge: "CDT Escalera",
     title: "Planificador de Escalera de CDTs (90/180/360d) + Fogafín",
     summary: "Combina cajita remunerada EA y vencimientos trimestrales con retención del 4%.",
+  },
+  {
+    slug: "guia-fpv-afc-vs-etf-colombia",
+    badge: "FPV vs. AFC vs. ETF",
+    title: "Planificador Tributario FPV vs. Cuenta AFC vs. ETF (Ley 2277)",
+    summary: "Evalúa tu cupo en el tope de 1.340 UVT, comisiones compuestas y retención contingente.",
+  },
+  {
+    slug: "guia-costo-real-tarjeta-colombia",
+    badge: "Cuotas y Avances",
+    title: "Auditoría Costo Real de Tarjeta en Cuotas vs. Avance",
+    summary: "Calcula TEA real todo incluido, usura SFC y ahorro frente a libre inversión.",
   },
 ];
 
@@ -752,6 +805,30 @@ export const CALCULATOR_CTA_CONFIG: Record<CalculatorCtaId, CalculatorCtaConfig>
     proProductId: "plantilla-finanzas-colombia",
     proHref: "/recursos#plantilla-finanzas-colombia",
     proLabel: "Ver Plantilla Maestra PRO ($39.000 COP)",
+  },
+  "fpv-afc-etf": {
+    id: "fpv-afc-etf",
+    leadMagnetSlug: "guia-fpv-afc-vs-etf-colombia",
+    badge: "Planificador Ley 2277 gratis",
+    headline: "Calcula tu cupo de 1.340 UVT antes de abrir FPV o Cuenta AFC",
+    description:
+      "Descarga gratis la guía comparativa en Excel/Sheets (.CSV) para contrastar ahorro en retención Art. 383 ET, comisiones de FPV, AFC para vivienda y ETFs.",
+    buttonLabel: "Descargar guía FPV vs. AFC vs. ETF (.CSV)",
+    proProductId: "diagnostico-financiero-1a1",
+    proHref: "/recursos#diagnostico-financiero-1a1",
+    proLabel: "Diagnóstico 1-a-1 para optimizar impuestos",
+  },
+  "costo-real-tarjeta": {
+    id: "costo-real-tarjeta",
+    leadMagnetSlug: "guia-costo-real-tarjeta-colombia",
+    badge: "Auditoría de tarjeta gratis",
+    headline: "Audita tus cuotas, avances y seguros antes de financiar con tarjeta",
+    description:
+      "Descarga gratis la hoja comparativa en Excel/Sheets (.CSV) para medir tu TEA real todo incluido frente a un crédito de libre inversión o una tarjeta sin cuota de manejo.",
+    buttonLabel: "Descargar auditoría de tarjeta (.CSV)",
+    proProductId: "diagnostico-financiero-1a1",
+    proHref: "/recursos#diagnostico-financiero-1a1",
+    proLabel: "Diagnóstico 1-a-1 para ordenar deudas",
   },
 };
 

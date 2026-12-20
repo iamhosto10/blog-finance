@@ -31,7 +31,9 @@ export type CalculatorSlug =
   | "compra-vehiculo-colombia"
   | "inversion-etfs-colombia"
   | "compra-de-cartera-colombia"
-  | "cdt-escalera-colombia";
+  | "cdt-escalera-colombia"
+  | "fpv-vs-afc-vs-etf-colombia"
+  | "costo-real-tarjeta-credito-colombia";
 
 export interface GuideCategoryLink {
   label: string;
@@ -504,6 +506,42 @@ const CALCULATOR_GUIDE_PROFILES: Record<CalculatorSlug, CalculatorGuideProfile> 
       },
     ],
     keywords: ["cdt", "rentabilidad", "ahorro", "tasa", "banco", "fogafin", "nu", "lulo"],
+  },
+  "fpv-vs-afc-vs-etf-colombia": {
+    sectionTitle: "Guías sobre impuestos Ley 2277, inversión en ETFs y vivienda",
+    sectionSubtitle:
+      "Aprende a optimizar tu retención en la fuente y evitar comisiones innecesarias al invertir.",
+    categoryLinks: [
+      {
+        label: "Impuestos en Colombia",
+        href: "/economia-hoy/impuestos",
+        description: "Ley 2277, retención Art. 383, topes UVT y planeación tributaria.",
+      },
+      {
+        label: "Inversión",
+        href: "/finanzas-personales/inversion",
+        description: "ETFs, renta fija, comisiones y crecimiento patrimonial a largo plazo.",
+      },
+    ],
+    keywords: ["fpv", "afc", "etf", "impuesto", "retencion", "inversion", "vivienda", "uvt"],
+  },
+  "costo-real-tarjeta-credito-colombia": {
+    sectionTitle: "Guías para usar tarjetas de crédito sin caer en intereses de usura",
+    sectionSubtitle:
+      "Domina fechas de corte, compras a 1 cuota, avances en efectivo y compra de cartera.",
+    categoryLinks: [
+      {
+        label: "Deudas y créditos",
+        href: "/finanzas-personales/deudas-y-creditos",
+        description: "Tasa de usura SFC, libre inversión, avances y salida de deudas.",
+      },
+      {
+        label: "Historial crediticio",
+        href: "/tips-financieros/historial-crediticio",
+        description: "Manejo de cupo, fechas de corte y puntaje en Datacrédito.",
+      },
+    ],
+    keywords: ["tarjeta", "cuota", "avance", "usura", "credito", "deuda", "cartera", "interes"],
   },
 };
 

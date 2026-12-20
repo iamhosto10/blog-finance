@@ -87,6 +87,20 @@ export function resolveLeadMagnetForSource(source: string): {
     };
   }
 
+  if (normalized.includes("costo-real-tarjeta")) {
+    return {
+      leadMagnet: LEAD_MAGNETS["guia-costo-real-tarjeta-colombia"],
+      isCalculatorLead,
+    };
+  }
+
+  if (normalized.includes("fpv") || normalized.includes("afc")) {
+    return {
+      leadMagnet: LEAD_MAGNETS["guia-fpv-afc-vs-etf-colombia"],
+      isCalculatorLead,
+    };
+  }
+
   if (
     normalized.includes("deuda") ||
     normalized.includes("tarjeta") ||

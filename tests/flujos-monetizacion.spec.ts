@@ -763,4 +763,38 @@ test.describe("Flujos críticos de monetización y comparadores", () => {
       .click();
     await expect(page.getByTestId("cdt-ladder-fogafin-alert")).toBeVisible();
   });
+
+  test("Calculadora FPV vs. AFC vs. ETF y simulador de costo real de tarjeta de crédito", async ({
+    page,
+  }) => {
+    await page.goto(
+      "http://localhost:3000/calculadoras/fpv-vs-afc-vs-etf-colombia",
+    );
+    await expect(
+      page.locator("#simulador-fpv-afc-etf-titulo"),
+    ).toBeVisible();
+    await expect(page.getByTestId("fpv-verdict")).toBeVisible();
+    await expect(page.getByTestId("fpv-tax-saving")).toBeVisible();
+
+    await page
+      .getByRole("button", { name: /Integral \$25M · Tope 1\.340 UVT/i })
+      .click();
+    await expect(page.getByTestId("fpv-verdict")).toContainText(/ETF Directo/i);
+
+    await page.goto(
+      "http://localhost:3000/calculadoras/costo-real-tarjeta-credito-colombia",
+    );
+    await expect(
+      page.locator("#simulador-costo-real-tarjeta-titulo"),
+    ).toBeVisible();
+    await expect(page.getByTestId("card-cost-verdict")).toBeVisible();
+    await expect(page.getByTestId("card-cost-advance-alert")).toBeVisible();
+
+    await page
+      .getByRole("button", { name: /Avance \$2\.000\.000 a 12 cuotas/i })
+      .click();
+    await expect(page.getByTestId("card-cost-advance-alert")).toContainText(
+      /intereses desde el día 1/i,
+    );
+  });
 });

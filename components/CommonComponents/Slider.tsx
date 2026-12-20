@@ -128,6 +128,18 @@ const items = [
     icon: "/icons/cdt.svg",
     href: "calculadoras/cdt-escalera-colombia",
   },
+  {
+    title: "FPV vs. AFC vs. ETF Directo",
+    subtitle: "🧾 Tope 1.340 UVT vs. comisiones",
+    icon: "/icons/cdt.svg",
+    href: "calculadoras/fpv-vs-afc-vs-etf-colombia",
+  },
+  {
+    title: "Costo Real Tarjeta y Avances",
+    subtitle: "💳 Cuotas, usura SFC vs. libre inversión",
+    icon: "/icons/credito.svg",
+    href: "calculadoras/costo-real-tarjeta-credito-colombia",
+  },
 ];
 
 // Carrusel infinito animado solo con CSS (.animate-marquee): antes se hacía

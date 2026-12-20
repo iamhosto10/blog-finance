@@ -61,6 +61,8 @@ const structure = {
     "inversion-etfs-colombia",
     "compra-de-cartera-colombia",
     "cdt-escalera-colombia",
+    "fpv-vs-afc-vs-etf-colombia",
+    "costo-real-tarjeta-credito-colombia",
   ],
 };
 

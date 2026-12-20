@@ -141,7 +141,19 @@ describe("Lead Magnets y /api/files/[slug]", () => {
     expect(csvCdtEscalera.startsWith("\uFEFF")).toBe(true);
     expect(csvCdtEscalera).toContain("ESCALERA DE CDTs");
 
-    expect(FREE_LEAD_MAGNET_OPTIONS).toHaveLength(14);
+    const fpvAfc = getLeadMagnetBySlug("guia-fpv-afc-vs-etf-colombia");
+    expect(fpvAfc).toBeDefined();
+    const csvFpvAfc = fpvAfc!.buildContent();
+    expect(csvFpvAfc.startsWith("\uFEFF")).toBe(true);
+    expect(csvFpvAfc).toContain("FPV VS. CUENTA AFC VS. ETF");
+
+    const costoTarjeta = getLeadMagnetBySlug("guia-costo-real-tarjeta-colombia");
+    expect(costoTarjeta).toBeDefined();
+    const csvCostoTarjeta = costoTarjeta!.buildContent();
+    expect(csvCostoTarjeta.startsWith("\uFEFF")).toBe(true);
+    expect(csvCostoTarjeta).toContain("USURA SFC");
+
+    expect(FREE_LEAD_MAGNET_OPTIONS).toHaveLength(16);
 
     expect(getLeadMagnetBySlug("slug-que-no-existe")).toBeUndefined();
   });
@@ -170,6 +182,8 @@ describe("Lead Magnets y /api/files/[slug]", () => {
       "inversion-etfs",
       "compra-cartera",
       "cdt-escalera",
+      "fpv-afc-etf",
+      "costo-real-tarjeta",
     ]);
 
     for (const id of ids) {
@@ -396,6 +410,8 @@ describe("Copy dinámico de tasas (profitabilityCopy) y validación de URLs de a
       "inversion-etfs-colombia",
       "compra-de-cartera-colombia",
       "cdt-escalera-colombia",
+      "fpv-vs-afc-vs-etf-colombia",
+      "costo-real-tarjeta-credito-colombia",
     ];
 
     for (const key of keys) {
