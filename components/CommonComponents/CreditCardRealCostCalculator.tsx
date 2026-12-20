@@ -475,6 +475,7 @@ export default function CreditCardRealCostCalculator({
             </div>
 
             <div
+              data-testid="card-cost-advance-alert"
               className={`rounded-2xl border p-4 md:p-5 flex items-start gap-3 ${
                 result.nearOrAboveUsury
                   ? "border-rose-300 bg-rose-50"
@@ -487,10 +488,7 @@ export default function CreditCardRealCostCalculator({
                 <AlertTriangle className="size-6 text-amber-700 shrink-0 mt-0.5" />
               )}
               <div className="space-y-1">
-                <p
-                  data-testid="card-cost-advance-alert"
-                  className="font-agrandir font-bold text-sm md:text-base text-secondary"
-                >
+                <p className="font-agrandir font-bold text-sm md:text-base text-secondary">
                   Avance en efectivo: +{formatCOP(result.advanceExtraOverInstallmentsCop)}{" "}
                   extra frente a compra diferida
                 </p>
