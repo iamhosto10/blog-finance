@@ -118,6 +118,30 @@ describe("Correos automáticos de bienvenida y confirmación (Resend)", () => {
     const presupuestoCalc = resolveLeadMagnetForSource("calc_presupuesto-50-30-20_lead_magnet");
     expect(presupuestoCalc.isCalculatorLead).toBe(true);
     expect(presupuestoCalc.leadMagnet.slug).toBe("guia-presupuesto-50-30-20-colombia");
+
+    const vehiculo = resolveLeadMagnetForSource("calc_compra-vehiculo_lead_magnet");
+    expect(vehiculo.isCalculatorLead).toBe(true);
+    expect(vehiculo.leadMagnet.slug).toBe("guia-compra-vehiculo-colombia");
+
+    const etfs = resolveLeadMagnetForSource("calc_inversion-etfs_lead_magnet");
+    expect(etfs.isCalculatorLead).toBe(true);
+    expect(etfs.leadMagnet.slug).toBe("guia-inversion-etfs-colombia");
+
+    const cartera = resolveLeadMagnetForSource("calc_compra-cartera_lead_magnet");
+    expect(cartera.isCalculatorLead).toBe(true);
+    expect(cartera.leadMagnet.slug).toBe("guia-compra-cartera-colombia");
+
+    const cdtEscalera = resolveLeadMagnetForSource("calc_cdt-escalera_lead_magnet");
+    expect(cdtEscalera.isCalculatorLead).toBe(true);
+    expect(cdtEscalera.leadMagnet.slug).toBe("guia-cdt-escalera-colombia");
+
+    const fpvAfc = resolveLeadMagnetForSource("calc_fpv-afc-etf_lead_magnet");
+    expect(fpvAfc.isCalculatorLead).toBe(true);
+    expect(fpvAfc.leadMagnet.slug).toBe("guia-fpv-afc-vs-etf-colombia");
+
+    const costoTarjeta = resolveLeadMagnetForSource("calc_costo-real-tarjeta_lead_magnet");
+    expect(costoTarjeta.isCalculatorLead).toBe(true);
+    expect(costoTarjeta.leadMagnet.slug).toBe("guia-costo-real-tarjeta-colombia");
   });
 
   it("escapa HTML en las plantillas de confirmación de /recursos y /anunciate", () => {

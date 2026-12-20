@@ -138,13 +138,22 @@ export default function CardInstallmentCostSimulator({
           </p>
         </div>
 
-        <Link
-          href="/calculadoras/calculadora-de-credito#simulador-compra-cartera"
-          className="inline-flex items-center gap-1.5 text-xs md:text-sm font-agrandir font-bold text-secondary underline decoration-primary decoration-2 underline-offset-4 hover:text-secondary/80 shrink-0"
-        >
-          ¿Ya tienes saldo? Simular compra de cartera
-          <ArrowRight className="size-4" />
-        </Link>
+        <div className="flex flex-wrap gap-3 shrink-0">
+          <Link
+            href="/calculadoras/costo-real-tarjeta-credito-colombia"
+            className="inline-flex items-center gap-1.5 text-xs md:text-sm font-agrandir font-bold text-secondary underline decoration-primary decoration-2 underline-offset-4 hover:text-secondary/80"
+          >
+            Comparar avances vs. libre inversión
+            <ArrowRight className="size-4" />
+          </Link>
+          <Link
+            href="/calculadoras/calculadora-de-credito#simulador-compra-cartera"
+            className="inline-flex items-center gap-1.5 text-xs md:text-sm font-agrandir font-bold text-secondary underline decoration-primary decoration-2 underline-offset-4 hover:text-secondary/80"
+          >
+            ¿Ya tienes saldo? Simular compra de cartera
+            <ArrowRight className="size-4" />
+          </Link>
+        </div>
       </div>
 
       {/* Presets de compra */}

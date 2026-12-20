@@ -57,6 +57,12 @@ const structure = {
     "pension-colpensiones-vs-rais",
     "gastos-notariales-y-escrituracion",
     "presupuesto-50-30-20-colombia",
+    "compra-vehiculo-colombia",
+    "inversion-etfs-colombia",
+    "compra-de-cartera-colombia",
+    "cdt-escalera-colombia",
+    "fpv-vs-afc-vs-etf-colombia",
+    "costo-real-tarjeta-credito-colombia",
   ],
 };
 

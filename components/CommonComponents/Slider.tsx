@@ -104,6 +104,42 @@ const items = [
     icon: "/icons/calculadora.svg",
     href: "calculadoras/presupuesto-50-30-20-colombia",
   },
+  {
+    title: "Compra de Vehículo Colombia",
+    subtitle: "🚗 Crédito vs. contado, SOAT y seguro",
+    icon: "/icons/calculadora.svg",
+    href: "calculadoras/compra-vehiculo-colombia",
+  },
+  {
+    title: "Inversión ETFs y S&P 500 (TRM)",
+    subtitle: "🌎 MGC Colombia vs. bróker en USD",
+    icon: "/icons/cdt.svg",
+    href: "calculadoras/inversion-etfs-colombia",
+  },
+  {
+    title: "Compra de Cartera Colombia",
+    subtitle: "💳 Unifica deudas, seguros y Avalancha",
+    icon: "/icons/credito.svg",
+    href: "calculadoras/compra-de-cartera-colombia",
+  },
+  {
+    title: "CDT Escalera (90/180/360d)",
+    subtitle: "🪜 Liquidez trimestral + cajita EA",
+    icon: "/icons/cdt.svg",
+    href: "calculadoras/cdt-escalera-colombia",
+  },
+  {
+    title: "FPV vs. AFC vs. ETF Directo",
+    subtitle: "🧾 Tope 1.340 UVT vs. comisiones",
+    icon: "/icons/cdt.svg",
+    href: "calculadoras/fpv-vs-afc-vs-etf-colombia",
+  },
+  {
+    title: "Costo Real Tarjeta y Avances",
+    subtitle: "💳 Cuotas, usura SFC vs. libre inversión",
+    icon: "/icons/credito.svg",
+    href: "calculadoras/costo-real-tarjeta-credito-colombia",
+  },
 ];
 
 // Carrusel infinito animado solo con CSS (.animate-marquee): antes se hacía

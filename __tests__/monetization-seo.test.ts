@@ -115,7 +115,45 @@ describe("Lead Magnets y /api/files/[slug]", () => {
     expect(csvPension).toContain("COLPENSIONES VS. RAIS");
     expect(csvPension).toContain("2,3 SMMLV");
 
-    expect(FREE_LEAD_MAGNET_OPTIONS).toHaveLength(10);
+    const vehiculo = getLeadMagnetBySlug("guia-compra-vehiculo-colombia");
+    expect(vehiculo).toBeDefined();
+    const csvVehiculo = vehiculo!.buildContent();
+    expect(csvVehiculo.startsWith("\uFEFF")).toBe(true);
+    expect(csvVehiculo).toContain("VEHÍCULO EN COLOMBIA");
+    expect(csvVehiculo).toContain("SOAT");
+
+    const etfs = getLeadMagnetBySlug("guia-inversion-etfs-colombia");
+    expect(etfs).toBeDefined();
+    const csvEtfs = etfs!.buildContent();
+    expect(csvEtfs.startsWith("\uFEFF")).toBe(true);
+    expect(csvEtfs).toContain("ETFS Y ACCIONES");
+    expect(csvEtfs).toContain("Art. 36-1 ET");
+
+    const cartera = getLeadMagnetBySlug("guia-compra-cartera-colombia");
+    expect(cartera).toBeDefined();
+    const csvCartera = cartera!.buildContent();
+    expect(csvCartera.startsWith("\uFEFF")).toBe(true);
+    expect(csvCartera).toContain("COMPRA DE CARTERA");
+
+    const cdtEscalera = getLeadMagnetBySlug("guia-cdt-escalera-colombia");
+    expect(cdtEscalera).toBeDefined();
+    const csvCdtEscalera = cdtEscalera!.buildContent();
+    expect(csvCdtEscalera.startsWith("\uFEFF")).toBe(true);
+    expect(csvCdtEscalera).toContain("ESCALERA DE CDTs");
+
+    const fpvAfc = getLeadMagnetBySlug("guia-fpv-afc-vs-etf-colombia");
+    expect(fpvAfc).toBeDefined();
+    const csvFpvAfc = fpvAfc!.buildContent();
+    expect(csvFpvAfc.startsWith("\uFEFF")).toBe(true);
+    expect(csvFpvAfc).toContain("FPV VS. CUENTA AFC VS. ETF");
+
+    const costoTarjeta = getLeadMagnetBySlug("guia-costo-real-tarjeta-colombia");
+    expect(costoTarjeta).toBeDefined();
+    const csvCostoTarjeta = costoTarjeta!.buildContent();
+    expect(csvCostoTarjeta.startsWith("\uFEFF")).toBe(true);
+    expect(csvCostoTarjeta).toContain("USURA SFC");
+
+    expect(FREE_LEAD_MAGNET_OPTIONS).toHaveLength(16);
 
     expect(getLeadMagnetBySlug("slug-que-no-existe")).toBeUndefined();
   });
@@ -140,6 +178,12 @@ describe("Lead Magnets y /api/files/[slug]", () => {
       "pension-comparador",
       "gastos-notariales",
       "presupuesto-50-30-20",
+      "compra-vehiculo",
+      "inversion-etfs",
+      "compra-cartera",
+      "cdt-escalera",
+      "fpv-afc-etf",
+      "costo-real-tarjeta",
     ]);
 
     for (const id of ids) {
@@ -362,6 +406,12 @@ describe("Copy dinámico de tasas (profitabilityCopy) y validación de URLs de a
       "pension-colpensiones-vs-rais",
       "gastos-notariales-y-escrituracion",
       "presupuesto-50-30-20-colombia",
+      "compra-vehiculo-colombia",
+      "inversion-etfs-colombia",
+      "compra-de-cartera-colombia",
+      "cdt-escalera-colombia",
+      "fpv-vs-afc-vs-etf-colombia",
+      "costo-real-tarjeta-credito-colombia",
     ];
 
     for (const key of keys) {

@@ -688,4 +688,113 @@ test.describe("Flujos críticos de monetización y comparadores", () => {
       .click();
     await expect(page.getByTestId("budget-gmf-alert")).toBeVisible();
   });
+
+  test("Simulador de compra de vehículo e inversión en ETFs desde Colombia", async ({
+    page,
+  }) => {
+    await page.goto(
+      "http://localhost:3000/calculadoras/compra-vehiculo-colombia",
+    );
+    await expect(page.locator("#simulador-vehiculo-titulo")).toBeVisible();
+    await expect(page.getByTestId("vehicle-verdict")).toBeVisible();
+    await expect(page.getByTestId("vehicle-monthly-outflow")).toBeVisible();
+    await expect(
+      page.getByTestId("vehicle-opportunity-portfolio"),
+    ).toBeVisible();
+
+    await page
+      .getByRole("button", { name: /Tasa promo concesionario \(6,5% EA\)/i })
+      .click();
+    await expect(page.getByTestId("vehicle-verdict")).toContainText(
+      /tasa promocional/i,
+    );
+
+    await page.goto(
+      "http://localhost:3000/calculadoras/inversion-etfs-colombia",
+    );
+    await expect(page.locator("#simulador-etfs-titulo")).toBeVisible();
+    await expect(page.getByTestId("etf-verdict")).toBeVisible();
+    await expect(page.getByTestId("etf-local-mgc-net")).toBeVisible();
+    await expect(page.getByTestId("etf-foreign-net")).toBeVisible();
+    await expect(page.getByTestId("etf-savings-net")).toBeVisible();
+
+    await page
+      .getByRole("button", { name: /Horizonte corto \(3 años/i })
+      .click();
+    await expect(page.getByTestId("etf-verdict")).toBeVisible();
+  });
+
+  test("Simulador de compra de cartera y calculadora de CDT Escalera", async ({
+    page,
+  }) => {
+    await page.goto(
+      "http://localhost:3000/calculadoras/compra-de-cartera-colombia",
+    );
+    await expect(
+      page.locator("#simulador-compra-cartera-titulo"),
+    ).toBeVisible();
+    await expect(page.getByTestId("consolidation-verdict")).toBeVisible();
+    await expect(
+      page.getByTestId("consolidation-current-outflow"),
+    ).toBeVisible();
+    await expect(page.getByTestId("consolidation-net-savings")).toBeVisible();
+
+    await page
+      .getByRole("button", { name: /Alerta: alargar plazo a 60 meses/i })
+      .click();
+    await expect(page.getByTestId("consolidation-verdict")).toContainText(
+      /alargar el plazo/i,
+    );
+
+    await page.goto(
+      "http://localhost:3000/calculadoras/cdt-escalera-colombia",
+    );
+    await expect(
+      page.locator("#simulador-cdt-escalera-titulo"),
+    ).toBeVisible();
+    await expect(page.getByTestId("cdt-ladder-verdict")).toBeVisible();
+    await expect(page.getByTestId("cdt-ladder-net-gain")).toBeVisible();
+    await expect(
+      page.getByTestId("cdt-ladder-month3-liquidity"),
+    ).toBeVisible();
+
+    await page
+      .getByRole("button", { name: /Capital > \$50M/i })
+      .click();
+    await expect(page.getByTestId("cdt-ladder-fogafin-alert")).toBeVisible();
+  });
+
+  test("Calculadora FPV vs. AFC vs. ETF y simulador de costo real de tarjeta de crédito", async ({
+    page,
+  }) => {
+    await page.goto(
+      "http://localhost:3000/calculadoras/fpv-vs-afc-vs-etf-colombia",
+    );
+    await expect(
+      page.locator("#simulador-fpv-afc-etf-titulo"),
+    ).toBeVisible();
+    await expect(page.getByTestId("fpv-verdict")).toBeVisible();
+    await expect(page.getByTestId("fpv-tax-saving")).toBeVisible();
+
+    await page
+      .getByRole("button", { name: /Integral \$25M · Tope 1\.340 UVT/i })
+      .click();
+    await expect(page.getByTestId("fpv-verdict")).toContainText(/ETF Directo/i);
+
+    await page.goto(
+      "http://localhost:3000/calculadoras/costo-real-tarjeta-credito-colombia",
+    );
+    await expect(
+      page.locator("#simulador-costo-real-tarjeta-titulo"),
+    ).toBeVisible();
+    await expect(page.getByTestId("card-cost-verdict")).toBeVisible();
+    await expect(page.getByTestId("card-cost-advance-alert")).toBeVisible();
+
+    await page
+      .getByRole("button", { name: /Avance \$2\.000\.000 a 12 cuotas/i })
+      .click();
+    await expect(page.getByTestId("card-cost-advance-alert")).toContainText(
+      /intereses desde el día 1/i,
+    );
+  });
 });
