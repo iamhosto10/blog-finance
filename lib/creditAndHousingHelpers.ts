@@ -388,7 +388,7 @@ export const EXTRA_PAYMENT_PRESETS: ExtraCapitalPreset[] = [
   },
 ];
 
-function computeMonthlyPayment(
+export function computeMonthlyPayment(
   principal: number,
   monthlyRate: number,
   months: number,

@@ -29,7 +29,11 @@ export type CalculatorCtaId =
   | "compra-cartera"
   | "cdt-escalera"
   | "fpv-afc-etf"
-  | "costo-real-tarjeta";
+  | "costo-real-tarjeta"
+  | "abonos-extra-hipoteca"
+  | "ganancia-ocasional"
+  | "libertad-financiera"
+  | "inversion-inmueble";
 
 export interface CalculatorCtaConfig {
   id: CalculatorCtaId;
@@ -445,6 +449,79 @@ export const LEAD_MAGNETS: Record<string, BuiltInLeadMagnet> = {
         ["Simula tu compra o avance en https://monopolombiano.com/calculadoras/costo-real-tarjeta-credito-colombia", "", "", "", ""],
       ]),
   },
+  "guia-abonos-extra-hipoteca-colombia": {
+    slug: "guia-abonos-extra-hipoteca-colombia",
+    title: "Planificador Gratis: Abonos Extra a Hipoteca y Leasing (Pesos y UVR)",
+    filename: "monopolombiano-abonos-extra-hipoteca-colombia.csv",
+    contentType: "text/csv; charset=utf-8",
+    buildContent: () =>
+      toCsv([
+        ["MONOPOLOMBIANO.COM — PLANIFICADOR DE ABONOS EXTRA A HIPOTECA / LEASING (COLOMBIA)", "", "", "", ""],
+        ["Instrucciones: Registra tus abonos extraordinarios mensuales o con prima/cesantías y solicita por escrito al banco REDUCIR PLAZO.", "", "", "", ""],
+        ["", "", "", "", ""],
+        ["Estrategia", "Impacto en Intereses", "Impacto en Seguros (Vida/Incendio)", "Liquidez Mensual", "Recomendación Colombia"],
+        ["Sin abonos extra", "Pagas 100% de intereses del contrato", "Pagas seguros todo el plazo original", "Cuota base constante (Pesos) o indexada IPC (UVR)", "Solo si tasa subsidiada < rendimiento neto EA"],
+        ["Abono extra -> Reducir Plazo", "Ahorro máximo de intereses compuestos", "Ahorras seguros de cada mes eliminado", "Mantienes cuota base + extra cuando puedas", "Opción recomendada (Ley 546 sin penalidad)"],
+        ["Abono extra -> Reducir Cuota", "Ahorro menor que reducir plazo", "Sigues pagando seguros todo el plazo", "Baja tu cuota obligatoria mes a mes", "Útil si necesitas liberar flujo de caja"],
+        ["", "", "", "", ""],
+        ["Simula tu crédito en Pesos o UVR en https://monopolombiano.com/calculadoras/abonos-extra-hipoteca-colombia o revisa el Kit Vivienda PRO en https://monopolombiano.com/recursos", "", "", "", ""],
+      ]),
+  },
+  "guia-ganancia-ocasional-colombia": {
+    slug: "guia-ganancia-ocasional-colombia",
+    title: "Guía Gratis: Ganancia Ocasional 15%, Retención 1% y Art. 311-1 ET",
+    filename: "monopolombiano-ganancia-ocasional-y-venta-inmuebles-colombia.csv",
+    contentType: "text/csv; charset=utf-8",
+    buildContent: () =>
+      toCsv([
+        ["MONOPOLOMBIANO.COM — CHECKLIST GANANCIA OCASIONAL Y VENTA DE ACTIVOS (COLOMBIA)", "", "", "", ""],
+        ["Instrucciones: Verifica tus soportes antes de firmar escritura en notaría o liquidar acciones/ETFs para evitar pagar renta ordinaria.", "", "", "", ""],
+        ["", "", "", "", ""],
+        ["Concepto / Norma ET", "Tarifa / Tope", "Requisito Clave", "Impacto en Flujo", "Verificación"],
+        ["Tenencia >= 2 años (Art. 300 ET)", "15% Ganancia Ocasional (Ley 2277)", "Contar 2 años completos entre compra y venta", "Evita tarifa ordinaria de hasta 39%", "Revisar fecha escritura/compra"],
+        ["Retención notarial (Art. 398 ET)", "1% sobre precio de venta", "Aplica a persona natural en venta de inmuebles", "Es anticipo descontable en Renta", "Guardar recibo notarial"],
+        ["Exención vivienda (Art. 311-1 ET)", "Hasta 5.000 UVT exentas", "Depositar en AFC / FPV o pagar hipoteca", "Reduce o elimina el impuesto del 15%", "Coordinar giro directo en notaría"],
+        ["Acciones BVC / MGC (Art. 36-1 ET)", "0% si <= 3% acciones", "Operar vía bolsa colombiana / MGC", "Exento de renta y ganancia ocasional", "Pedir certificado del bróker"],
+        ["", "", "", "", ""],
+        ["Simula tu venta neta en https://monopolombiano.com/calculadoras/ganancia-ocasional-e-inmuebles-colombia", "", "", "", ""],
+      ]),
+  },
+  "guia-libertad-financiera-colombia": {
+    slug: "guia-libertad-financiera-colombia",
+    title: "Planificador Gratis: Libertad Financiera (Regla del 4%) en Colombia",
+    filename: "monopolombiano-libertad-financiera-regla-4-por-ciento-colombia.csv",
+    contentType: "text/csv; charset=utf-8",
+    buildContent: () =>
+      toCsv([
+        ["MONOPOLOMBIANO.COM — PLANIFICADOR LIBERTAD FINANCIERA (REGLA DEL 4% + IPC + TRM)", "", "", "", ""],
+        ["Instrucciones: Calcula tu Número FIRE anual = (Gastos Mensuales Netos * 12) / SWR Efectiva y distribuye tus aportes entre ETFs y cuentas EA.", "", "", "", ""],
+        ["", "", "", "", ""],
+        ["Tasa de Retiro (SWR)", "Múltiplo de Gastos Anuales", "Perfil Recomendado", "Arrastre Tributario Típico", "Notas Colombia"],
+        ["3.5% Conservador", "28.6x", "Retiro temprano (>35 años)", "0% a 10%", "Mayor margen ante inflación IPC y caídas bursátiles"],
+        ["4.0% Regla Clásica", "25.0x", "Horizonte estándar (25-30 años)", "0% a 10%", "Combinar ETFs globales + colchón en cuenta EA"],
+        ["4.5% Flexible", "22.2x", "Con pensión parcial o ingresos extra", "5% a 15%", "Exige ajustar retiros en años negativos"],
+        ["", "", "", "", ""],
+        ["Simula tu fecha FIRE en https://monopolombiano.com/calculadoras/libertad-financiera-colombia", "", "", "", ""],
+      ]),
+  },
+  "guia-inversion-inmueble-arriendo-colombia": {
+    slug: "guia-inversion-inmueble-arriendo-colombia",
+    title: "Plantilla Gratis: Cap Rate, Arriendo Tradicional vs. Renta Corta (Airbnb)",
+    filename: "monopolombiano-inversion-inmueble-arriendo-vs-renta-corta-colombia.csv",
+    contentType: "text/csv; charset=utf-8",
+    buildContent: () =>
+      toCsv([
+        ["MONOPOLOMBIANO.COM — EVALUADOR INVERSION INMUEBLE (ARRIENDO VS. RENTA CORTA VS. CDT)", "", "", "", ""],
+        ["Instrucciones: Descuenta administración PH, predial, vacancia, mantenimiento e impuestos antes de comparar contra cuentas EA o CDT.", "", "", "", ""],
+        ["", "", "", "", ""],
+        ["Concepto", "Arriendo Tradicional", "Renta Corta (Airbnb/Booking)", "Cuenta EA / CDT", "Qué verificar"],
+        ["Ingresos brutos", "Canon mensual x (1 - vacancia)", "Tarifa noche x 30 x % ocupación", "Tasa EA garantizada", "Verificar reglamento PH (Ley 675) y RNT"],
+        ["Gastos operativos", "Admin PH + Predial + Mant.", "Admin + Predial + Servicios + Aseo + 18% plat.", "Retención 7% (EA) / 4% (CDT)", "Proyectar amoblamiento inicial extra"],
+        ["Indicador clave", "Cap Rate Neto y Cash-on-Cash", "Ocupación de equilibrio (%)", "Rentabilidad neta libre de gestión", "Comparar patrimonio total a 10 años"],
+        ["", "", "", "", ""],
+        ["Simula tu inmueble en https://monopolombiano.com/calculadoras/inversion-inmueble-arriendo-vs-renta-corta", "", "", "", ""],
+      ]),
+  },
 };
 
 export interface FreeLeadMagnetOption {
@@ -550,6 +627,30 @@ export const FREE_LEAD_MAGNET_OPTIONS: FreeLeadMagnetOption[] = [
     badge: "Cuotas y Avances",
     title: "Auditoría Costo Real de Tarjeta en Cuotas vs. Avance",
     summary: "Calcula TEA real todo incluido, usura SFC y ahorro frente a libre inversión.",
+  },
+  {
+    slug: "guia-abonos-extra-hipoteca-colombia",
+    badge: "Hipoteca + UVR",
+    title: "Planificador de Abonos Extra a Hipoteca y Leasing",
+    summary: "Compara reducir plazo vs. cuota con abonos mensuales o prima/cesantías en Pesos y UVR.",
+  },
+  {
+    slug: "guia-ganancia-ocasional-colombia",
+    badge: "Inmuebles + 15%",
+    title: "Checklist Ganancia Ocasional, Retención 1% y Art. 311-1 ET",
+    summary: "Estima impuestos en venta de vivienda o acciones, exención 5.000 UVT y liquidez neta.",
+  },
+  {
+    slug: "guia-libertad-financiera-colombia",
+    badge: "FIRE + Regla 4%",
+    title: "Planificador de Libertad Financiera (SWR + IPC + TRM)",
+    summary: "Calcula tu Número FIRE, años hasta el retiro y sensibilidad del 3,5% al 4,5%.",
+  },
+  {
+    slug: "guia-inversion-inmueble-arriendo-colombia",
+    badge: "Finca Raíz + Cap Rate",
+    title: "Evaluador Arriendo Tradicional vs. Renta Corta vs. CDT",
+    summary: "Mide Cap Rate neto, Cash-on-Cash y ocupación mínima antes de comprar para rentar.",
   },
 ];
 
@@ -829,6 +930,54 @@ export const CALCULATOR_CTA_CONFIG: Record<CalculatorCtaId, CalculatorCtaConfig>
     proProductId: "diagnostico-financiero-1a1",
     proHref: "/recursos#diagnostico-financiero-1a1",
     proLabel: "Diagnóstico 1-a-1 para ordenar deudas",
+  },
+  "abonos-extra-hipoteca": {
+    id: "abonos-extra-hipoteca",
+    leadMagnetSlug: "guia-abonos-extra-hipoteca-colombia",
+    badge: "Planificador vivienda gratis",
+    headline: "Programa tus abonos extra a capital y ahorra años de hipoteca",
+    description:
+      "Descarga gratis el planificador en Excel/Sheets (.CSV) para organizar tus abonos mensuales o de prima/cesantías solicitando reducción de plazo en Pesos o UVR.",
+    buttonLabel: "Descargar planificador de abonos (.CSV)",
+    proProductId: "kit-comprador-vivienda",
+    proHref: "/recursos#kit-comprador-vivienda",
+    proLabel: "Ver Kit PRO Comprador de Vivienda ($39.000 COP)",
+  },
+  "ganancia-ocasional": {
+    id: "ganancia-ocasional",
+    leadMagnetSlug: "guia-ganancia-ocasional-colombia",
+    badge: "Checklist DIAN gratis",
+    headline: "Prepara la venta de tu inmueble o acciones sin sorpresas en renta",
+    description:
+      "Descarga gratis el checklist en Excel/Sheets (.CSV) con retención notarial del 1%, regla de 2 años (15%), exención Art. 311-1 ET (5.000 UVT) y Art. 36-1 ET.",
+    buttonLabel: "Descargar checklist ganancia ocasional (.CSV)",
+    proProductId: "diagnostico-financiero-1a1",
+    proHref: "/recursos#diagnostico-financiero-1a1",
+    proLabel: "Diagnóstico 1-a-1 para tu venta ($110.000 COP)",
+  },
+  "libertad-financiera": {
+    id: "libertad-financiera",
+    leadMagnetSlug: "guia-libertad-financiera-colombia",
+    badge: "Planificador FIRE gratis",
+    headline: "Arma tu hoja de ruta hacia la Libertad Financiera en Colombia",
+    description:
+      "Descarga gratis la guía en Excel/Sheets (.CSV) con múltiplos de retiro seguro (3,5% / 4,0% / 4,5%), ajuste por IPC, arrastre tributario y TRM.",
+    buttonLabel: "Descargar planificador FIRE gratis (.CSV)",
+    proProductId: "diagnostico-financiero-1a1",
+    proHref: "/recursos#diagnostico-financiero-1a1",
+    proLabel: "Diagnóstico 1-a-1 para tu portafolio ($110.000 COP)",
+  },
+  "inversion-inmueble": {
+    id: "inversion-inmueble",
+    leadMagnetSlug: "guia-inversion-inmueble-arriendo-colombia",
+    badge: "Plantilla finca raíz gratis",
+    headline: "Evalúa Cap Rate neto y flujo de caja antes de comprar para arrendar",
+    description:
+      "Descarga gratis la matriz en Excel/Sheets (.CSV) para comparar arriendo tradicional, renta corta (Airbnb) y cuentas remuneradas EA / CDT.",
+    buttonLabel: "Descargar matriz de inmueble gratis (.CSV)",
+    proProductId: "kit-comprador-vivienda",
+    proHref: "/recursos#kit-comprador-vivienda",
+    proLabel: "Ver Kit PRO Comprador de Vivienda ($39.000 COP)",
   },
 };
 

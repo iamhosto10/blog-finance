@@ -140,6 +140,30 @@ const items = [
     icon: "/icons/credito.svg",
     href: "calculadoras/costo-real-tarjeta-credito-colombia",
   },
+  {
+    title: "Abonos Extra a Hipoteca",
+    subtitle: "🏡 Reduce años y seguros en Pesos/UVR",
+    icon: "/icons/cdt.svg",
+    href: "calculadoras/abonos-extra-hipoteca-colombia",
+  },
+  {
+    title: "Ganancia Ocasional Colombia",
+    subtitle: "🧾 Retención 1%, 15% y Art. 311-1 ET",
+    icon: "/icons/calculadora.svg",
+    href: "calculadoras/ganancia-ocasional-e-inmuebles-colombia",
+  },
+  {
+    title: "Libertad Financiera (FIRE 4%)",
+    subtitle: "🔥 Meta ajustada por IPC, SWR y TRM",
+    icon: "/icons/cdt.svg",
+    href: "calculadoras/libertad-financiera-colombia",
+  },
+  {
+    title: "Inmueble: Arriendo vs. Airbnb",
+    subtitle: "🏢 Cap Rate neto y Cash-on-Cash vs. EA",
+    icon: "/icons/cdt.svg",
+    href: "calculadoras/inversion-inmueble-arriendo-vs-renta-corta",
+  },
 ];
 
 // Carrusel infinito animado solo con CSS (.animate-marquee): antes se hacía

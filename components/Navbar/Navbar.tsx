@@ -176,6 +176,22 @@ const menuItems = [
         label: "Costo real tarjeta y avances",
         href: "/calculadoras/costo-real-tarjeta-credito-colombia",
       },
+      {
+        label: "Abonos extra a hipoteca / UVR",
+        href: "/calculadoras/abonos-extra-hipoteca-colombia",
+      },
+      {
+        label: "Ganancia ocasional e inmuebles",
+        href: "/calculadoras/ganancia-ocasional-e-inmuebles-colombia",
+      },
+      {
+        label: "Libertad financiera (Regla 4%)",
+        href: "/calculadoras/libertad-financiera-colombia",
+      },
+      {
+        label: "Inversión inmueble (Arriendo vs. Airbnb)",
+        href: "/calculadoras/inversion-inmueble-arriendo-vs-renta-corta",
+      },
     ],
   },
   {

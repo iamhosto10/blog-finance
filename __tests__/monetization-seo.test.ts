@@ -153,7 +153,31 @@ describe("Lead Magnets y /api/files/[slug]", () => {
     expect(csvCostoTarjeta.startsWith("\uFEFF")).toBe(true);
     expect(csvCostoTarjeta).toContain("USURA SFC");
 
-    expect(FREE_LEAD_MAGNET_OPTIONS).toHaveLength(16);
+    const abonosHipoteca = getLeadMagnetBySlug("guia-abonos-extra-hipoteca-colombia");
+    expect(abonosHipoteca).toBeDefined();
+    const csvAbonos = abonosHipoteca!.buildContent();
+    expect(csvAbonos.startsWith("\uFEFF")).toBe(true);
+    expect(csvAbonos).toContain("HIPOTECA");
+
+    const gananciaOcasional = getLeadMagnetBySlug("guia-ganancia-ocasional-colombia");
+    expect(gananciaOcasional).toBeDefined();
+    const csvGanancia = gananciaOcasional!.buildContent();
+    expect(csvGanancia.startsWith("\uFEFF")).toBe(true);
+    expect(csvGanancia).toContain("GANANCIA OCASIONAL");
+
+    const libertadFinanciera = getLeadMagnetBySlug("guia-libertad-financiera-colombia");
+    expect(libertadFinanciera).toBeDefined();
+    const csvLibertad = libertadFinanciera!.buildContent();
+    expect(csvLibertad.startsWith("\uFEFF")).toBe(true);
+    expect(csvLibertad).toContain("LIBERTAD FINANCIERA");
+
+    const inversionInmueble = getLeadMagnetBySlug("guia-inversion-inmueble-arriendo-colombia");
+    expect(inversionInmueble).toBeDefined();
+    const csvInmueble = inversionInmueble!.buildContent();
+    expect(csvInmueble.startsWith("\uFEFF")).toBe(true);
+    expect(csvInmueble).toContain("INVERSION INMUEBLE");
+
+    expect(FREE_LEAD_MAGNET_OPTIONS).toHaveLength(20);
 
     expect(getLeadMagnetBySlug("slug-que-no-existe")).toBeUndefined();
   });
@@ -184,6 +208,10 @@ describe("Lead Magnets y /api/files/[slug]", () => {
       "cdt-escalera",
       "fpv-afc-etf",
       "costo-real-tarjeta",
+      "abonos-extra-hipoteca",
+      "ganancia-ocasional",
+      "libertad-financiera",
+      "inversion-inmueble",
     ]);
 
     for (const id of ids) {
@@ -412,6 +440,10 @@ describe("Copy dinámico de tasas (profitabilityCopy) y validación de URLs de a
       "cdt-escalera-colombia",
       "fpv-vs-afc-vs-etf-colombia",
       "costo-real-tarjeta-credito-colombia",
+      "abonos-extra-hipoteca-colombia",
+      "ganancia-ocasional-e-inmuebles-colombia",
+      "libertad-financiera-colombia",
+      "inversion-inmueble-arriendo-vs-renta-corta",
     ];
 
     for (const key of keys) {

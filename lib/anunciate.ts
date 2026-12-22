@@ -86,9 +86,9 @@ export const BUDGET_RANGES = [
 
 export const AUDIENCE_HIGHLIGHTS = [
   {
-    value: "30",
+    value: "34",
     label: "Calculadoras activas",
-    detail: "Rentabilidad bancaria, CDT escalera (90/180/360d), 4x1000, presupuesto 50/30/20, crédito, compra de cartera, costo real de tarjeta/avances, vehículo, ahorro, inversión, ETFs (TRM), FPV vs. AFC vs. ETF (Ley 2277), prima/cesantías, liquidación laboral, pensión Colpensiones vs. RAIS, retención salarial, tarifa freelance PILA, topes DIAN de renta y gastos notariales/vivienda VIS/Leasing.",
+    detail: "Rentabilidad bancaria, CDT escalera (90/180/360d), 4x1000, presupuesto 50/30/20, crédito, compra de cartera, costo real de tarjeta/avances, vehículo, ahorro, inversión, ETFs (TRM), libertad financiera (Regla del 4% + IPC), FPV vs. AFC vs. ETF (Ley 2277), prima/cesantías, liquidación laboral, pensión Colpensiones vs. RAIS, retención salarial, tarifa freelance PILA, topes DIAN de renta, ganancia ocasional en venta de inmuebles/acciones, abonos extra a hipoteca (Pesos y UVR), inversión en inmueble para arriendo vs. renta corta y gastos notariales/vivienda VIS/Leasing.",
   },
   {
     value: "20+",

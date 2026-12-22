@@ -63,6 +63,10 @@ const structure = {
     "cdt-escalera-colombia",
     "fpv-vs-afc-vs-etf-colombia",
     "costo-real-tarjeta-credito-colombia",
+    "abonos-extra-hipoteca-colombia",
+    "ganancia-ocasional-e-inmuebles-colombia",
+    "libertad-financiera-colombia",
+    "inversion-inmueble-arriendo-vs-renta-corta",
   ],
 };
 
