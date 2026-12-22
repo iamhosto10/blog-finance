@@ -60,6 +60,42 @@ export function resolveLeadMagnetForSource(source: string): {
     };
   }
 
+  if (normalized.includes("abonos-extra") || normalized.includes("hipoteca")) {
+    return {
+      leadMagnet: LEAD_MAGNETS["guia-abonos-extra-hipoteca-colombia"],
+      isCalculatorLead,
+    };
+  }
+
+  if (normalized.includes("ganancia-ocasional")) {
+    return {
+      leadMagnet: LEAD_MAGNETS["guia-ganancia-ocasional-colombia"],
+      isCalculatorLead,
+    };
+  }
+
+  if (
+    normalized.includes("libertad-financiera") ||
+    normalized.includes("regla-4") ||
+    normalized.includes("fire")
+  ) {
+    return {
+      leadMagnet: LEAD_MAGNETS["guia-libertad-financiera-colombia"],
+      isCalculatorLead,
+    };
+  }
+
+  if (
+    normalized.includes("inversion-inmueble") ||
+    normalized.includes("renta-corta") ||
+    normalized.includes("airbnb")
+  ) {
+    return {
+      leadMagnet: LEAD_MAGNETS["guia-inversion-inmueble-arriendo-colombia"],
+      isCalculatorLead,
+    };
+  }
+
   if (
     normalized.includes("vivienda") ||
     normalized.includes("leasing") ||

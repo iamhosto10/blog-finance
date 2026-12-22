@@ -142,6 +142,22 @@ describe("Correos automáticos de bienvenida y confirmación (Resend)", () => {
     const costoTarjeta = resolveLeadMagnetForSource("calc_costo-real-tarjeta_lead_magnet");
     expect(costoTarjeta.isCalculatorLead).toBe(true);
     expect(costoTarjeta.leadMagnet.slug).toBe("guia-costo-real-tarjeta-colombia");
+
+    const abonosHipoteca = resolveLeadMagnetForSource("calc_abonos-extra-hipoteca_lead_magnet");
+    expect(abonosHipoteca.isCalculatorLead).toBe(true);
+    expect(abonosHipoteca.leadMagnet.slug).toBe("guia-abonos-extra-hipoteca-colombia");
+
+    const gananciaOcasional = resolveLeadMagnetForSource("calc_ganancia-ocasional_lead_magnet");
+    expect(gananciaOcasional.isCalculatorLead).toBe(true);
+    expect(gananciaOcasional.leadMagnet.slug).toBe("guia-ganancia-ocasional-colombia");
+
+    const libertadFinanciera = resolveLeadMagnetForSource("calc_libertad-financiera_lead_magnet");
+    expect(libertadFinanciera.isCalculatorLead).toBe(true);
+    expect(libertadFinanciera.leadMagnet.slug).toBe("guia-libertad-financiera-colombia");
+
+    const inversionInmueble = resolveLeadMagnetForSource("calc_inversion-inmueble_lead_magnet");
+    expect(inversionInmueble.isCalculatorLead).toBe(true);
+    expect(inversionInmueble.leadMagnet.slug).toBe("guia-inversion-inmueble-arriendo-colombia");
   });
 
   it("escapa HTML en las plantillas de confirmación de /recursos y /anunciate", () => {

@@ -243,6 +243,38 @@ const subcategories = [
     icon: "/assets/calculadoras/comparadorDeTarjetas.png",
     buttonText: "Simular",
   },
+  {
+    label: "Abonos Extra a Hipoteca / Leasing",
+    href: "/calculadoras/abonos-extra-hipoteca-colombia",
+    description:
+      "Simula reducir plazo vs. reducir cuota en créditos de vivienda en Pesos y UVR con abonos mensuales o prima/cesantías frente a una cuenta EA.",
+    icon: "/assets/calculadoras/simuladorDeLeasingYVivienda.png",
+    buttonText: "Simular",
+  },
+  {
+    label: "Ganancia Ocasional e Inmuebles",
+    href: "/calculadoras/ganancia-ocasional-e-inmuebles-colombia",
+    description:
+      "Calcula retención notarial del 1%, tarifa del 15% de ganancia ocasional, exención Art. 311-1 ET (5.000 UVT) y Art. 36-1 ET en Colombia.",
+    icon: "/assets/calculadoras/calculadora4x1000.png",
+    buttonText: "Calcular",
+  },
+  {
+    label: "Libertad Financiera (Regla 4%)",
+    href: "/calculadoras/libertad-financiera-colombia",
+    description:
+      "Estima tu Número FIRE en COP y USD, retiro seguro (3,5%–4,5%) ajustado por IPC, impuestos y pensión parcial frente a cuentas EA.",
+    icon: "/assets/calculadoras/simuladorDeInversion.png",
+    buttonText: "Calcular",
+  },
+  {
+    label: "Inversión Inmueble: Arriendo vs. Renta Corta",
+    href: "/calculadoras/inversion-inmueble-arriendo-vs-renta-corta",
+    description:
+      "Calcula Cap Rate neto, Cash-on-Cash, ocupación de equilibrio en Airbnb/Booking y patrimonio a 10 años frente a cuenta EA y CDT.",
+    icon: "/assets/calculadoras/simuladorDeLeasingYVivienda.png",
+    buttonText: "Simular",
+  },
 ];
 
 async function fetchProfitabilitySafe(): Promise<Partial<ProfitabilityRatesMap> | null> {

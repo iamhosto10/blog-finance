@@ -105,6 +105,13 @@ export const FINANCIAL_GOALS: FinancialGoalDefinition[] = [
         isFeatured: true,
       },
       {
+        slug: "libertad-financiera-colombia",
+        label: "Libertad Financiera (Regla del 4%)",
+        href: "/calculadoras/libertad-financiera-colombia",
+        summary: "Calcula tu Número FIRE, retiro seguro (SWR) ajustado por IPC/TRM y años al retiro.",
+        isFeatured: true,
+      },
+      {
         slug: "calculadora-de-prima-y-cesantias",
         label: "Calculadora de Prima y Cesantías",
         href: "/calculadoras/calculadora-de-prima-y-cesantias",
@@ -303,6 +310,20 @@ export const FINANCIAL_GOALS: FinancialGoalDefinition[] = [
         summary: "Estima notaría, boleta fiscal, registro ORIP, avalúo y cuota inicial VIS/No VIS.",
         isFeatured: true,
       },
+      {
+        slug: "abonos-extra-hipoteca-colombia",
+        label: "Abonos Extra a Hipoteca / Leasing",
+        href: "/calculadoras/abonos-extra-hipoteca-colombia",
+        summary: "Compara reducir plazo vs. cuota en Pesos y UVR usando prima o abono mensual.",
+        isFeatured: true,
+      },
+      {
+        slug: "inversion-inmueble-arriendo-vs-renta-corta",
+        label: "Inversión Inmueble: Arriendo vs. Renta Corta",
+        href: "/calculadoras/inversion-inmueble-arriendo-vs-renta-corta",
+        summary: "Compara Cap Rate neto, Airbnb/Booking, hipoteca y patrimonio vs. cuenta EA y CDT.",
+        isFeatured: true,
+      },
     ],
     subcategories: [
       {
@@ -375,6 +396,13 @@ export const FINANCIAL_GOALS: FinancialGoalDefinition[] = [
         summary: "Valida los 5 topes DIAN (4.500 UVT patrimonio y 1.400 UVT ingresos, tarjeta y consignaciones).",
         isFeatured: true,
       },
+      {
+        slug: "ganancia-ocasional-e-inmuebles-colombia",
+        label: "Ganancia Ocasional y Venta de Inmuebles",
+        href: "/calculadoras/ganancia-ocasional-e-inmuebles-colombia",
+        summary: "Estima retención 1%, impuesto 15%, exención Art. 311-1 ET (5.000 UVT) y saldo neto.",
+        isFeatured: true,
+      },
     ],
     subcategories: [
       {
@@ -415,7 +443,7 @@ export const GUIAS_FAQS: FaqEntry[] = [
       "Si necesitas disponibilidad inmediata (fondo de emergencia), una cuenta remunerada suele ser mejor; si no tocarás el dinero por 6 a 12 meses, compara ambos netos tras retención en la fuente (7% en cuentas vs. 4% en CDT) en nuestro comparador CDT vs. Cuenta.",
   },
   {
-    title: "¿Las 30 calculadoras y las guías del hub son gratuitas?",
+    title: "¿Las 34 calculadoras y las guías del hub son gratuitas?",
     description:
       "Sí. Todas las calculadoras, comparadores y artículos educativos de Monopolombiano son 100% gratuitos. Adicionalmente, en /recursos ofrecemos plantillas PRO en Excel/Google Sheets y diagnóstico financiero 1-a-1 opcional.",
   },

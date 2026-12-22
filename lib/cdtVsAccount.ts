@@ -6,6 +6,7 @@ import {
 } from "./profitabilityRanking";
 
 export const CDT_RETENTION_RATE = 0.04;
+export const SAVINGS_RETENTION_RATE = 0.07;
 export const GMF_4X1000_RATE = 0.004;
 
 export interface CdtVsAccountInput {

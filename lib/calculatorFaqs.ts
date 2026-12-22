@@ -22,7 +22,11 @@ export type NonBankCalculatorFaqKey =
   | "compra-de-cartera-colombia"
   | "cdt-escalera-colombia"
   | "fpv-vs-afc-vs-etf-colombia"
-  | "costo-real-tarjeta-credito-colombia";
+  | "costo-real-tarjeta-credito-colombia"
+  | "abonos-extra-hipoteca-colombia"
+  | "ganancia-ocasional-e-inmuebles-colombia"
+  | "libertad-financiera-colombia"
+  | "inversion-inmueble-arriendo-vs-renta-corta";
 
 export const CALCULATOR_FAQS: Record<NonBankCalculatorFaqKey, FaqEntry[]> = {
   "calculadora-de-rentabilidad": [
@@ -477,6 +481,74 @@ export const CALCULATOR_FAQS: Record<NonBankCalculatorFaqKey, FaqEntry[]> = {
       title: "¿Qué hago si ya diferí compras a 18 o 36 cuotas con tasa cercana a usura?",
       description:
         "Evalúa trasladar el saldo con una compra de cartera o un crédito de libre inversión a menor tasa EA, o consolida tus deudas para cancelar las tarjetas con cuota de manejo alta.",
+    },
+  ],
+  "abonos-extra-hipoteca-colombia": [
+    {
+      title: "¿Es mejor reducir plazo o reducir cuota al abonar extra a la hipoteca?",
+      description:
+        "Reducir plazo casi siempre ahorra mucho más dinero: mantienes tu cuota actual pero recortas meses o años completos, eliminando intereses futuros y los seguros de vida e incendio de esas cuotas.",
+    },
+    {
+      title: "¿Los bancos en Colombia cobran multa por hacer abonos extraordinarios a vivienda?",
+      description:
+        "No. Bajo la Ley 546 de 1999 los créditos de vivienda en Colombia permiten prepagos parciales o totales en cualquier momento sin sanción económica; solo debes indicar por escrito si quieres reducir plazo o cuota.",
+    },
+    {
+      title: "¿Cuándo conviene invertir la prima o cesantías en cuenta EA en lugar de abonar a la hipoteca?",
+      description:
+        "Solo si tu crédito tiene tasa subsidiada (como FRECH o Mi Casa Ya) inferior al rendimiento neto después de retención del 7% de tu cuenta remunerada o CDT, o si aún no cuentas con tu fondo de emergencia líquido.",
+    },
+  ],
+  "ganancia-ocasional-e-inmuebles-colombia": [
+    {
+      title: "¿Cuál es la diferencia entre vender un inmueble antes o después de 2 años en Colombia?",
+      description:
+        "Si lo poseíste por 2 años o más, la utilidad paga tarifa de ganancia ocasional del 15% (Ley 2277). Si lo vendes antes de cumplir 2 años, tributa como renta líquida ordinaria con tu tarifa marginal (que puede subir hasta 39%).",
+    },
+    {
+      title: "¿La retención del 1% en la notaría es el impuesto definitivo?",
+      description:
+        "No. La retención notarial del 1% sobre el precio de venta (Art. 398 ET) es un anticipo del impuesto que descuentas en tu declaración de renta; si tu impuesto definitivo es menor, genera saldo a favor.",
+    },
+    {
+      title: "¿Cómo funciona la exención de 5.000 UVT del Art. 311-1 ET al vender vivienda?",
+      description:
+        "Las primeras 5.000 UVT de ganancia ocasional al vender tu casa o apartamento de habitación pueden quedar exentas si el dinero se deposita en Cuenta AFC o FPV para comprar vivienda o pagar tu crédito hipotecario vigente.",
+    },
+  ],
+  "libertad-financiera-colombia": [
+    {
+      title: "¿La regla del 4% funciona igual en Colombia con inflación más alta?",
+      description:
+        "La regla del 4% asume un portafolio diversificado (acciones globales + renta fija) cuyos retiros crecen cada año con el IPC. Como Colombia tiene mayor inflación local y volatilidad cambiaria frente al dólar, usar un SWR conservador (3,5% a 4,0%) y descontar el IPC te da un plan mucho más realista.",
+    },
+    {
+      title: "¿Debo contar mi futura pensión de Colpensiones o RAIS dentro de mi meta FIRE?",
+      description:
+        "Sí. Si proyectas recibir una mesada pensional a partir de los 57 o 62 años, puedes restarla de tus gastos mensuales objetivo para conocer exactamente la brecha mensual que tu portafolio de inversiones debe cubrir.",
+    },
+    {
+      title: "¿Es mejor invertir para Libertad Financiera en cuentas EA o en ETFs?",
+      description:
+        "Las cuentas remuneradas EA y CDTs son ideales para tu fondo de emergencia (6–12 meses de gastos), pero su retorno real neto tras retención del 7% e inflación suele ser bajo para retiros de 20–40 años. Combinar liquidez en EA con ETFs de bajo costo acelera la fecha FIRE.",
+    },
+  ],
+  "inversion-inmueble-arriendo-vs-renta-corta": [
+    {
+      title: "¿Cuál es un buen Cap Rate neto para un inmueble en arriendo en Colombia?",
+      description:
+        "Después de restar administración PH, impuesto predial, seguro, vacancia y mantenimiento, un Cap Rate neto operativo entre 5,5% y 7,5% anual en arriendo tradicional (antes de valorización) suele considerarse saludable en ciudades principales de Colombia.",
+    },
+    {
+      title: "¿Qué requisitos legales necesito para operar renta corta (Airbnb) en Colombia?",
+      description:
+        "Debes verificar que el reglamento de Propiedad Horizontal (Ley 675) autorice explícitamente la vivienda turística, inscribirte en el Registro Nacional de Turismo (RNT), llevar tarjeta de registro de alojamiento y declarar los ingresos netos en renta.",
+    },
+    {
+      title: "¿Cuándo conviene más dejar la cuota inicial en una Cuenta EA o CDT?",
+      description:
+        "Si compras con crédito a tasas superiores al 11,5% EA, el flujo mensual neto puede ser negativo durante varios años y exigir aportes mensuales adicionales. En horizontes menores a 5 años o con baja valorización esperada, una cuenta EA o CDT puede superar en patrimonio líquido al inmueble.",
     },
   ],
 };

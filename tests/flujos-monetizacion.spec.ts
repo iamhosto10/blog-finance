@@ -797,4 +797,79 @@ test.describe("Flujos críticos de monetización y comparadores", () => {
       /intereses desde el día 1/i,
     );
   });
+
+  test("Calculadora de abonos extra a hipoteca y ganancia ocasional en venta de inmuebles", async ({
+    page,
+  }) => {
+    await page.goto(
+      "http://localhost:3000/calculadoras/abonos-extra-hipoteca-colombia",
+    );
+    await expect(
+      page.locator("#simulador-abonos-extra-hipoteca-titulo"),
+    ).toBeVisible();
+    await expect(page.getByTestId("mortgage-extra-verdict")).toBeVisible();
+    await expect(
+      page.getByTestId("mortgage-reduce-term-savings"),
+    ).toBeVisible();
+
+    await page
+      .getByRole("button", { name: /Tasa subsidiada 6,5% EA/i })
+      .click();
+    await expect(page.getByTestId("mortgage-opportunity-card")).toContainText(
+      /invertir en cuenta EA/i,
+    );
+
+    await page.goto(
+      "http://localhost:3000/calculadoras/ganancia-ocasional-e-inmuebles-colombia",
+    );
+    await expect(
+      page.locator("#simulador-ganancia-ocasional-titulo"),
+    ).toBeVisible();
+    await expect(page.getByTestId("capital-gains-verdict")).toBeVisible();
+    await expect(page.getByTestId("capital-gains-tax")).toBeVisible();
+
+    await page
+      .getByRole("button", { name: /Venta antes de 2 años/i })
+      .click();
+    await expect(
+      page.getByTestId("capital-gains-short-term-alert"),
+    ).toBeVisible();
+  });
+
+  test("Calculadora de Libertad Financiera (Regla del 4%) y simulador de inversión en inmueble (Arriendo vs. Renta Corta)", async ({
+    page,
+  }) => {
+    await page.goto(
+      "http://localhost:3000/calculadoras/libertad-financiera-colombia",
+    );
+    await expect(
+      page.locator("#simulador-libertad-financiera-titulo"),
+    ).toBeVisible();
+    await expect(page.getByTestId("fire-verdict")).toBeVisible();
+    await expect(page.getByTestId("fire-kpi-target")).toBeVisible();
+
+    await page
+      .getByRole("button", { name: /FIRE \+ Pensión/i })
+      .click();
+    await expect(page.getByTestId("fire-verdict")).toContainText(
+      /5[.,]500[.,]000/,
+    );
+
+    await page.goto(
+      "http://localhost:3000/calculadoras/inversion-inmueble-arriendo-vs-renta-corta",
+    );
+    await expect(
+      page.locator("#simulador-inversion-inmueble-titulo"),
+    ).toBeVisible();
+    await expect(page.getByTestId("rental-verdict")).toBeVisible();
+    await expect(page.getByTestId("rental-traditional-card")).toBeVisible();
+    await expect(page.getByTestId("rental-short-term-card")).toBeVisible();
+
+    await page
+      .getByRole("button", { name: /Suite Turística/i })
+      .click();
+    await expect(page.getByTestId("rental-verdict")).toContainText(
+      /Renta Corta/i,
+    );
+  });
 });

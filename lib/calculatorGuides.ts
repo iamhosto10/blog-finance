@@ -33,7 +33,11 @@ export type CalculatorSlug =
   | "compra-de-cartera-colombia"
   | "cdt-escalera-colombia"
   | "fpv-vs-afc-vs-etf-colombia"
-  | "costo-real-tarjeta-credito-colombia";
+  | "costo-real-tarjeta-credito-colombia"
+  | "abonos-extra-hipoteca-colombia"
+  | "ganancia-ocasional-e-inmuebles-colombia"
+  | "libertad-financiera-colombia"
+  | "inversion-inmueble-arriendo-vs-renta-corta";
 
 export interface GuideCategoryLink {
   label: string;
@@ -542,6 +546,78 @@ const CALCULATOR_GUIDE_PROFILES: Record<CalculatorSlug, CalculatorGuideProfile> 
       },
     ],
     keywords: ["tarjeta", "cuota", "avance", "usura", "credito", "deuda", "cartera", "interes"],
+  },
+  "abonos-extra-hipoteca-colombia": {
+    sectionTitle: "Guías para reducir años e intereses en tu hipoteca o leasing en Colombia",
+    sectionSubtitle:
+      "Compara Pesos vs. UVR, aprende a solicitar reducción de plazo y decide si abonar con prima/cesantías.",
+    categoryLinks: [
+      {
+        label: "Comprar vivienda",
+        href: "/finanzas-personales/comprar-vivienda",
+        description: "Hipoteca en pesos, UVR, leasing habitacional y abonos a capital.",
+      },
+      {
+        label: "Tasas de interés",
+        href: "/economia-hoy/tasas-de-interes",
+        description: "Cómo afectan las tasas del Banco de la República y la inflación (IPC) a tu crédito.",
+      },
+    ],
+    keywords: ["hipoteca", "vivienda", "uvr", "leasing", "abono", "credito", "cesantias", "tasa"],
+  },
+  "ganancia-ocasional-e-inmuebles-colombia": {
+    sectionTitle: "Guías sobre ganancia ocasional, retención e impuestos en Colombia",
+    sectionSubtitle:
+      "Entiende la tarifa del 15%, la retención notarial del 1% y cómo optimizar la venta de vivienda o acciones.",
+    categoryLinks: [
+      {
+        label: "Impuestos en Colombia",
+        href: "/economia-hoy/impuestos",
+        description: "Ganancia ocasional, declaración de renta, UVT y retenciones en Colombia.",
+      },
+      {
+        label: "Comprar vivienda",
+        href: "/finanzas-personales/comprar-vivienda",
+        description: "Cuenta AFC, gastos notariales y planeación tributaria inmobiliaria.",
+      },
+    ],
+    keywords: ["ganancia", "impuesto", "renta", "inmueble", "vivienda", "afc", "retencion", "uvt"],
+  },
+  "libertad-financiera-colombia": {
+    sectionTitle: "Guías sobre libertad financiera, inversión en ETFs y retiro en Colombia",
+    sectionSubtitle:
+      "Aprende a combinar portafolios globales, cuentas remuneradas EA e inflación para construir tu independencia financiera.",
+    categoryLinks: [
+      {
+        label: "Inversión en Colombia",
+        href: "/finanzas-personales/inversion",
+        description: "ETFs, interés compuesto, regla del 4% y diversificación internacional.",
+      },
+      {
+        label: "Ahorro y presupuesto",
+        href: "/finanzas-personales/ahorro-y-presupuesto",
+        description: "Aumenta tu tasa de ahorro mensual y protege tu fondo de emergencia.",
+      },
+    ],
+    keywords: ["libertad", "inversion", "etf", "retiro", "ahorro", "pension", "interes", "dolar"],
+  },
+  "inversion-inmueble-arriendo-vs-renta-corta": {
+    sectionTitle: "Guías sobre inversión en vivienda, arriendo y rentabilidad en Colombia",
+    sectionSubtitle:
+      "Analiza hipotecas, leasing, gastos notariales y alternativas líquidas antes de invertir en finca raíz para rentar.",
+    categoryLinks: [
+      {
+        label: "Comprar vivienda",
+        href: "/finanzas-personales/comprar-vivienda",
+        description: "Crédito hipotecario, leasing, gastos de cierre y rentabilidad inmobiliaria.",
+      },
+      {
+        label: "Inversión en Colombia",
+        href: "/finanzas-personales/inversion",
+        description: "Compara finca raíz contra CDTs, cuentas EA y ETFs.",
+      },
+    ],
+    keywords: ["vivienda", "arriendo", "inmueble", "hipoteca", "rentabilidad", "cdt", "inversion", "casa"],
   },
 };
 
