@@ -158,6 +158,14 @@ describe("Correos automáticos de bienvenida y confirmación (Resend)", () => {
     const inversionInmueble = resolveLeadMagnetForSource("calc_inversion-inmueble_lead_magnet");
     expect(inversionInmueble.isCalculatorLead).toBe(true);
     expect(inversionInmueble.leadMagnet.slug).toBe("guia-inversion-inmueble-arriendo-colombia");
+
+    const regimenSimple = resolveLeadMagnetForSource("calc_regimen-simple_lead_magnet");
+    expect(regimenSimple.isCalculatorLead).toBe(true);
+    expect(regimenSimple.leadMagnet.slug).toBe("guia-regimen-simple-vs-ordinario-colombia");
+
+    const fondoEducacion = resolveLeadMagnetForSource("calc_fondo-educacion_lead_magnet");
+    expect(fondoEducacion.isCalculatorLead).toBe(true);
+    expect(fondoEducacion.leadMagnet.slug).toBe("guia-fondo-educacion-colombia");
   });
 
   it("escapa HTML en las plantillas de confirmación de /recursos y /anunciate", () => {

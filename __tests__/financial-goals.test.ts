@@ -18,7 +18,7 @@ vi.mock("@/lib/sanity", () => ({
   },
 }));
 
-const ALL_34_CALCULATOR_SLUGS: CalculatorSlug[] = [
+const ALL_36_CALCULATOR_SLUGS: CalculatorSlug[] = [
   "4x1000",
   "nu",
   "lulo",
@@ -53,6 +53,8 @@ const ALL_34_CALCULATOR_SLUGS: CalculatorSlug[] = [
   "ganancia-ocasional-e-inmuebles-colombia",
   "libertad-financiera-colombia",
   "inversion-inmueble-arriendo-vs-renta-corta",
+  "regimen-simple-vs-ordinario-colombia",
+  "fondo-educacion-universitaria-colombia",
 ];
 
 const MOCK_BLOGS: Blog[] = [
@@ -119,14 +121,14 @@ const MOCK_BLOGS: Blog[] = [
 ];
 
 describe("Hub editorial por meta financiera (/guias)", () => {
-  it("cubre las 34 calculadoras exactamente una vez y enlaza a lead magnets y /recursos válidos", () => {
+  it("cubre las 36 calculadoras exactamente una vez y enlaza a lead magnets y /recursos válidos", () => {
     const mappedSlugs = FINANCIAL_GOALS.flatMap((goal) =>
       goal.calculators.map((calc) => calc.slug),
     );
 
-    expect(new Set(mappedSlugs).size).toBe(34);
-    expect(mappedSlugs).toHaveLength(34);
-    for (const slug of ALL_34_CALCULATOR_SLUGS) {
+    expect(new Set(mappedSlugs).size).toBe(36);
+    expect(mappedSlugs).toHaveLength(36);
+    for (const slug of ALL_36_CALCULATOR_SLUGS) {
       expect(mappedSlugs).toContain(slug);
     }
 

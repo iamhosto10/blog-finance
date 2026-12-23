@@ -872,4 +872,42 @@ test.describe("Flujos críticos de monetización y comparadores", () => {
       /Renta Corta/i,
     );
   });
+
+  test("Simulador Régimen Simple (RST) vs. Ordinario y Calculadora de Fondo de Educación USD vs. COP", async ({
+    page,
+  }) => {
+    await page.goto(
+      "http://localhost:3000/calculadoras/regimen-simple-vs-ordinario-colombia",
+    );
+    await expect(
+      page.locator("#simulador-regimen-simple-titulo"),
+    ).toBeVisible();
+    await expect(page.getByTestId("rst-verdict")).toBeVisible();
+    await expect(page.getByTestId("rst-annual-tax")).toBeVisible();
+    await expect(page.getByTestId("ordinary-annual-tax")).toBeVisible();
+
+    await page
+      .getByRole("button", { name: /Profesional \$280M pocos costos/i })
+      .click();
+    await expect(page.getByTestId("rst-verdict")).toContainText(
+      /Régimen Simple/i,
+    );
+
+    await page.goto(
+      "http://localhost:3000/calculadoras/fondo-educacion-universitaria-colombia",
+    );
+    await expect(
+      page.locator("#simulador-fondo-educacion-titulo"),
+    ).toBeVisible();
+    await expect(page.getByTestId("education-verdict")).toBeVisible();
+    await expect(page.getByTestId("education-projected-cost")).toBeVisible();
+    await expect(page.getByTestId("education-card-etf")).toBeVisible();
+
+    await page
+      .getByRole("button", { name: /Maestría Exterior \(USD \$45\.000/i })
+      .click();
+    await expect(page.getByTestId("education-verdict")).toContainText(
+      /USD/i,
+    );
+  });
 });

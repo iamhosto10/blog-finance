@@ -26,7 +26,9 @@ export type NonBankCalculatorFaqKey =
   | "abonos-extra-hipoteca-colombia"
   | "ganancia-ocasional-e-inmuebles-colombia"
   | "libertad-financiera-colombia"
-  | "inversion-inmueble-arriendo-vs-renta-corta";
+  | "inversion-inmueble-arriendo-vs-renta-corta"
+  | "regimen-simple-vs-ordinario-colombia"
+  | "fondo-educacion-universitaria-colombia";
 
 export const CALCULATOR_FAQS: Record<NonBankCalculatorFaqKey, FaqEntry[]> = {
   "calculadora-de-rentabilidad": [
@@ -549,6 +551,40 @@ export const CALCULATOR_FAQS: Record<NonBankCalculatorFaqKey, FaqEntry[]> = {
       title: "¿Cuándo conviene más dejar la cuota inicial en una Cuenta EA o CDT?",
       description:
         "Si compras con crédito a tasas superiores al 11,5% EA, el flujo mensual neto puede ser negativo durante varios años y exigir aportes mensuales adicionales. En horizontes menores a 5 años o con baja valorización esperada, una cuenta EA o CDT puede superar en patrimonio líquido al inmueble.",
+    },
+  ],
+  "regimen-simple-vs-ordinario-colombia": [
+    {
+      title: "¿Cuándo suele convenir más el Régimen Simple (RST) frente al Régimen Ordinario?",
+      description:
+        "Generalmente conviene cuando tienes pocos costos y gastos deducibles frente a tus ingresos brutos (márgenes netos altos), recibes la mayoría de tus pagos por medios electrónicos (descuento del 0,5%) o contratas empleados (descuento del 100% de pensión empleador), ya que las tarifas del RST van sobre ingresos brutos pero son mucho más bajas que las marginales del Ordinario.",
+    },
+    {
+      title: "¿Qué pasa con las retenciones en la fuente si me inscribo al Régimen Simple?",
+      description:
+        "Por el Art. 911 del Estatuto Tributario, los contribuyentes del RST no están sujetos a retención en la fuente a título de renta ni ICA cuando facturan (salvo retenciones laborales si tienes empleados o IVA cuando aplique), lo que mejora tu liquidez mensual frente al Régimen Ordinario.",
+    },
+    {
+      title: "¿Hasta qué fecha puedo inscribirme al Régimen Simple de Tributación?",
+      description:
+        "Si ya estás inscrito en el RUT, el plazo general para optar por el RST vence el último día hábil de febrero de cada año gravable. Si apenas creas empresa o te inscribes por primera vez en el RUT sin actividades previas, puedes elegirlo al momento de la inscripción.",
+    },
+  ],
+  "fondo-educacion-universitaria-colombia": [
+    {
+      title: "¿Cuánto suben las matrículas universitarias cada año en Colombia?",
+      description:
+        "Históricamente las universidades privadas en Colombia ajustan sus matrículas cerca del IPC anual más 1% a 2% adicional, por lo que proyectar entre 5,5% y 7,5% de inflación educativa anual en COP ofrece un margen prudente.",
+    },
+    {
+      title: "¿Conviene ahorrar en dólares (ETFs) o en pesos (CDT / Cuenta EA) para la educación?",
+      description:
+        "Depende del plazo y la moneda de la meta: si faltan menos de 4 años o la matrícula es inminente, un CDT o Cuenta EA evita caídas de mercado justo antes de pagar. Si faltan 6 a 18 años o el posgrado será en el exterior, los ETFs en USD/MGC protegen mejor contra la inflación educativa y la devaluación de la TRM.",
+    },
+    {
+      title: "¿Un seguro educativo prepagado es mejor que invertir por mi cuenta?",
+      description:
+        "Un seguro o fideicomiso educativo prepagado elimina el riesgo de que la matrícula suba más de lo esperado, pero exige entregar un capital alto hoy o pagar primas fijas con poca flexibilidad si tu hijo recibe beca o estudia otra carrera. Comparar su costo hoy contra la proyección de un portafolio en ETFs o CDT te ayuda a decidir con números.",
     },
   ],
 };

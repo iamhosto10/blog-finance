@@ -275,6 +275,22 @@ const subcategories = [
     icon: "/assets/calculadoras/simuladorDeLeasingYVivienda.png",
     buttonText: "Simular",
   },
+  {
+    label: "Régimen Simple (RST) vs. Ordinario",
+    href: "/calculadoras/regimen-simple-vs-ordinario-colombia",
+    description:
+      "Compara impuesto anual, ICA consolidado, retenciones, anticipos bimestrales y descuentos (0,5% pagos electrónicos / pensión) para PN y SAS.",
+    icon: "/assets/calculadoras/calculadora4x1000.png",
+    buttonText: "Comparar",
+  },
+  {
+    label: "Fondo de Educación y Metas USD vs. COP",
+    href: "/calculadoras/fondo-educacion-universitaria-colombia",
+    description:
+      "Proyecta el costo futuro de universidad o posgrado ajustado por inflación educativa y TRM comparando Cuenta EA, CDT, ETFs y seguro prepagado.",
+    icon: "/assets/calculadoras/calculadoraDeAhorro.png",
+    buttonText: "Proyectar",
+  },
 ];
 
 async function fetchProfitabilitySafe(): Promise<Partial<ProfitabilityRatesMap> | null> {

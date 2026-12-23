@@ -177,7 +177,19 @@ describe("Lead Magnets y /api/files/[slug]", () => {
     expect(csvInmueble.startsWith("\uFEFF")).toBe(true);
     expect(csvInmueble).toContain("INVERSION INMUEBLE");
 
-    expect(FREE_LEAD_MAGNET_OPTIONS).toHaveLength(20);
+    const regimenSimple = getLeadMagnetBySlug("guia-regimen-simple-vs-ordinario-colombia");
+    expect(regimenSimple).toBeDefined();
+    const csvRst = regimenSimple!.buildContent();
+    expect(csvRst.startsWith("\uFEFF")).toBe(true);
+    expect(csvRst).toContain("RÉGIMEN SIMPLE");
+
+    const fondoEducacion = getLeadMagnetBySlug("guia-fondo-educacion-colombia");
+    expect(fondoEducacion).toBeDefined();
+    const csvEducacion = fondoEducacion!.buildContent();
+    expect(csvEducacion.startsWith("\uFEFF")).toBe(true);
+    expect(csvEducacion).toContain("FONDO DE EDUCACIÓN");
+
+    expect(FREE_LEAD_MAGNET_OPTIONS).toHaveLength(22);
 
     expect(getLeadMagnetBySlug("slug-que-no-existe")).toBeUndefined();
   });
@@ -212,6 +224,8 @@ describe("Lead Magnets y /api/files/[slug]", () => {
       "ganancia-ocasional",
       "libertad-financiera",
       "inversion-inmueble",
+      "regimen-simple",
+      "fondo-educacion",
     ]);
 
     for (const id of ids) {

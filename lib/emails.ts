@@ -51,6 +51,27 @@ export function resolveLeadMagnetForSource(source: string): {
   const isCalculatorLead = normalized.startsWith("calc_");
 
   if (
+    normalized.includes("regimen-simple") ||
+    normalized.includes("rst")
+  ) {
+    return {
+      leadMagnet: LEAD_MAGNETS["guia-regimen-simple-vs-ordinario-colombia"],
+      isCalculatorLead,
+    };
+  }
+
+  if (
+    normalized.includes("fondo-educacion") ||
+    normalized.includes("educacion") ||
+    normalized.includes("universidad")
+  ) {
+    return {
+      leadMagnet: LEAD_MAGNETS["guia-fondo-educacion-colombia"],
+      isCalculatorLead,
+    };
+  }
+
+  if (
     normalized.includes("presupuesto") ||
     normalized.includes("50-30-20")
   ) {

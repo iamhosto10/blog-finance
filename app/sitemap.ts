@@ -67,6 +67,8 @@ const structure = {
     "ganancia-ocasional-e-inmuebles-colombia",
     "libertad-financiera-colombia",
     "inversion-inmueble-arriendo-vs-renta-corta",
+    "regimen-simple-vs-ordinario-colombia",
+    "fondo-educacion-universitaria-colombia",
   ],
 };
 

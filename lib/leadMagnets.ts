@@ -33,7 +33,9 @@ export type CalculatorCtaId =
   | "abonos-extra-hipoteca"
   | "ganancia-ocasional"
   | "libertad-financiera"
-  | "inversion-inmueble";
+  | "inversion-inmueble"
+  | "regimen-simple"
+  | "fondo-educacion";
 
 export interface CalculatorCtaConfig {
   id: CalculatorCtaId;
@@ -522,6 +524,44 @@ export const LEAD_MAGNETS: Record<string, BuiltInLeadMagnet> = {
         ["Simula tu inmueble en https://monopolombiano.com/calculadoras/inversion-inmueble-arriendo-vs-renta-corta", "", "", "", ""],
       ]),
   },
+  "guia-regimen-simple-vs-ordinario-colombia": {
+    slug: "guia-regimen-simple-vs-ordinario-colombia",
+    title: "Comparador Gratis: Régimen Simple (RST) vs. Régimen Ordinario en Colombia",
+    filename: "monopolombiano-regimen-simple-vs-ordinario-colombia.csv",
+    contentType: "text/csv; charset=utf-8",
+    buildContent: () =>
+      toCsv([
+        ["MONOPOLOMBIANO.COM — COMPARADOR RÉGIMEN SIMPLE (RST) VS. RÉGIMEN ORDINARIO", "", "", "", ""],
+        ["Instrucciones: Compara ingresos brutos, costos con factura electrónica, pensión empleador, 0,5% pagos electrónicos y retenciones en la fuente.", "", "", "", ""],
+        ["", "", "", "", ""],
+        ["Concepto", "Régimen Simple (RST)", "Régimen Ordinario (PN)", "Régimen Ordinario (SAS)", "Referencia Normativa"],
+        ["Base gravable", "Ingresos brutos anuales", "Utilidad neta o Renta Exenta 25%", "Utilidad fiscal neta", "Art. 908 ET / Art. 241 ET"],
+        ["ICA Territorial", "Incluido en tarifa consolidada", "Se paga aparte (100% deducible)", "Se paga aparte (100% deducible)", "Art. 908 ET"],
+        ["Retención en la fuente", "0% (No te practican retefuente)", "Hasta 11% / tabla Art. 383", "2,5% a 11% según actividad", "Art. 911 ET"],
+        ["Descuentos clave", "Pensión empleador + 0,5% pagos elec. o GMF", "Costos procedentes o 25% exento (790 UVT)", "Costos procedentes + 50% GMF", "Art. 903 y Art. 912 ET"],
+        ["", "", "", "", ""],
+        ["Simula tu caso en https://monopolombiano.com/calculadoras/regimen-simple-vs-ordinario-colombia", "", "", "", ""],
+      ]),
+  },
+  "guia-fondo-educacion-colombia": {
+    slug: "guia-fondo-educacion-colombia",
+    title: "Planificador Gratis: Fondo de Educación Universitaria y Metas USD vs. COP",
+    filename: "monopolombiano-fondo-educacion-universitaria-colombia.csv",
+    contentType: "text/csv; charset=utf-8",
+    buildContent: () =>
+      toCsv([
+        ["MONOPOLOMBIANO.COM — PLANIFICADOR FONDO DE EDUCACIÓN Y METAS USD VS. COP", "", "", "", ""],
+        ["Instrucciones: Ajusta el costo de la carrera por inflación educativa y TRM para elegir entre Cuenta EA, CDT, ETFs y seguro prepagado.", "", "", "", ""],
+        ["", "", "", "", ""],
+        ["Vehículo", "Horizonte Ideal", "Moneda", "Impuesto / Retención", "Uso Recomendado"],
+        ["Cuenta Remunerada EA", "1 a 3 años", "COP", "7% sobre rendimientos", "Matrículas próximas o reserva de liquidez"],
+        ["CDT / Renta Fija", "2 a 5 años", "COP", "4% sobre rendimientos", "Semestres cercanos con tasa fija asegurada"],
+        ["ETFs Globales (MGC / USD)", "6 a 18 años", "USD / COP", "0% MGC Art. 36-1 / 15% exterior", "Protección contra inflación educativa y devaluación TRM"],
+        ["Seguro / Fideicomiso Prepagado", "5 a 18 años", "COP", "Según póliza", "Congela costo si prefieres cero volatilidad"],
+        ["", "", "", "", ""],
+        ["Simula tu fondo en https://monopolombiano.com/calculadoras/fondo-educacion-universitaria-colombia", "", "", "", ""],
+      ]),
+  },
 };
 
 export interface FreeLeadMagnetOption {
@@ -651,6 +691,18 @@ export const FREE_LEAD_MAGNET_OPTIONS: FreeLeadMagnetOption[] = [
     badge: "Finca Raíz + Cap Rate",
     title: "Evaluador Arriendo Tradicional vs. Renta Corta vs. CDT",
     summary: "Mide Cap Rate neto, Cash-on-Cash y ocupación mínima antes de comprar para rentar.",
+  },
+  {
+    slug: "guia-regimen-simple-vs-ordinario-colombia",
+    badge: "RST vs. Ordinario",
+    title: "Comparador Régimen Simple (RST) vs. Régimen Ordinario",
+    summary: "Evalúa tarifas Art. 908 ET, anticipos bimestrales, 0,5% pagos electrónicos y retenciones.",
+  },
+  {
+    slug: "guia-fondo-educacion-colombia",
+    badge: "Educación + USD",
+    title: "Planificador Fondo de Educación y Metas USD vs. COP",
+    summary: "Proyecta inflación educativa, TRM y aporte mensual entre Cuenta EA, CDT y ETFs.",
   },
 ];
 
@@ -978,6 +1030,30 @@ export const CALCULATOR_CTA_CONFIG: Record<CalculatorCtaId, CalculatorCtaConfig>
     proProductId: "kit-comprador-vivienda",
     proHref: "/recursos#kit-comprador-vivienda",
     proLabel: "Ver Kit PRO Comprador de Vivienda ($39.000 COP)",
+  },
+  "regimen-simple": {
+    id: "regimen-simple",
+    leadMagnetSlug: "guia-regimen-simple-vs-ordinario-colombia",
+    badge: "Guía RST vs. Ordinario gratis",
+    headline: "Compara tu carga tributaria y retenciones antes de elegir régimen",
+    description:
+      "Descarga gratis la matriz en Excel/Sheets (.CSV) con tarifas Art. 908 ET, descuento por pensión empleador, 0,5% de pagos electrónicos y anticipos bimestrales.",
+    buttonLabel: "Descargar guía RST vs. Ordinario (.CSV)",
+    proProductId: "diagnostico-financiero-1a1",
+    proHref: "/recursos#diagnostico-financiero-1a1",
+    proLabel: "Diagnóstico 1-a-1 para tu planeación ($110.000 COP)",
+  },
+  "fondo-educacion": {
+    id: "fondo-educacion",
+    leadMagnetSlug: "guia-fondo-educacion-colombia",
+    badge: "Planificador educativo gratis",
+    headline: "Organiza el ahorro universitario de tus hijos en COP o USD",
+    description:
+      "Descarga gratis la plantilla en Excel/Sheets (.CSV) para seguir tu aporte mensual ajustado por inflación, comparar CDT vs. ETFs y proteger tu meta de la TRM.",
+    buttonLabel: "Descargar planificador educativo (.CSV)",
+    proProductId: "plantilla-finanzas-colombia",
+    proHref: "/recursos#plantilla-finanzas-colombia",
+    proLabel: "Ver Plantilla Maestra PRO ($39.000 COP)",
   },
 };
 
