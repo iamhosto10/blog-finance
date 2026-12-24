@@ -28,7 +28,9 @@ export type NonBankCalculatorFaqKey =
   | "libertad-financiera-colombia"
   | "inversion-inmueble-arriendo-vs-renta-corta"
   | "regimen-simple-vs-ordinario-colombia"
-  | "fondo-educacion-universitaria-colombia";
+  | "fondo-educacion-universitaria-colombia"
+  | "remesas-pagos-freelancers-colombia"
+  | "seguro-vida-ahorro-vs-inversion-colombia";
 
 export const CALCULATOR_FAQS: Record<NonBankCalculatorFaqKey, FaqEntry[]> = {
   "calculadora-de-rentabilidad": [
@@ -585,6 +587,40 @@ export const CALCULATOR_FAQS: Record<NonBankCalculatorFaqKey, FaqEntry[]> = {
       title: "¿Un seguro educativo prepagado es mejor que invertir por mi cuenta?",
       description:
         "Un seguro o fideicomiso educativo prepagado elimina el riesgo de que la matrícula suba más de lo esperado, pero exige entregar un capital alto hoy o pagar primas fijas con poca flexibilidad si tu hijo recibe beca o estudia otra carrera. Comparar su costo hoy contra la proyección de un portafolio en ETFs o CDT te ayuda a decidir con números.",
+    },
+  ],
+  "remesas-pagos-freelancers-colombia": [
+    {
+      title: "¿Cuál es la forma más barata de recibir pagos en dólares en Colombia?",
+      description:
+        "Depende del monto y si tu cliente paga por ACH/transferencia local en EE. UU. o tarjeta: plataformas multimoneda como Global66 o Wise suelen cobrar spreads entre 0,4% y 0,8% sobre la TRM con costos fijos bajos, frente al 3%–4,5% de spread y US$25–$37 de giro SWIFT en bancos tradicionales.",
+    },
+    {
+      title: "¿Los pagos que recibo del exterior pagan 4x1000 en Colombia?",
+      description:
+        "Cuando conviertes y retiras o transfieres los pesos desde una cuenta colombiana que no está marcada como exenta, aplica el 4x1000 (0,4%). Si marcas tu cuenta de ahorros principal como exenta ante la entidad, los primeros 350 UVT mensuales (~$18,3M COP en 2026) quedan libres del impuesto.",
+    },
+    {
+      title: "¿Debo declarar renta o pagar PILA por ingresos recibidos en dólares como freelancer?",
+      description:
+        "Sí. Si eres residente fiscal en Colombia debes sumar tus ingresos recibidos en el exterior (en moneda extranjera convertida a COP) para validar topes de renta y liquidar tu PILA sobre el 40% del ingreso neto mensual, o evaluar el Régimen Simple de Tributación.",
+    },
+  ],
+  "seguro-vida-ahorro-vs-inversion-colombia": [
+    {
+      title: "¿Qué diferencia hay entre un seguro de vida con ahorro y un seguro a término?",
+      description:
+        "El seguro a término cubre únicamente fallecimiento o incapacidad durante un plazo pactado con una prima mucho más económica y sin componente de inversión. El seguro con ahorro (o dotal) cobra una prima más alta para destinar parte al ahorro, pero descuenta costos de gestión y suele penalizar retiros anticipados.",
+    },
+    {
+      title: "¿Cuándo conviene separar seguro a término e invertir la diferencia en ETFs o CDT?",
+      description:
+        "En horizontes de 10 a 25 años, si tienes disciplina para invertir mensualmente la diferencia de prima en ETFs de bajo costo (por ejemplo vía MGC con Art. 36-1 ET) o CDTs, la ausencia de comisiones de póliza del 2% anual suele generar un patrimonio neto significativamente mayor manteniendo exactamente la misma cobertura familiar.",
+    },
+    {
+      title: "¿Qué pasa si cancelo un seguro de vida con ahorro antes de cumplir el plazo?",
+      description:
+        "Las pólizas combinadas aplican tablas de rescate o cargos por cancelación anticipada especialmente durante los primeros 5 a 10 años, por lo que podrías recibir menos capital del aportado. En cambio, un CDT escalonado, una cuenta EA o ETFs líquidos conservan tu liquidez separada de la póliza.",
     },
   ],
 };

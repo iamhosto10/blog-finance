@@ -291,6 +291,22 @@ const subcategories = [
     icon: "/assets/calculadoras/calculadoraDeAhorro.png",
     buttonText: "Proyectar",
   },
+  {
+    label: "Remesas y Pagos Freelancers (USD a COP)",
+    href: "/calculadoras/remesas-pagos-freelancers-colombia",
+    description:
+      "Compara cuánto COP neto recibes entre Global66, Wise, Payoneer y giro SWIFT bancario descontando spread sobre TRM, comisiones y 4x1000 (350 UVT).",
+    icon: "/assets/calculadoras/conversorDeDolares.png",
+    buttonText: "Comparar",
+  },
+  {
+    label: "Seguro de Vida con Ahorro vs. Inversión",
+    href: "/calculadoras/seguro-vida-ahorro-vs-inversion-colombia",
+    description:
+      "Evalúa comisiones anuales, rescate anticipado y patrimonio real entre un seguro dotal y separar seguro a término + ETFs (MGC), CDT o Cuenta EA.",
+    icon: "/assets/calculadoras/simuladorDeInversion.png",
+    buttonText: "Comparar",
+  },
 ];
 
 async function fetchProfitabilitySafe(): Promise<Partial<ProfitabilityRatesMap> | null> {

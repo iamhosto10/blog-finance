@@ -51,6 +51,29 @@ export function resolveLeadMagnetForSource(source: string): {
   const isCalculatorLead = normalized.startsWith("calc_");
 
   if (
+    normalized.includes("remesa") ||
+    normalized.includes("wise") ||
+    normalized.includes("payoneer") ||
+    normalized.includes("swift")
+  ) {
+    return {
+      leadMagnet: LEAD_MAGNETS["guia-remesas-freelancers-colombia"],
+      isCalculatorLead,
+    };
+  }
+
+  if (
+    normalized.includes("seguro-vida") ||
+    normalized.includes("seguro-con-ahorro") ||
+    normalized.includes("dotal")
+  ) {
+    return {
+      leadMagnet: LEAD_MAGNETS["guia-seguro-vida-ahorro-vs-inversion-colombia"],
+      isCalculatorLead,
+    };
+  }
+
+  if (
     normalized.includes("regimen-simple") ||
     normalized.includes("rst")
   ) {

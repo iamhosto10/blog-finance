@@ -166,6 +166,14 @@ describe("Correos automáticos de bienvenida y confirmación (Resend)", () => {
     const fondoEducacion = resolveLeadMagnetForSource("calc_fondo-educacion_lead_magnet");
     expect(fondoEducacion.isCalculatorLead).toBe(true);
     expect(fondoEducacion.leadMagnet.slug).toBe("guia-fondo-educacion-colombia");
+
+    const remesas = resolveLeadMagnetForSource("calc_remesas-freelancers_lead_magnet");
+    expect(remesas.isCalculatorLead).toBe(true);
+    expect(remesas.leadMagnet.slug).toBe("guia-remesas-freelancers-colombia");
+
+    const seguroVida = resolveLeadMagnetForSource("calc_seguro-vida-ahorro_lead_magnet");
+    expect(seguroVida.isCalculatorLead).toBe(true);
+    expect(seguroVida.leadMagnet.slug).toBe("guia-seguro-vida-ahorro-vs-inversion-colombia");
   });
 
   it("escapa HTML en las plantillas de confirmación de /recursos y /anunciate", () => {

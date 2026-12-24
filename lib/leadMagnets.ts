@@ -35,7 +35,9 @@ export type CalculatorCtaId =
   | "libertad-financiera"
   | "inversion-inmueble"
   | "regimen-simple"
-  | "fondo-educacion";
+  | "fondo-educacion"
+  | "remesas-freelancers"
+  | "seguro-vida-ahorro";
 
 export interface CalculatorCtaConfig {
   id: CalculatorCtaId;
@@ -562,6 +564,44 @@ export const LEAD_MAGNETS: Record<string, BuiltInLeadMagnet> = {
         ["Simula tu fondo en https://monopolombiano.com/calculadoras/fondo-educacion-universitaria-colombia", "", "", "", ""],
       ]),
   },
+  "guia-remesas-freelancers-colombia": {
+    slug: "guia-remesas-freelancers-colombia",
+    title: "Comparador Gratis: Remesas y Pagos Internacionales para Freelancers (USD a COP)",
+    filename: "monopolombiano-remesas-pagos-freelancers-colombia.csv",
+    contentType: "text/csv; charset=utf-8",
+    buildContent: () =>
+      toCsv([
+        ["MONOPOLOMBIANO.COM — COMPARADOR REMESAS Y PAGOS FREELANCERS (USD A COP)", "", "", "", ""],
+        ["Instrucciones: Evalúa spread cambiario sobre TRM, comisión fija/SWIFT, 4x1000 y tope exento de 350 UVT antes de traer tus dólares a Colombia.", "", "", "", ""],
+        ["", "", "", "", ""],
+        ["Canal", "Spread típico sobre TRM", "Comisión fija / SWIFT", "4x1000 (0,4%)", "Recomendación"],
+        ["Global66 / Billetera Multimoneda", "0,5% - 0,8%", "$0 USD", "Aplica sobre >350 UVT al retirar", "Ideal para cobros recurrentes y tarjeta multimoneda"],
+        ["Wise + Transferencia local", "0,4% - 0,6%", "~$3,5 USD + 0,55%", "Aplica sobre >350 UVT al retirar", "Tasa cercana a TRM oficial con costo transparente"],
+        ["Payoneer / Plataforma Freelance", "2,0% - 3,0%", "$1,5 USD + 0,5%", "Aplica al retirar a banco local", "Útil si el cliente solo paga por plataforma"],
+        ["Giro SWIFT Banco Tradicional", "3,0% - 4,5%", "$25 - $37 USD", "Aplica si la cuenta no es exenta", "Evitar para montos bajos/medios por doble castigo"],
+        ["", "", "", "", ""],
+        ["Simula tus cobros en https://monopolombiano.com/calculadoras/remesas-pagos-freelancers-colombia", "", "", "", ""],
+      ]),
+  },
+  "guia-seguro-vida-ahorro-vs-inversion-colombia": {
+    slug: "guia-seguro-vida-ahorro-vs-inversion-colombia",
+    title: "Evaluador Gratis: Seguro de Vida con Ahorro vs. Seguro a Término + ETF / CDT",
+    filename: "monopolombiano-seguro-vida-ahorro-vs-inversion-colombia.csv",
+    contentType: "text/csv; charset=utf-8",
+    buildContent: () =>
+      toCsv([
+        ["MONOPOLOMBIANO.COM — SEGURO DE VIDA CON AHORRO VS. INVERSIÓN DIRECTA", "", "", "", ""],
+        ["Instrucciones: Separa el costo de la protección pura (seguro a término) para medir cuánto pierdes en comisiones e iliquidez en una póliza con ahorro.", "", "", "", ""],
+        ["", "", "", "", ""],
+        ["Estrategia", "Cobertura Vida", "Comisión / Arrastre anual", "Liquidez", "Impuesto sobre ganancias"],
+        ["Seguro de Vida con Ahorro (Dotal)", "Incluida en póliza", "1,8% - 3,0% anual", "Baja (penalidad por rescate anticipado)", "Según condiciones de póliza"],
+        ["Seguro a Término + ETFs (MGC / USD)", "Póliza a término pura", "0,10% - 0,30% anual", "Alta (venta T+2 en mercado)", "0% MGC Art. 36-1 / 15% exterior"],
+        ["Seguro a Término + CDT", "Póliza a término pura", "0% gestión", "Media (vencimiento 90/180/360d)", "4% retención sobre intereses"],
+        ["Seguro a Término + Cuenta EA", "Póliza a término pura", "0% gestión", "Inmediata 24/7", "7% retención sobre intereses"],
+        ["", "", "", "", ""],
+        ["Simula tu caso en https://monopolombiano.com/calculadoras/seguro-vida-ahorro-vs-inversion-colombia", "", "", "", ""],
+      ]),
+  },
 };
 
 export interface FreeLeadMagnetOption {
@@ -703,6 +743,18 @@ export const FREE_LEAD_MAGNET_OPTIONS: FreeLeadMagnetOption[] = [
     badge: "Educación + USD",
     title: "Planificador Fondo de Educación y Metas USD vs. COP",
     summary: "Proyecta inflación educativa, TRM y aporte mensual entre Cuenta EA, CDT y ETFs.",
+  },
+  {
+    slug: "guia-remesas-freelancers-colombia",
+    badge: "Remesas + USD",
+    title: "Comparador Remesas y Pagos Freelancers (Global66 / Wise / SWIFT)",
+    summary: "Evalúa spread TRM, comisiones fijas, 4x1000 y tope exento de 350 UVT al traer dólares.",
+  },
+  {
+    slug: "guia-seguro-vida-ahorro-vs-inversion-colombia",
+    badge: "Seguro vs. ETF/CDT",
+    title: "Matriz Seguro de Vida con Ahorro vs. Inversión Directa",
+    summary: "Compara comisiones anuales, rescate anticipado y patrimonio neto separando seguro a término.",
   },
 ];
 
@@ -1054,6 +1106,30 @@ export const CALCULATOR_CTA_CONFIG: Record<CalculatorCtaId, CalculatorCtaConfig>
     proProductId: "plantilla-finanzas-colombia",
     proHref: "/recursos#plantilla-finanzas-colombia",
     proLabel: "Ver Plantilla Maestra PRO ($39.000 COP)",
+  },
+  "remesas-freelancers": {
+    id: "remesas-freelancers",
+    leadMagnetSlug: "guia-remesas-freelancers-colombia",
+    badge: "Comparador USD gratis",
+    headline: "Calcula tu neto real al traer dólares a Colombia sin perder en el spread",
+    description:
+      "Descarga gratis la matriz en Excel/Sheets (.CSV) para comparar Global66, Wise, Payoneer y giros SWIFT, controlar tu exención de 350 UVT en 4x1000 y registrar tus ingresos USD.",
+    buttonLabel: "Descargar comparador de remesas (.CSV)",
+    proProductId: "diagnostico-financiero-1a1",
+    proHref: "/recursos#diagnostico-financiero-1a1",
+    proLabel: "Diagnóstico 1-a-1 para freelancers ($110.000 COP)",
+  },
+  "seguro-vida-ahorro": {
+    id: "seguro-vida-ahorro",
+    leadMagnetSlug: "guia-seguro-vida-ahorro-vs-inversion-colombia",
+    badge: "Evaluador gratuito",
+    headline: "Audita comisiones y rescate antes de firmar un seguro de vida con ahorro",
+    description:
+      "Descarga gratis la hoja comparativa en Excel/Sheets (.CSV) para contrastar pólizas dotales frente a seguro a término + ETFs (MGC Art. 36-1), CDT y cuentas EA.",
+    buttonLabel: "Descargar matriz seguro vs. inversión (.CSV)",
+    proProductId: "diagnostico-financiero-1a1",
+    proHref: "/recursos#diagnostico-financiero-1a1",
+    proLabel: "Diagnóstico 1-a-1 para tu portafolio ($110.000 COP)",
   },
 };
 

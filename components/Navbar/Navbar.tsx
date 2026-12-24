@@ -200,6 +200,14 @@ const menuItems = [
         label: "Fondo de educación (USD vs. COP)",
         href: "/calculadoras/fondo-educacion-universitaria-colombia",
       },
+      {
+        label: "Remesas y pagos freelancers (USD)",
+        href: "/calculadoras/remesas-pagos-freelancers-colombia",
+      },
+      {
+        label: "Seguro con ahorro vs. inversión",
+        href: "/calculadoras/seguro-vida-ahorro-vs-inversion-colombia",
+      },
     ],
   },
   {

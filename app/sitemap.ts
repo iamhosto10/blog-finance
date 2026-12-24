@@ -69,6 +69,8 @@ const structure = {
     "inversion-inmueble-arriendo-vs-renta-corta",
     "regimen-simple-vs-ordinario-colombia",
     "fondo-educacion-universitaria-colombia",
+    "remesas-pagos-freelancers-colombia",
+    "seguro-vida-ahorro-vs-inversion-colombia",
   ],
 };
 
