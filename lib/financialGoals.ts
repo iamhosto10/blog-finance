@@ -112,6 +112,20 @@ export const FINANCIAL_GOALS: FinancialGoalDefinition[] = [
         isFeatured: true,
       },
       {
+        slug: "fondo-educacion-universitaria-colombia",
+        label: "Fondo de Educación y Metas USD vs. COP",
+        href: "/calculadoras/fondo-educacion-universitaria-colombia",
+        summary: "Proyecta matrículas con inflación educativa y TRM comparando Cuenta EA, CDT, ETFs y seguro.",
+        isFeatured: true,
+      },
+      {
+        slug: "seguro-vida-ahorro-vs-inversion-colombia",
+        label: "Seguro de Vida con Ahorro vs. Inversión",
+        href: "/calculadoras/seguro-vida-ahorro-vs-inversion-colombia",
+        summary: "Compara póliza con ahorro vs. seguro a término + ETFs (MGC), CDT y cuenta EA.",
+        isFeatured: true,
+      },
+      {
         slug: "calculadora-de-prima-y-cesantias",
         label: "Calculadora de Prima y Cesantías",
         href: "/calculadoras/calculadora-de-prima-y-cesantias",
@@ -403,6 +417,20 @@ export const FINANCIAL_GOALS: FinancialGoalDefinition[] = [
         summary: "Estima retención 1%, impuesto 15%, exención Art. 311-1 ET (5.000 UVT) y saldo neto.",
         isFeatured: true,
       },
+      {
+        slug: "regimen-simple-vs-ordinario-colombia",
+        label: "Régimen Simple (RST) vs. Ordinario",
+        href: "/calculadoras/regimen-simple-vs-ordinario-colombia",
+        summary: "Compara impuesto anual, ICA consolidado, anticipos bimestrales y descuentos (0,5% / pensión).",
+        isFeatured: true,
+      },
+      {
+        slug: "remesas-pagos-freelancers-colombia",
+        label: "Remesas y Pagos Freelancers (USD a COP)",
+        href: "/calculadoras/remesas-pagos-freelancers-colombia",
+        summary: "Compara Global66, Wise, Payoneer y SWIFT por spread TRM, comisiones y 4x1000.",
+        isFeatured: true,
+      },
     ],
     subcategories: [
       {
@@ -443,7 +471,7 @@ export const GUIAS_FAQS: FaqEntry[] = [
       "Si necesitas disponibilidad inmediata (fondo de emergencia), una cuenta remunerada suele ser mejor; si no tocarás el dinero por 6 a 12 meses, compara ambos netos tras retención en la fuente (7% en cuentas vs. 4% en CDT) en nuestro comparador CDT vs. Cuenta.",
   },
   {
-    title: "¿Las 34 calculadoras y las guías del hub son gratuitas?",
+    title: "¿Las 38 calculadoras y las guías del hub son gratuitas?",
     description:
       "Sí. Todas las calculadoras, comparadores y artículos educativos de Monopolombiano son 100% gratuitos. Adicionalmente, en /recursos ofrecemos plantillas PRO en Excel/Google Sheets y diagnóstico financiero 1-a-1 opcional.",
   },

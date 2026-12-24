@@ -164,6 +164,30 @@ const items = [
     icon: "/icons/cdt.svg",
     href: "calculadoras/inversion-inmueble-arriendo-vs-renta-corta",
   },
+  {
+    title: "Régimen Simple vs. Ordinario",
+    subtitle: "🧾 Tarifas RST, 0,5% pagos y retenciones",
+    icon: "/icons/calculadora.svg",
+    href: "calculadoras/regimen-simple-vs-ordinario-colombia",
+  },
+  {
+    title: "Fondo Educación (USD vs. COP)",
+    subtitle: "🎓 Inflación educativa, TRM, CDT y ETF",
+    icon: "/icons/cdt.svg",
+    href: "calculadoras/fondo-educacion-universitaria-colombia",
+  },
+  {
+    title: "Remesas Freelancers (USD a COP)",
+    subtitle: "🌎 Global66, Wise, Payoneer y SWIFT",
+    icon: "/icons/dolar.svg",
+    href: "calculadoras/remesas-pagos-freelancers-colombia",
+  },
+  {
+    title: "Seguro con Ahorro vs. Inversión",
+    subtitle: "🛡️ Término + ETFs/CDT vs. póliza dotal",
+    icon: "/icons/cdt.svg",
+    href: "calculadoras/seguro-vida-ahorro-vs-inversion-colombia",
+  },
 ];
 
 // Carrusel infinito animado solo con CSS (.animate-marquee): antes se hacía

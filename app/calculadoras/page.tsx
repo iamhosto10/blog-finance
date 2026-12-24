@@ -275,6 +275,38 @@ const subcategories = [
     icon: "/assets/calculadoras/simuladorDeLeasingYVivienda.png",
     buttonText: "Simular",
   },
+  {
+    label: "Régimen Simple (RST) vs. Ordinario",
+    href: "/calculadoras/regimen-simple-vs-ordinario-colombia",
+    description:
+      "Compara impuesto anual, ICA consolidado, retenciones, anticipos bimestrales y descuentos (0,5% pagos electrónicos / pensión) para PN y SAS.",
+    icon: "/assets/calculadoras/calculadora4x1000.png",
+    buttonText: "Comparar",
+  },
+  {
+    label: "Fondo de Educación y Metas USD vs. COP",
+    href: "/calculadoras/fondo-educacion-universitaria-colombia",
+    description:
+      "Proyecta el costo futuro de universidad o posgrado ajustado por inflación educativa y TRM comparando Cuenta EA, CDT, ETFs y seguro prepagado.",
+    icon: "/assets/calculadoras/calculadoraDeAhorro.png",
+    buttonText: "Proyectar",
+  },
+  {
+    label: "Remesas y Pagos Freelancers (USD a COP)",
+    href: "/calculadoras/remesas-pagos-freelancers-colombia",
+    description:
+      "Compara cuánto COP neto recibes entre Global66, Wise, Payoneer y giro SWIFT bancario descontando spread sobre TRM, comisiones y 4x1000 (350 UVT).",
+    icon: "/assets/calculadoras/conversorDeDolares.png",
+    buttonText: "Comparar",
+  },
+  {
+    label: "Seguro de Vida con Ahorro vs. Inversión",
+    href: "/calculadoras/seguro-vida-ahorro-vs-inversion-colombia",
+    description:
+      "Evalúa comisiones anuales, rescate anticipado y patrimonio real entre un seguro dotal y separar seguro a término + ETFs (MGC), CDT o Cuenta EA.",
+    icon: "/assets/calculadoras/simuladorDeInversion.png",
+    buttonText: "Comparar",
+  },
 ];
 
 async function fetchProfitabilitySafe(): Promise<Partial<ProfitabilityRatesMap> | null> {

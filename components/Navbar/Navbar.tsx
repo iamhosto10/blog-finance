@@ -192,6 +192,22 @@ const menuItems = [
         label: "Inversión inmueble (Arriendo vs. Airbnb)",
         href: "/calculadoras/inversion-inmueble-arriendo-vs-renta-corta",
       },
+      {
+        label: "Régimen Simple (RST) vs. Ordinario",
+        href: "/calculadoras/regimen-simple-vs-ordinario-colombia",
+      },
+      {
+        label: "Fondo de educación (USD vs. COP)",
+        href: "/calculadoras/fondo-educacion-universitaria-colombia",
+      },
+      {
+        label: "Remesas y pagos freelancers (USD)",
+        href: "/calculadoras/remesas-pagos-freelancers-colombia",
+      },
+      {
+        label: "Seguro con ahorro vs. inversión",
+        href: "/calculadoras/seguro-vida-ahorro-vs-inversion-colombia",
+      },
     ],
   },
   {

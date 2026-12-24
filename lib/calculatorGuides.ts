@@ -37,7 +37,11 @@ export type CalculatorSlug =
   | "abonos-extra-hipoteca-colombia"
   | "ganancia-ocasional-e-inmuebles-colombia"
   | "libertad-financiera-colombia"
-  | "inversion-inmueble-arriendo-vs-renta-corta";
+  | "inversion-inmueble-arriendo-vs-renta-corta"
+  | "regimen-simple-vs-ordinario-colombia"
+  | "fondo-educacion-universitaria-colombia"
+  | "remesas-pagos-freelancers-colombia"
+  | "seguro-vida-ahorro-vs-inversion-colombia";
 
 export interface GuideCategoryLink {
   label: string;
@@ -618,6 +622,78 @@ const CALCULATOR_GUIDE_PROFILES: Record<CalculatorSlug, CalculatorGuideProfile> 
       },
     ],
     keywords: ["vivienda", "arriendo", "inmueble", "hipoteca", "rentabilidad", "cdt", "inversion", "casa"],
+  },
+  "regimen-simple-vs-ordinario-colombia": {
+    sectionTitle: "Guías sobre impuestos, Régimen Simple, retención e independientes en Colombia",
+    sectionSubtitle:
+      "Optimiza tu carga tributaria, declaración de renta y aportes de seguridad social según tu actividad económica.",
+    categoryLinks: [
+      {
+        label: "Impuestos en Colombia",
+        href: "/economia-hoy/impuestos",
+        description: "Régimen Simple, renta, UVT, retención en la fuente y 4x1000.",
+      },
+      {
+        label: "Bancos en Colombia",
+        href: "/economia-hoy/bancos-en-colombia",
+        description: "Dónde parquear el flujo de caja libre de retenciones mientras pagas anticipos.",
+      },
+    ],
+    keywords: ["regimen simple", "impuesto", "renta", "dian", "retencion", "uvt", "independiente", "freelance"],
+  },
+  "fondo-educacion-universitaria-colombia": {
+    sectionTitle: "Guías sobre ahorro a largo plazo, inversión en ETFs y dólar en Colombia",
+    sectionSubtitle:
+      "Aprende a combinar CDTs, cuentas EA y ETFs en dólares para financiar metas educativas sin perder poder adquisitivo.",
+    categoryLinks: [
+      {
+        label: "Inversión en Colombia",
+        href: "/finanzas-personales/inversion",
+        description: "ETFs globales, interés compuesto y portafolios de largo plazo.",
+      },
+      {
+        label: "Ahorro y presupuesto",
+        href: "/finanzas-personales/ahorro-y-presupuesto",
+        description: "Cómo automatizar aportes mensuales para metas familiares y fondo de emergencia.",
+      },
+    ],
+    keywords: ["educacion", "universidad", "ahorro", "etf", "dolar", "trm", "cdt", "inversion"],
+  },
+  "remesas-pagos-freelancers-colombia": {
+    sectionTitle: "Guías sobre dólares, remesas, Global66 e ingresos freelance en Colombia",
+    sectionSubtitle:
+      "Optimiza el tipo de cambio sobre TRM, evita sobrecostos SWIFT y ordena tu PILA e impuestos al cobrar del exterior.",
+    categoryLinks: [
+      {
+        label: "Dinero en el extranjero",
+        href: "/tips-financieros/manejo-de-dinero-en-el-extranjero",
+        description: "Remesas, cuentas multimoneda, TRM y pagos internacionales sin sobrecostos.",
+      },
+      {
+        label: "Bancos en Colombia",
+        href: "/economia-hoy/bancos-en-colombia",
+        description: "Cuentas remuneradas y billeteras digitales para estacionar tu liquidez.",
+      },
+    ],
+    keywords: ["dolar", "trm", "remesa", "global66", "freelance", "extranjero", "4x1000", "banco"],
+  },
+  "seguro-vida-ahorro-vs-inversion-colombia": {
+    sectionTitle: "Guías sobre inversión en ETFs, CDTs, pensiones voluntarias y protección en Colombia",
+    sectionSubtitle:
+      "Compara vehículos de largo plazo sin comisiones ocultas y decide cómo proteger a tu familia mientras construyes patrimonio.",
+    categoryLinks: [
+      {
+        label: "Inversión en Colombia",
+        href: "/finanzas-personales/inversion",
+        description: "ETFs globales, CDTs, interés compuesto y comisiones reales.",
+      },
+      {
+        label: "Educación financiera",
+        href: "/finanzas-personales/educacion-financiera",
+        description: "Criterios prácticos para comparar seguros, ahorro y portafolios.",
+      },
+    ],
+    keywords: ["seguro", "inversion", "etf", "cdt", "comision", "patrimonio", "ahorro", "rentabilidad"],
   },
 };
 
