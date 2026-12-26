@@ -188,6 +188,18 @@ const items = [
     icon: "/icons/cdt.svg",
     href: "calculadoras/seguro-vida-ahorro-vs-inversion-colombia",
   },
+  {
+    title: "ICETEX vs. Crédito Bancario",
+    subtitle: "🎓 Tasa IPC, gracia y abonos a capital",
+    icon: "/icons/credito.svg",
+    href: "calculadoras/credito-educativo-icetex-vs-banco",
+  },
+  {
+    title: "Costo Empleado vs. Servicios",
+    subtitle: "💼 Nómina 2026 (Art. 114-1) vs. honorarios",
+    icon: "/icons/calculadora.svg",
+    href: "calculadoras/costo-empleado-vs-prestacion-servicios",
+  },
 ];
 
 // Carrusel infinito animado solo con CSS (.animate-marquee): antes se hacía

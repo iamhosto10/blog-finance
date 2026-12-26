@@ -71,6 +71,8 @@ const structure = {
     "fondo-educacion-universitaria-colombia",
     "remesas-pagos-freelancers-colombia",
     "seguro-vida-ahorro-vs-inversion-colombia",
+    "credito-educativo-icetex-vs-banco",
+    "costo-empleado-vs-prestacion-servicios",
   ],
 };
 

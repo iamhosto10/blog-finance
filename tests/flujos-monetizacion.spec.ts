@@ -952,4 +952,50 @@ test.describe("Flujos críticos de monetización y comparadores", () => {
       /Término/i,
     );
   });
+
+  test("Simulador Crédito Educativo ICETEX vs. Banco y Costo Empleado vs. Prestación de Servicios", async ({
+    page,
+  }) => {
+    await page.goto(
+      "http://localhost:3000/calculadoras/credito-educativo-icetex-vs-banco",
+    );
+    await expect(
+      page.locator("#simulador-credito-educativo-titulo"),
+    ).toBeVisible();
+    await expect(page.getByTestId("education-credit-verdict")).toBeVisible();
+    await expect(
+      page.getByTestId("education-credit-total-tuition"),
+    ).toBeVisible();
+    await expect(
+      page.getByTestId("education-credit-card-icetex"),
+    ).toBeVisible();
+
+    await page
+      .getByRole("button", { name: /Pregrado con abono extra \$300\.000\/mes/i })
+      .click();
+    await expect(page.getByTestId("education-credit-verdict")).toContainText(
+      /COP/i,
+    );
+
+    await page.goto(
+      "http://localhost:3000/calculadoras/costo-empleado-vs-prestacion-servicios",
+    );
+    await expect(
+      page.locator("#simulador-costo-empleado-titulo"),
+    ).toBeVisible();
+    await expect(page.getByTestId("employer-hiring-verdict")).toBeVisible();
+    await expect(
+      page.getByTestId("employer-hiring-labor-total"),
+    ).toBeVisible();
+    await expect(
+      page.getByTestId("employer-hiring-contractor-total"),
+    ).toBeVisible();
+
+    await page
+      .getByRole("button", { name: /Cargo Senior \$18\.000\.000/i })
+      .click();
+    await expect(page.getByTestId("employer-hiring-verdict")).toContainText(
+      /nómina/i,
+    );
+  });
 });

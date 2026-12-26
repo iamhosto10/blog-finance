@@ -208,6 +208,14 @@ const menuItems = [
         label: "Seguro con ahorro vs. inversión",
         href: "/calculadoras/seguro-vida-ahorro-vs-inversion-colombia",
       },
+      {
+        label: "Crédito educativo ICETEX vs. banco",
+        href: "/calculadoras/credito-educativo-icetex-vs-banco",
+      },
+      {
+        label: "Costo empleado vs. servicios",
+        href: "/calculadoras/costo-empleado-vs-prestacion-servicios",
+      },
     ],
   },
   {
