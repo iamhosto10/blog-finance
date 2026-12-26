@@ -307,6 +307,22 @@ const subcategories = [
     icon: "/assets/calculadoras/simuladorDeInversion.png",
     buttonText: "Comparar",
   },
+  {
+    label: "Crédito Educativo ICETEX vs. Banco",
+    href: "/calculadoras/credito-educativo-icetex-vs-banco",
+    description:
+      "Compara tasa IPC + spread, período de gracia, capitalización en época de estudios y abonos extra a capital entre ICETEX, crédito bancario y libre inversión.",
+    icon: "/assets/calculadoras/calculadoraDeCredito.png",
+    buttonText: "Simular",
+  },
+  {
+    label: "Costo Empleado vs. Prestación de Servicios",
+    href: "/calculadoras/costo-empleado-vs-prestacion-servicios",
+    description:
+      "Calcula el costo real de nómina (salud, pensión 12%, ARL, Caja, SENA/ICBF con Art. 114-1 ET, prima, cesantías y vacaciones) frente a honorarios.",
+    icon: "/assets/calculadoras/calculadora4x1000.png",
+    buttonText: "Calcular",
+  },
 ];
 
 async function fetchProfitabilitySafe(): Promise<Partial<ProfitabilityRatesMap> | null> {

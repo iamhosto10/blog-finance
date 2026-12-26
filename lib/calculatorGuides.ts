@@ -41,7 +41,9 @@ export type CalculatorSlug =
   | "regimen-simple-vs-ordinario-colombia"
   | "fondo-educacion-universitaria-colombia"
   | "remesas-pagos-freelancers-colombia"
-  | "seguro-vida-ahorro-vs-inversion-colombia";
+  | "seguro-vida-ahorro-vs-inversion-colombia"
+  | "credito-educativo-icetex-vs-banco"
+  | "costo-empleado-vs-prestacion-servicios";
 
 export interface GuideCategoryLink {
   label: string;
@@ -694,6 +696,42 @@ const CALCULATOR_GUIDE_PROFILES: Record<CalculatorSlug, CalculatorGuideProfile> 
       },
     ],
     keywords: ["seguro", "inversion", "etf", "cdt", "comision", "patrimonio", "ahorro", "rentabilidad"],
+  },
+  "credito-educativo-icetex-vs-banco": {
+    sectionTitle: "Guías sobre crédito educativo, deudas, ahorro universitario y tasas en Colombia",
+    sectionSubtitle:
+      "Compara modalidades de financiación académica, evita la capitalización innecesaria y organiza tus abonos a capital.",
+    categoryLinks: [
+      {
+        label: "Deudas y créditos",
+        href: "/finanzas-personales/deudas-y-creditos",
+        description: "Cómo comparar tasas EA, períodos de gracia y abonos extraordinarios.",
+      },
+      {
+        label: "Tasas de interés",
+        href: "/economia-hoy/tasas-de-interes",
+        description: "Impacto de la inflación (IPC) y tasas bancarias en tus créditos.",
+      },
+    ],
+    keywords: ["credito", "deuda", "tasa", "educacion", "universidad", "interes", "ahorro"],
+  },
+  "costo-empleado-vs-prestacion-servicios": {
+    sectionTitle: "Guías sobre nómina, impuestos, PILA y flujo de caja para emprendedores en Colombia",
+    sectionSubtitle:
+      "Calcula prestaciones sociales, retención, PILA independiente y régimen tributario antes de contratar equipo.",
+    categoryLinks: [
+      {
+        label: "Impuestos en Colombia",
+        href: "/economia-hoy/impuestos",
+        description: "Art. 114-1 ET, Régimen Simple, retención y obligaciones de empleadores.",
+      },
+      {
+        label: "Educación financiera",
+        href: "/finanzas-personales/educacion-financiera",
+        description: "Decisiones laborales y de contratación para PYMEs e independientes.",
+      },
+    ],
+    keywords: ["empleado", "nomina", "salario", "freelance", "impuesto", "pila", "prestaciones"],
   },
 };
 

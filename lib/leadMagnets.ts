@@ -37,7 +37,9 @@ export type CalculatorCtaId =
   | "regimen-simple"
   | "fondo-educacion"
   | "remesas-freelancers"
-  | "seguro-vida-ahorro";
+  | "seguro-vida-ahorro"
+  | "credito-educativo"
+  | "costo-empleado-vs-servicios";
 
 export interface CalculatorCtaConfig {
   id: CalculatorCtaId;
@@ -602,6 +604,44 @@ export const LEAD_MAGNETS: Record<string, BuiltInLeadMagnet> = {
         ["Simula tu caso en https://monopolombiano.com/calculadoras/seguro-vida-ahorro-vs-inversion-colombia", "", "", "", ""],
       ]),
   },
+  "guia-credito-educativo-icetex-colombia": {
+    slug: "guia-credito-educativo-icetex-colombia",
+    title: "Evaluador Gratis: Crédito Educativo ICETEX vs. Crédito Bancario en Colombia",
+    filename: "monopolombiano-credito-educativo-icetex-vs-banco.csv",
+    contentType: "text/csv; charset=utf-8",
+    buildContent: () =>
+      toCsv([
+        ["MONOPOLOMBIANO.COM — SIMULADOR CRÉDITO EDUCATIVO ICETEX VS. BANCO", "", "", "", ""],
+        ["Instrucciones: Evalúa tasa IPC + spread, capitalización en estudios, período de gracia y abonos extra a capital antes de financiar tu carrera o posgrado.", "", "", "", ""],
+        ["", "", "", "", ""],
+        ["Alternativa", "Tasa de referencia", "Pago en estudios", "Riesgo de capitalización", "Recomendación"],
+        ["ICETEX (IPC + 0% a 2%)", "IPC + spread real", "0% / 25% / intereses", "Alto si no pagas intereses en estudio", "Ahorra intereses si abonas intereses mientras estudias"],
+        ["Crédito Educativo Bancario", "15% - 20% EA", "Cuota inmediata mensual", "Bajo (amortizas desde mes 1)", "Útil si la familia puede cubrir cuota mensual en estudios"],
+        ["Crédito Libre Inversión", "20% - 26% EA", "Cuota inmediata mensual", "Bajo, pero tasa muy costosa", "Evitar salvo montos pequeños o de muy corto plazo"],
+        ["", "", "", "", ""],
+        ["Simula tu carrera en https://monopolombiano.com/calculadoras/credito-educativo-icetex-vs-banco", "", "", "", ""],
+      ]),
+  },
+  "guia-costo-empleado-vs-servicios-colombia": {
+    slug: "guia-costo-empleado-vs-servicios-colombia",
+    title: "Matriz Gratis: Costo de Contratar un Empleado vs. Prestación de Servicios (2026)",
+    filename: "monopolombiano-costo-empleado-vs-prestacion-servicios.csv",
+    contentType: "text/csv; charset=utf-8",
+    buildContent: () =>
+      toCsv([
+        ["MONOPOLOMBIANO.COM — COSTO DE CONTRATAR UN EMPLEADO VS. PRESTACIÓN DE SERVICIOS (2026)", "", "", "", ""],
+        ["Instrucciones: Estima la carga prestacional y parafiscal real (incluyendo exoneración Art. 114-1 ET <10 SMMLV) y valida riesgo de contrato realidad.", "", "", "", ""],
+        ["", "", "", "", ""],
+        ["Concepto empleador", "Tarifa / Regla 2026", "Base de cálculo", "Aplica si <10 SMMLV (Art. 114-1)", "Observación"],
+        ["Pensión empleador", "12,00%", "IBC (70% en integral)", "SI", "Obligatoria en todo contrato laboral"],
+        ["Salud empleador", "8,50%", "IBC", "EXONERADO (0%)", "Aplica si gana >=10 SMMLV o sin exoneración"],
+        ["Caja de Compensación (CCF)", "4,00%", "IBC", "SI", "No exonerada por Art. 114-1 ET"],
+        ["SENA (2%) + ICBF (3%)", "5,00%", "IBC", "EXONERADO (0%)", "Aplica si gana >=10 SMMLV"],
+        ["Prima + Cesantías + Intereses + Vacaciones", "21,83% aprox.", "Salario (+ auxilio excepto vacaciones)", "SI (en ordinario)", "En integral solo aplica 4,17% de vacaciones"],
+        ["", "", "", "", ""],
+        ["Simula tu nómina en https://monopolombiano.com/calculadoras/costo-empleado-vs-prestacion-servicios", "", "", "", ""],
+      ]),
+  },
 };
 
 export interface FreeLeadMagnetOption {
@@ -755,6 +795,18 @@ export const FREE_LEAD_MAGNET_OPTIONS: FreeLeadMagnetOption[] = [
     badge: "Seguro vs. ETF/CDT",
     title: "Matriz Seguro de Vida con Ahorro vs. Inversión Directa",
     summary: "Compara comisiones anuales, rescate anticipado y patrimonio neto separando seguro a término.",
+  },
+  {
+    slug: "guia-credito-educativo-icetex-colombia",
+    badge: "ICETEX vs. Banco",
+    title: "Evaluador Crédito Educativo ICETEX vs. Crédito Bancario",
+    summary: "Mide capitalización de intereses en estudios, período de gracia y abonos extra a capital.",
+  },
+  {
+    slug: "guia-costo-empleado-vs-servicios-colombia",
+    badge: "Nómina vs. Servicios",
+    title: "Matriz Costo Real de Empleado vs. Prestación de Servicios",
+    summary: "Desglosa carga prestacional, parafiscales Art. 114-1 ET y riesgo de contrato realidad.",
   },
 ];
 
@@ -1130,6 +1182,30 @@ export const CALCULATOR_CTA_CONFIG: Record<CalculatorCtaId, CalculatorCtaConfig>
     proProductId: "diagnostico-financiero-1a1",
     proHref: "/recursos#diagnostico-financiero-1a1",
     proLabel: "Diagnóstico 1-a-1 para tu portafolio ($110.000 COP)",
+  },
+  "credito-educativo": {
+    id: "credito-educativo",
+    leadMagnetSlug: "guia-credito-educativo-icetex-colombia",
+    badge: "Evaluador universitario gratis",
+    headline: "Evita que la capitalización de intereses duplique tu deuda educativa",
+    description:
+      "Descarga gratis la matriz en Excel/Sheets (.CSV) para comparar ICETEX (IPC + spread), crédito bancario y un plan de abonos extra al graduarte.",
+    buttonLabel: "Descargar matriz crédito educativo (.CSV)",
+    proProductId: "plantilla-finanzas-colombia",
+    proHref: "/recursos#plantilla-finanzas-colombia",
+    proLabel: "Ver Plantilla Maestra PRO ($39.000 COP)",
+  },
+  "costo-empleado-vs-servicios": {
+    id: "costo-empleado-vs-servicios",
+    leadMagnetSlug: "guia-costo-empleado-vs-servicios-colombia",
+    badge: "Matriz PYME 2026 gratis",
+    headline: "Presupuesta tu nómina real en Colombia y evita riesgos de contrato realidad",
+    description:
+      "Descarga gratis la hoja en Excel/Sheets (.CSV) con seguridad social, parafiscales Art. 114-1 ET, prestaciones sociales y comparación contra prestación de servicios.",
+    buttonLabel: "Descargar matriz costo laboral (.CSV)",
+    proProductId: "diagnostico-financiero-1a1",
+    proHref: "/recursos#diagnostico-financiero-1a1",
+    proLabel: "Diagnóstico 1-a-1 para tu flujo ($110.000 COP)",
   },
 };
 

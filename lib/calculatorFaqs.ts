@@ -30,7 +30,9 @@ export type NonBankCalculatorFaqKey =
   | "regimen-simple-vs-ordinario-colombia"
   | "fondo-educacion-universitaria-colombia"
   | "remesas-pagos-freelancers-colombia"
-  | "seguro-vida-ahorro-vs-inversion-colombia";
+  | "seguro-vida-ahorro-vs-inversion-colombia"
+  | "credito-educativo-icetex-vs-banco"
+  | "costo-empleado-vs-prestacion-servicios";
 
 export const CALCULATOR_FAQS: Record<NonBankCalculatorFaqKey, FaqEntry[]> = {
   "calculadora-de-rentabilidad": [
@@ -621,6 +623,40 @@ export const CALCULATOR_FAQS: Record<NonBankCalculatorFaqKey, FaqEntry[]> = {
       title: "¿Qué pasa si cancelo un seguro de vida con ahorro antes de cumplir el plazo?",
       description:
         "Las pólizas combinadas aplican tablas de rescate o cargos por cancelación anticipada especialmente durante los primeros 5 a 10 años, por lo que podrías recibir menos capital del aportado. En cambio, un CDT escalonado, una cuenta EA o ETFs líquidos conservan tu liquidez separada de la póliza.",
+    },
+  ],
+  "credito-educativo-icetex-vs-banco": [
+    {
+      title: "¿Conviene más ICETEX o un crédito educativo bancario en Colombia?",
+      description:
+        "ICETEX suele tener tasas más bajas ligadas al IPC y período de gracia tras graduarse, pero si no pagas intereses mientras estudias el saldo se capitaliza. El crédito bancario cobra mayor tasa EA y exige cuota desde el primer semestre, pero evitas que la deuda crezca durante la carrera.",
+    },
+    {
+      title: "¿Qué significa capitalizar intereses en el ICETEX?",
+      description:
+        "Significa que los intereses causados durante los semestres de estudio y el período de gracia que no se pagan mensualmente se suman al capital adeudado al graduarse, generando intereses sobre un saldo mayor durante la etapa de amortización.",
+    },
+    {
+      title: "¿Puedo hacer abonos extra a capital al ICETEX o al banco sin penalidad?",
+      description:
+        "Sí. En Colombia los créditos educativos permiten abonos extraordinarios a capital para reducir el plazo total o bajar el valor de la cuota sin sanciones por prepago en las líneas vigentes.",
+    },
+  ],
+  "costo-empleado-vs-prestacion-servicios": [
+    {
+      title: "¿Cuánto cuesta en total contratar un empleado con salario mínimo en Colombia en 2026?",
+      description:
+        "Con el SMMLV 2026 ($1.750.905 COP) y auxilio de transporte ($249.095 COP), aplicando exoneración del Art. 114-1 ET, el costo mensual total incluyendo pensión (12%), ARL, Caja (4%), prima, cesantías, intereses, vacaciones y dotación ronda los $2,7 a $2,8 millones COP mensuales (~55% sobre el básico).",
+    },
+    {
+      title: "¿Cuándo aplica la exoneración de aportes del Art. 114-1 del Estatuto Tributario?",
+      description:
+        "Las sociedades y empleadores con dos o más trabajadores quedan exonerados de aportar 8,5% de salud, 2% de SENA y 3% de ICBF por cada empleado que devengue menos de 10 SMMLV ($17.509.050 COP en 2026). Si el salario iguala o supera 10 SMMLV, esos aportes vuelven a causarse.",
+    },
+    {
+      title: "¿Cuándo existe riesgo de contrato realidad en prestación de servicios?",
+      description:
+        "Cuando se configuran los tres elementos del Art. 23 CST: prestación personal del servicio, remuneración y subordinación continua (cumplimiento de horario fijo, órdenes directas o exclusividad). En ese caso la empresa se expone a pagar retroactivamente prestaciones, aportes e indemnizaciones.",
     },
   ],
 };

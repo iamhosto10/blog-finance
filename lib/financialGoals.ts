@@ -266,6 +266,13 @@ export const FINANCIAL_GOALS: FinancialGoalDefinition[] = [
         summary: "Calcula cuota, SOAT, todo riesgo, impuesto, depreciación y costo de oportunidad.",
         isFeatured: true,
       },
+      {
+        slug: "credito-educativo-icetex-vs-banco",
+        label: "Crédito Educativo ICETEX vs. Banco",
+        href: "/calculadoras/credito-educativo-icetex-vs-banco",
+        summary: "Evalúa tasa IPC + spread, período de gracia, capitalización y abonos extra a capital.",
+        isFeatured: true,
+      },
     ],
     subcategories: [
       {
@@ -431,6 +438,13 @@ export const FINANCIAL_GOALS: FinancialGoalDefinition[] = [
         summary: "Compara Global66, Wise, Payoneer y SWIFT por spread TRM, comisiones y 4x1000.",
         isFeatured: true,
       },
+      {
+        slug: "costo-empleado-vs-prestacion-servicios",
+        label: "Costo Empleado vs. Prestación de Servicios",
+        href: "/calculadoras/costo-empleado-vs-prestacion-servicios",
+        summary: "Desglosa nómina total (Art. 114-1 ET, prestaciones, ARL) frente a honorarios.",
+        isFeatured: true,
+      },
     ],
     subcategories: [
       {
@@ -471,7 +485,7 @@ export const GUIAS_FAQS: FaqEntry[] = [
       "Si necesitas disponibilidad inmediata (fondo de emergencia), una cuenta remunerada suele ser mejor; si no tocarás el dinero por 6 a 12 meses, compara ambos netos tras retención en la fuente (7% en cuentas vs. 4% en CDT) en nuestro comparador CDT vs. Cuenta.",
   },
   {
-    title: "¿Las 38 calculadoras y las guías del hub son gratuitas?",
+    title: "¿Las 40 calculadoras y las guías del hub son gratuitas?",
     description:
       "Sí. Todas las calculadoras, comparadores y artículos educativos de Monopolombiano son 100% gratuitos. Adicionalmente, en /recursos ofrecemos plantillas PRO en Excel/Google Sheets y diagnóstico financiero 1-a-1 opcional.",
   },

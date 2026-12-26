@@ -51,6 +51,27 @@ export function resolveLeadMagnetForSource(source: string): {
   const isCalculatorLead = normalized.startsWith("calc_");
 
   if (
+    normalized.includes("credito-educativo") ||
+    normalized.includes("icetex")
+  ) {
+    return {
+      leadMagnet: LEAD_MAGNETS["guia-credito-educativo-icetex-colombia"],
+      isCalculatorLead,
+    };
+  }
+
+  if (
+    normalized.includes("costo-empleado") ||
+    normalized.includes("empleador") ||
+    normalized.includes("prestacion-servicios")
+  ) {
+    return {
+      leadMagnet: LEAD_MAGNETS["guia-costo-empleado-vs-servicios-colombia"],
+      isCalculatorLead,
+    };
+  }
+
+  if (
     normalized.includes("remesa") ||
     normalized.includes("wise") ||
     normalized.includes("payoneer") ||
