@@ -216,6 +216,14 @@ const menuItems = [
         label: "Costo empleado vs. servicios",
         href: "/calculadoras/costo-empleado-vs-prestacion-servicios",
       },
+      {
+        label: "Crédito dólares vs. pesos",
+        href: "/calculadoras/credito-dolares-vs-pesos-colombia",
+      },
+      {
+        label: "Impuesto a dividendos",
+        href: "/calculadoras/impuesto-dividendos-colombia",
+      },
     ],
   },
   {

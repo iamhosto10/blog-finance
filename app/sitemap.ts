@@ -73,6 +73,8 @@ const structure = {
     "seguro-vida-ahorro-vs-inversion-colombia",
     "credito-educativo-icetex-vs-banco",
     "costo-empleado-vs-prestacion-servicios",
+    "credito-dolares-vs-pesos-colombia",
+    "impuesto-dividendos-colombia",
   ],
 };
 

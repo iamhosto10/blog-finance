@@ -43,7 +43,9 @@ export type CalculatorSlug =
   | "remesas-pagos-freelancers-colombia"
   | "seguro-vida-ahorro-vs-inversion-colombia"
   | "credito-educativo-icetex-vs-banco"
-  | "costo-empleado-vs-prestacion-servicios";
+  | "costo-empleado-vs-prestacion-servicios"
+  | "credito-dolares-vs-pesos-colombia"
+  | "impuesto-dividendos-colombia";
 
 export interface GuideCategoryLink {
   label: string;
@@ -732,6 +734,42 @@ const CALCULATOR_GUIDE_PROFILES: Record<CalculatorSlug, CalculatorGuideProfile> 
       },
     ],
     keywords: ["empleado", "nomina", "salario", "freelance", "impuesto", "pila", "prestaciones"],
+  },
+  "credito-dolares-vs-pesos-colombia": {
+    sectionTitle: "Guías sobre dólar TRM, créditos, tasas y riesgo cambiario en Colombia",
+    sectionSubtitle:
+      "Evalúa cómo afecta la TRM a tus deudas, compara tasas EA en pesos y protege tu flujo de caja.",
+    categoryLinks: [
+      {
+        label: "Deudas y créditos",
+        href: "/finanzas-personales/deudas-y-creditos",
+        description: "Estrategias para comparar tasas EA, plazos y costo financiero real.",
+      },
+      {
+        label: "Dinero en el extranjero",
+        href: "/tips-financieros/manejo-de-dinero-en-el-extranjero",
+        description: "Cómo manejar TRM, pagos en USD y evitar spreads ocultos.",
+      },
+    ],
+    keywords: ["dolar", "trm", "credito", "tasa", "deuda", "inversion", "extranjero"],
+  },
+  "impuesto-dividendos-colombia": {
+    sectionTitle: "Guías sobre impuestos DIAN, declaración de renta e inversión en Colombia",
+    sectionSubtitle:
+      "Entiende retención en la fuente, tabla Art. 241 ET, dividendos SAS y optimización tributaria.",
+    categoryLinks: [
+      {
+        label: "Impuestos en Colombia",
+        href: "/economia-hoy/impuestos",
+        description: "Ley 2277, UVT, retenciones y planeación fiscal para personas y SAS.",
+      },
+      {
+        label: "Inversión",
+        href: "/finanzas-personales/inversion",
+        description: "Estrategias en acciones, ETFs, CDTs y cuentas remuneradas.",
+      },
+    ],
+    keywords: ["impuesto", "renta", "dian", "uvt", "inversion", "retencion", "accion"],
   },
 };
 

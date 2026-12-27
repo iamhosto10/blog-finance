@@ -998,4 +998,43 @@ test.describe("Flujos críticos de monetización y comparadores", () => {
       /nómina/i,
     );
   });
+
+  test("Simulador Crédito en Dólares vs. Pesos y Calculadora de Impuesto por Dividendos (Ley 2277)", async ({
+    page,
+  }) => {
+    await page.goto(
+      "http://localhost:3000/calculadoras/credito-dolares-vs-pesos-colombia",
+    );
+    await expect(
+      page.locator("#simulador-credito-usd-vs-cop-titulo"),
+    ).toBeVisible();
+    await expect(page.getByTestId("usd-cop-credit-verdict")).toBeVisible();
+    await expect(page.getByTestId("usd-cop-card-cop")).toBeVisible();
+    await expect(page.getByTestId("usd-cop-card-usd")).toBeVisible();
+    await expect(page.getByTestId("usd-cop-stress-box")).toBeVisible();
+
+    await page
+      .getByRole("button", { name: /Estrés cambiario \(devaluación 12%\/año\)/i })
+      .click();
+    await expect(page.getByTestId("usd-cop-credit-verdict")).toContainText(
+      /Pesos/i,
+    );
+
+    await page.goto(
+      "http://localhost:3000/calculadoras/impuesto-dividendos-colombia",
+    );
+    await expect(
+      page.locator("#simulador-impuesto-dividendos-titulo"),
+    ).toBeVisible();
+    await expect(page.getByTestId("dividend-net-pocket")).toBeVisible();
+    await expect(page.getByTestId("dividend-withholding-source")).toBeVisible();
+    await expect(page.getByTestId("dividend-total-tax")).toBeVisible();
+
+    await page
+      .getByRole("button", { name: /Dividendo \$45M/i })
+      .click();
+    await expect(page.getByTestId("dividend-withholding-source")).toContainText(
+      "$ 0",
+    );
+  });
 });

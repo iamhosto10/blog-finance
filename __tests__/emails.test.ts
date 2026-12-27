@@ -182,6 +182,14 @@ describe("Correos automáticos de bienvenida y confirmación (Resend)", () => {
     const costoEmpleado = resolveLeadMagnetForSource("calc_costo-empleado-vs-servicios_lead_magnet");
     expect(costoEmpleado.isCalculatorLead).toBe(true);
     expect(costoEmpleado.leadMagnet.slug).toBe("guia-costo-empleado-vs-servicios-colombia");
+
+    const creditoUsd = resolveLeadMagnetForSource("calc_credito-usd-vs-cop_lead_magnet");
+    expect(creditoUsd.isCalculatorLead).toBe(true);
+    expect(creditoUsd.leadMagnet.slug).toBe("guia-credito-usd-vs-cop-colombia");
+
+    const dividendos = resolveLeadMagnetForSource("calc_impuesto-dividendos_lead_magnet");
+    expect(dividendos.isCalculatorLead).toBe(true);
+    expect(dividendos.leadMagnet.slug).toBe("guia-impuesto-dividendos-colombia");
   });
 
   it("escapa HTML en las plantillas de confirmación de /recursos y /anunciate", () => {

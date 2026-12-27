@@ -32,7 +32,9 @@ export type NonBankCalculatorFaqKey =
   | "remesas-pagos-freelancers-colombia"
   | "seguro-vida-ahorro-vs-inversion-colombia"
   | "credito-educativo-icetex-vs-banco"
-  | "costo-empleado-vs-prestacion-servicios";
+  | "costo-empleado-vs-prestacion-servicios"
+  | "credito-dolares-vs-pesos-colombia"
+  | "impuesto-dividendos-colombia";
 
 export const CALCULATOR_FAQS: Record<NonBankCalculatorFaqKey, FaqEntry[]> = {
   "calculadora-de-rentabilidad": [
@@ -657,6 +659,40 @@ export const CALCULATOR_FAQS: Record<NonBankCalculatorFaqKey, FaqEntry[]> = {
       title: "¿Cuándo existe riesgo de contrato realidad en prestación de servicios?",
       description:
         "Cuando se configuran los tres elementos del Art. 23 CST: prestación personal del servicio, remuneración y subordinación continua (cumplimiento de horario fijo, órdenes directas o exclusividad). En ese caso la empresa se expone a pagar retroactivamente prestaciones, aportes e indemnizaciones.",
+    },
+  ],
+  "credito-dolares-vs-pesos-colombia": [
+    {
+      title: "¿Cuándo conviene tomar un crédito o leasing en dólares en lugar de pesos?",
+      description:
+        "Suele convenir únicamente cuando la devaluación anual promedio del peso frente al dólar durante la vida del crédito más el spread cambiario resulta inferior a la brecha entre la tasa EA en pesos y la tasa EA en dólares, o cuando tienes ingresos directos en USD (cobertura natural).",
+    },
+    {
+      title: "¿Qué pasa con mi deuda en dólares si la TRM sube de golpe un 15%?",
+      description:
+        "Tanto tu cuota mensual convertida a pesos como el saldo insoluto equivalente en COP suben en esa misma proporción, pudiendo borrar en pocos meses todo el ahorro inicial obtenido por tener una tasa nominal más baja en USD.",
+    },
+    {
+      title: "¿Puedo cubrir el riesgo cambiario de un crédito en dólares en Colombia?",
+      description:
+        "Sí. Empresas y prestatarios pueden evaluar coberturas cambiarias (forwards peso/dólar) con su banco o mantener un fondo de reserva líquido en cuenta remunerada EA equivalente a varios meses de cuota para absorber picos temporales de la TRM.",
+    },
+  ],
+  "impuesto-dividendos-colombia": [
+    {
+      title: "¿Cuánto pagan de impuesto los dividendos en Colombia según la Ley 2277?",
+      description:
+        "Para personas naturales residentes, los dividendos no gravados se suman a la renta líquida cedular y tributan según la tabla del Art. 241 ET (0% a 39%), aplicando un descuento tributario del 19% sobre el exceso de 1.090 UVT (Art. 254-1 ET). Además sufren retención anticipada del 15% al pago sobre el monto que supere 1.090 UVT.",
+    },
+    {
+      title: "¿Cuál es la diferencia entre dividendos gravados y no gravados?",
+      description:
+        "Los no gravados provienen de utilidades que ya pagaron impuesto de renta (35%) en cabeza de la sociedad colombiana. Los gravados no pagaron impuesto en la empresa, por lo que primero sufren el 35% del Art. 240 ET y sobre el 65% restante aplica la tabla de dividendos del accionista.",
+    },
+    {
+      title: "¿Cómo tributan los dividendos de acciones o ETFs del exterior en Colombia?",
+      description:
+        "Un residente fiscal colombiano debe incluirlos en su declaración de renta bajo la tabla Art. 241 ET y puede descontar la retención efectivamente pagada en el exterior (Art. 254 ET) hasta el límite del impuesto colombiano atribuible a ese dividendo.",
     },
   ],
 };

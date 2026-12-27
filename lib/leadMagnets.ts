@@ -39,7 +39,9 @@ export type CalculatorCtaId =
   | "remesas-freelancers"
   | "seguro-vida-ahorro"
   | "credito-educativo"
-  | "costo-empleado-vs-servicios";
+  | "costo-empleado-vs-servicios"
+  | "credito-usd-vs-cop"
+  | "impuesto-dividendos";
 
 export interface CalculatorCtaConfig {
   id: CalculatorCtaId;
@@ -642,6 +644,43 @@ export const LEAD_MAGNETS: Record<string, BuiltInLeadMagnet> = {
         ["Simula tu nómina en https://monopolombiano.com/calculadoras/costo-empleado-vs-prestacion-servicios", "", "", "", ""],
       ]),
   },
+  "guia-credito-usd-vs-cop-colombia": {
+    slug: "guia-credito-usd-vs-cop-colombia",
+    title: "Matriz Gratis: Crédito y Leasing en Dólares (USD) vs. Pesos (COP)",
+    filename: "monopolombiano-credito-dolares-vs-pesos-colombia.csv",
+    contentType: "text/csv; charset=utf-8",
+    buildContent: () =>
+      toCsv([
+        ["MONOPOLOMBIANO.COM — CRÉDITO Y LEASING EN DÓLARES (USD) VS. PESOS (COP)", "", "", "", ""],
+        ["Instrucciones: Evalúa tasa fija en pesos vs. deuda en USD sumando devaluación anual proyectada de TRM, spread cambiario y 4x1000.", "", "", "", ""],
+        ["", "", "", "", ""],
+        ["Variable a validar", "Crédito en Pesos (COP)", "Crédito en Dólares (USD)", "Riesgo clave", "Recomendación"],
+        ["Tasa nominal / EA", "Tasa fija en COP (ej. 15% - 17% EA)", "Tasa fija en USD (ej. 8% - 10% EA)", "Diferencial de tasas vs. devaluación", "Calcula el punto de equilibrio de TRM"],
+        ["Variación cambiaria (TRM)", "0% (cuota predecible en COP)", "Subida de TRM sube cuota y saldo en pesos", "Choque de +10% o +15% TRM", "Ideal solo si tienes ingresos en USD o forward"],
+        ["Spread cambiario y 4x1000", "Sin compra mensual de divisas", "0,3% - 1,0% spread FX + 0,4% GMF opcional", "Encarece cada cuota mes a mes", "Usa cuenta exenta de 4x1000 o canal FX de bajo spread"],
+        ["", "", "", "", ""],
+        ["Simula tu crédito en https://monopolombiano.com/calculadoras/credito-dolares-vs-pesos-colombia", "", "", "", ""],
+      ]),
+  },
+  "guia-impuesto-dividendos-colombia": {
+    slug: "guia-impuesto-dividendos-colombia",
+    title: "Matriz Gratis: Impuesto y Retención por Dividendos en Colombia (Ley 2277)",
+    filename: "monopolombiano-impuesto-dividendos-colombia.csv",
+    contentType: "text/csv; charset=utf-8",
+    buildContent: () =>
+      toCsv([
+        ["MONOPOLOMBIANO.COM — IMPUESTO Y RETENCIÓN POR DIVIDENDOS EN COLOMBIA (LEY 2277)", "", "", "", ""],
+        ["Instrucciones: Verifica si tus dividendos son gravados o no gravados, la retención del 15% (>1.090 UVT) y el descuento tributario del 19% (Art. 254-1 ET).", "", "", "", ""],
+        ["", "", "", "", ""],
+        ["Escenario / Receptor", "Tarifa previa sociedad", "Retención en la fuente al pago", "Impuesto definitivo renta", "Norma ET"],
+        ["PN Residente — No gravados", "0% adicional (ya pagó renta)", "0% <= 1.090 UVT · 15% > 1.090 UVT", "Tabla Art. 241 - Descuento 19% (>1.090 UVT)", "Art. 242 y 254-1 ET"],
+        ["PN Residente — Gravados", "35% Art. 240 ET", "35% + 15% sobre el 65% > 1.090 UVT", "Tabla Art. 241 sobre el 65% - Descuento 19%", "Art. 49 par. 2 y 242 ET"],
+        ["Sociedad Nacional — No gravados", "0% adicional", "10% trasladable al socio final", "Se traslada retención a PN final", "Art. 242-1 ET"],
+        ["No Residente — No gravados", "0% adicional", "20% definitivo", "20% definitivo", "Art. 245 ET"],
+        ["", "", "", "", ""],
+        ["Simula tus dividendos en https://monopolombiano.com/calculadoras/impuesto-dividendos-colombia", "", "", "", ""],
+      ]),
+  },
 };
 
 export interface FreeLeadMagnetOption {
@@ -807,6 +846,18 @@ export const FREE_LEAD_MAGNET_OPTIONS: FreeLeadMagnetOption[] = [
     badge: "Nómina vs. Servicios",
     title: "Matriz Costo Real de Empleado vs. Prestación de Servicios",
     summary: "Desglosa carga prestacional, parafiscales Art. 114-1 ET y riesgo de contrato realidad.",
+  },
+  {
+    slug: "guia-credito-usd-vs-cop-colombia",
+    badge: "USD vs. COP",
+    title: "Matriz Crédito y Leasing en Dólares vs. Pesos (Riesgo TRM)",
+    summary: "Calcula punto de equilibrio de devaluación, spread cambiario y prueba de estrés TRM.",
+  },
+  {
+    slug: "guia-impuesto-dividendos-colombia",
+    badge: "Dividendos Ley 2277",
+    title: "Matriz Impuesto y Retención por Dividendos (1.090 UVT)",
+    summary: "Estima retención 15%, tabla Art. 241 ET, descuento 19% Art. 254-1 y neto en bolsillo.",
   },
 ];
 
@@ -1206,6 +1257,30 @@ export const CALCULATOR_CTA_CONFIG: Record<CalculatorCtaId, CalculatorCtaConfig>
     proProductId: "diagnostico-financiero-1a1",
     proHref: "/recursos#diagnostico-financiero-1a1",
     proLabel: "Diagnóstico 1-a-1 para tu flujo ($110.000 COP)",
+  },
+  "credito-usd-vs-cop": {
+    id: "credito-usd-vs-cop",
+    leadMagnetSlug: "guia-credito-usd-vs-cop-colombia",
+    badge: "Matriz cambiaria gratis",
+    headline: "Mide tu riesgo cambiario antes de tomar deuda o leasing en dólares",
+    description:
+      "Descarga gratis la matriz en Excel/Sheets (.CSV) para evaluar punto de equilibrio de TRM, spread de divisas, 4x1000 y cobertura natural frente a tasa fija en COP.",
+    buttonLabel: "Descargar matriz USD vs. COP (.CSV)",
+    proProductId: "diagnostico-financiero-1a1",
+    proHref: "/recursos#diagnostico-financiero-1a1",
+    proLabel: "Diagnóstico 1-a-1 para tu deuda ($110.000 COP)",
+  },
+  "impuesto-dividendos": {
+    id: "impuesto-dividendos",
+    leadMagnetSlug: "guia-impuesto-dividendos-colombia",
+    badge: "Guía Ley 2277 gratis",
+    headline: "Optimiza el retiro de utilidades y dividendos de tu SAS o portafolio",
+    description:
+      "Descarga gratis la tabla en Excel/Sheets (.CSV) con retención del 15% (>1.090 UVT), descuento del 19% (Art. 254-1 ET) y comparación entre dividendos gravados, no gravados y exterior.",
+    buttonLabel: "Descargar tabla de dividendos (.CSV)",
+    proProductId: "diagnostico-financiero-1a1",
+    proHref: "/recursos#diagnostico-financiero-1a1",
+    proLabel: "Diagnóstico 1-a-1 tributario ($110.000 COP)",
   },
 };
 

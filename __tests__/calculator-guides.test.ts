@@ -93,7 +93,7 @@ describe("Enlazado interno calculadoras -> artículos (resolveCalculatorGuides)"
     expect(gDolar.articles[0].href).toBe("/tips-financieros/entender-dolar-trm-viajes");
   });
 
-  it("resuelve guías y enlaces de categoría válidos para las 40 calculadoras incluso sin artículos", () => {
+  it("resuelve guías y enlaces de categoría válidos para las 42 calculadoras incluso sin artículos", () => {
     const allSlugs: CalculatorSlug[] = [
       "4x1000",
       "nu",
@@ -135,6 +135,8 @@ describe("Enlazado interno calculadoras -> artículos (resolveCalculatorGuides)"
       "seguro-vida-ahorro-vs-inversion-colombia",
       "credito-educativo-icetex-vs-banco",
       "costo-empleado-vs-prestacion-servicios",
+      "credito-dolares-vs-pesos-colombia",
+      "impuesto-dividendos-colombia",
     ];
 
     for (const slug of allSlugs) {

@@ -200,6 +200,18 @@ const items = [
     icon: "/icons/calculadora.svg",
     href: "calculadoras/costo-empleado-vs-prestacion-servicios",
   },
+  {
+    title: "Crédito Dólares vs. Pesos",
+    subtitle: "💵 Riesgo TRM, equilibrio y estrés FX",
+    icon: "/icons/dolar.svg",
+    href: "calculadoras/credito-dolares-vs-pesos-colombia",
+  },
+  {
+    title: "Impuesto a Dividendos",
+    subtitle: "🧾 Ley 2277: 1.090 UVT, 15% y 19%",
+    icon: "/icons/calculadora.svg",
+    href: "calculadoras/impuesto-dividendos-colombia",
+  },
 ];
 
 // Carrusel infinito animado solo con CSS (.animate-marquee): antes se hacía
