@@ -273,6 +273,13 @@ export const FINANCIAL_GOALS: FinancialGoalDefinition[] = [
         summary: "Evalúa tasa IPC + spread, período de gracia, capitalización y abonos extra a capital.",
         isFeatured: true,
       },
+      {
+        slug: "credito-dolares-vs-pesos-colombia",
+        label: "Crédito en Dólares (USD) vs. Pesos (COP)",
+        href: "/calculadoras/credito-dolares-vs-pesos-colombia",
+        summary: "Mide riesgo cambiario TRM, punto de equilibrio de devaluación y prueba de estrés.",
+        isFeatured: true,
+      },
     ],
     subcategories: [
       {
@@ -445,6 +452,13 @@ export const FINANCIAL_GOALS: FinancialGoalDefinition[] = [
         summary: "Desglosa nómina total (Art. 114-1 ET, prestaciones, ARL) frente a honorarios.",
         isFeatured: true,
       },
+      {
+        slug: "impuesto-dividendos-colombia",
+        label: "Impuesto y Retención por Dividendos",
+        href: "/calculadoras/impuesto-dividendos-colombia",
+        summary: "Simula retención 15% (>1.090 UVT), tabla Art. 241 y descuento 19% (Ley 2277).",
+        isFeatured: true,
+      },
     ],
     subcategories: [
       {
@@ -485,7 +499,7 @@ export const GUIAS_FAQS: FaqEntry[] = [
       "Si necesitas disponibilidad inmediata (fondo de emergencia), una cuenta remunerada suele ser mejor; si no tocarás el dinero por 6 a 12 meses, compara ambos netos tras retención en la fuente (7% en cuentas vs. 4% en CDT) en nuestro comparador CDT vs. Cuenta.",
   },
   {
-    title: "¿Las 40 calculadoras y las guías del hub son gratuitas?",
+    title: "¿Las 42 calculadoras y las guías del hub son gratuitas?",
     description:
       "Sí. Todas las calculadoras, comparadores y artículos educativos de Monopolombiano son 100% gratuitos. Adicionalmente, en /recursos ofrecemos plantillas PRO en Excel/Google Sheets y diagnóstico financiero 1-a-1 opcional.",
   },

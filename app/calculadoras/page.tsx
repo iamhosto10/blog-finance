@@ -323,6 +323,22 @@ const subcategories = [
     icon: "/assets/calculadoras/calculadora4x1000.png",
     buttonText: "Calcular",
   },
+  {
+    label: "Crédito en Dólares (USD) vs. Pesos (COP)",
+    href: "/calculadoras/credito-dolares-vs-pesos-colombia",
+    description:
+      "Evalúa si una tasa baja en dólares compensa la devaluación de la TRM, el spread cambiario y el 4x1000 frente a tasa fija en pesos.",
+    icon: "/assets/calculadoras/conversorDeDolares.png",
+    buttonText: "Simular",
+  },
+  {
+    label: "Impuesto y Retención por Dividendos",
+    href: "/calculadoras/impuesto-dividendos-colombia",
+    description:
+      "Calcula retención del 15% (>1.090 UVT), impuesto marginal Art. 241 ET, descuento del 19% (Art. 254-1) y neto en bolsillo bajo la Ley 2277.",
+    icon: "/assets/calculadoras/calculadora4x1000.png",
+    buttonText: "Calcular",
+  },
 ];
 
 async function fetchProfitabilitySafe(): Promise<Partial<ProfitabilityRatesMap> | null> {

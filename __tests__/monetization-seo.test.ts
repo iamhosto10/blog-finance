@@ -213,7 +213,19 @@ describe("Lead Magnets y /api/files/[slug]", () => {
     expect(csvCostoEmpleado.startsWith("\uFEFF")).toBe(true);
     expect(csvCostoEmpleado).toContain("COSTO DE CONTRATAR UN EMPLEADO");
 
-    expect(FREE_LEAD_MAGNET_OPTIONS).toHaveLength(26);
+    const creditoUsd = getLeadMagnetBySlug("guia-credito-usd-vs-cop-colombia");
+    expect(creditoUsd).toBeDefined();
+    const csvCreditoUsd = creditoUsd!.buildContent();
+    expect(csvCreditoUsd.startsWith("\uFEFF")).toBe(true);
+    expect(csvCreditoUsd).toContain("DÓLARES (USD) VS. PESOS (COP)");
+
+    const dividendos = getLeadMagnetBySlug("guia-impuesto-dividendos-colombia");
+    expect(dividendos).toBeDefined();
+    const csvDividendos = dividendos!.buildContent();
+    expect(csvDividendos.startsWith("\uFEFF")).toBe(true);
+    expect(csvDividendos).toContain("DIVIDENDOS EN COLOMBIA");
+
+    expect(FREE_LEAD_MAGNET_OPTIONS).toHaveLength(28);
 
     expect(getLeadMagnetBySlug("slug-que-no-existe")).toBeUndefined();
   });
@@ -254,6 +266,8 @@ describe("Lead Magnets y /api/files/[slug]", () => {
       "seguro-vida-ahorro",
       "credito-educativo",
       "costo-empleado-vs-servicios",
+      "credito-usd-vs-cop",
+      "impuesto-dividendos",
     ]);
 
     for (const id of ids) {

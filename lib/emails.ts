@@ -51,6 +51,26 @@ export function resolveLeadMagnetForSource(source: string): {
   const isCalculatorLead = normalized.startsWith("calc_");
 
   if (
+    normalized.includes("credito-usd") ||
+    normalized.includes("dolares-vs-pesos")
+  ) {
+    return {
+      leadMagnet: LEAD_MAGNETS["guia-credito-usd-vs-cop-colombia"],
+      isCalculatorLead,
+    };
+  }
+
+  if (
+    normalized.includes("impuesto-dividendos") ||
+    normalized.includes("dividendo")
+  ) {
+    return {
+      leadMagnet: LEAD_MAGNETS["guia-impuesto-dividendos-colombia"],
+      isCalculatorLead,
+    };
+  }
+
+  if (
     normalized.includes("credito-educativo") ||
     normalized.includes("icetex")
   ) {
