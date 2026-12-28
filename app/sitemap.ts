@@ -75,6 +75,8 @@ const structure = {
     "costo-empleado-vs-prestacion-servicios",
     "credito-dolares-vs-pesos-colombia",
     "impuesto-dividendos-colombia",
+    "factoring-vs-credito-rotativo-colombia",
+    "incremento-arriendo-ipc-colombia",
   ],
 };
 

@@ -34,7 +34,9 @@ export type NonBankCalculatorFaqKey =
   | "credito-educativo-icetex-vs-banco"
   | "costo-empleado-vs-prestacion-servicios"
   | "credito-dolares-vs-pesos-colombia"
-  | "impuesto-dividendos-colombia";
+  | "impuesto-dividendos-colombia"
+  | "factoring-vs-credito-rotativo-colombia"
+  | "incremento-arriendo-ipc-colombia";
 
 export const CALCULATOR_FAQS: Record<NonBankCalculatorFaqKey, FaqEntry[]> = {
   "calculadora-de-rentabilidad": [
@@ -693,6 +695,40 @@ export const CALCULATOR_FAQS: Record<NonBankCalculatorFaqKey, FaqEntry[]> = {
       title: "¿Cómo tributan los dividendos de acciones o ETFs del exterior en Colombia?",
       description:
         "Un residente fiscal colombiano debe incluirlos en su declaración de renta bajo la tabla Art. 241 ET y puede descontar la retención efectivamente pagada en el exterior (Art. 254 ET) hasta el límite del impuesto colombiano atribuible a ese dividendo.",
+    },
+  ],
+  "factoring-vs-credito-rotativo-colombia": [
+    {
+      title: "¿Qué es más barato para una PYME en Colombia: factoring o crédito rotativo?",
+      description:
+        "Depende del plazo y las comisiones adicionales. Un factoring sin comisiones fijas altas al 1,3%–1,5% MV puede competir o superar a un crédito rotativo del 22%–24% EA; pero si el factoring cobra 1% de estructuración más IVA sobre el 100% de la factura a 30–45 días, su TEA efectiva suele superar el 35%–45% EA.",
+    },
+    {
+      title: "¿Por qué la comisión fija del factoring lleva IVA del 19% en Colombia?",
+      description:
+        "Aunque los intereses o el descuento puro de títulos valores suelen estar excluidos de IVA, las comisiones de estructuración, administración de cartera o plataforma operativa facturadas aparte sí causan IVA del 19%, reduciendo el efectivo neto desembolsado.",
+    },
+    {
+      title: "¿Conviene usar liquidez propia en cuenta EA en lugar de hacer factoring?",
+      description:
+        "Si tu empresa tiene reserva líquida que rinde 9%–10% EA (neto tras retención del 7%) y el factoring o crédito rotativo cuesta 22%–35% EA, usar tu caja propia ahorra un diferencial financiero muy alto siempre que mantengas un colchón operativo mínimo.",
+    },
+  ],
+  "incremento-arriendo-ipc-colombia": [
+    {
+      title: "¿Cuánto es lo máximo que puede subir el arriendo en Colombia según la Ley 820 de 2003?",
+      description:
+        "Para contratos de vivienda urbana, el canon solo puede incrementarse cada 12 meses de ejecución y máximo en un porcentaje igual al 100% del IPC certificado por el DANE para el año calendario inmediatamente anterior (Art. 20 Ley 820), respetando además que el canon no supere el 1% del valor comercial del inmueble (Art. 18).",
+    },
+    {
+      title: "¿Qué pasa si el propietario exige un aumento superior al IPC o antes de cumplir 12 meses?",
+      description:
+        "Ese aumento excede el límite legal para vivienda urbana. El arrendatario puede solicitar por escrito el ajuste estrictamente al IPC DANE al cumplir los 12 meses o, en caso de desacuerdo formal, acudir a la autoridad competente o terminar el contrato sin penalidad si se cumplen las causales legales.",
+    },
+    {
+      title: "¿La cuota de administración del conjunto sube el mismo porcentaje del IPC?",
+      description:
+        "No. El tope del IPC de la Ley 820 regula únicamente el canon de arrendamiento. La administración de propiedad horizontal la define la asamblea de copropietarios cada año según el presupuesto del edificio (usualmente influenciada por salario mínimo e IPC).",
     },
   ],
 };

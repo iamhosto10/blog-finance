@@ -45,7 +45,9 @@ export type CalculatorSlug =
   | "credito-educativo-icetex-vs-banco"
   | "costo-empleado-vs-prestacion-servicios"
   | "credito-dolares-vs-pesos-colombia"
-  | "impuesto-dividendos-colombia";
+  | "impuesto-dividendos-colombia"
+  | "factoring-vs-credito-rotativo-colombia"
+  | "incremento-arriendo-ipc-colombia";
 
 export interface GuideCategoryLink {
   label: string;
@@ -770,6 +772,42 @@ const CALCULATOR_GUIDE_PROFILES: Record<CalculatorSlug, CalculatorGuideProfile> 
       },
     ],
     keywords: ["impuesto", "renta", "dian", "uvt", "inversion", "retencion", "accion"],
+  },
+  "factoring-vs-credito-rotativo-colombia": {
+    sectionTitle: "Guías sobre crédito empresarial, tasas de interés y liquidez en Colombia",
+    sectionSubtitle:
+      "Optimiza tu capital de trabajo, compara tasas EA y aprovecha cuentas remuneradas para reservas PYME.",
+    categoryLinks: [
+      {
+        label: "Deudas y créditos",
+        href: "/finanzas-personales/deudas-y-creditos",
+        description: "Costos reales de financiación, tasas EA y manejo de flujo de caja.",
+      },
+      {
+        label: "Tasas de interés",
+        href: "/economia-hoy/tasas-de-interes",
+        description: "Evolución de tasas del Banco de la República y crédito comercial.",
+      },
+    ],
+    keywords: ["credito", "tasa", "deuda", "banco", "liquidez", "pyme", "rentabilidad"],
+  },
+  "incremento-arriendo-ipc-colombia": {
+    sectionTitle: "Guías sobre arriendo, inflación IPC y compra de vivienda en Colombia",
+    sectionSubtitle:
+      "Toma mejores decisiones entre renovar arriendo, negociar tu canon o dar el paso hacia vivienda propia.",
+    categoryLinks: [
+      {
+        label: "Comprar vivienda",
+        href: "/finanzas-personales/comprar-vivienda",
+        description: "Arriendo vs. compra, cuota inicial, leasing habitacional y subsidios.",
+      },
+      {
+        label: "Ahorro y presupuesto",
+        href: "/finanzas-personales/ahorro-y-presupuesto",
+        description: "Cómo ajustar tu presupuesto mensual ante subidas del IPC.",
+      },
+    ],
+    keywords: ["arriendo", "vivienda", "ipc", "inflacion", "presupuesto", "ahorro", "casa"],
   },
 };
 

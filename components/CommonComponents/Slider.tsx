@@ -212,6 +212,18 @@ const items = [
     icon: "/icons/calculadora.svg",
     href: "calculadoras/impuesto-dividendos-colombia",
   },
+  {
+    title: "Factoring vs. Rotativo PYME",
+    subtitle: "💼 TEA real factura, IVA y pronto pago",
+    icon: "/icons/credito.svg",
+    href: "calculadoras/factoring-vs-credito-rotativo-colombia",
+  },
+  {
+    title: "Arriendo con IPC (Ley 820)",
+    subtitle: "🏠 Tope legal DANE, 1% y mudanza",
+    icon: "/icons/calculadora.svg",
+    href: "calculadoras/incremento-arriendo-ipc-colombia",
+  },
 ];
 
 // Carrusel infinito animado solo con CSS (.animate-marquee): antes se hacía

@@ -190,6 +190,14 @@ describe("Correos automáticos de bienvenida y confirmación (Resend)", () => {
     const dividendos = resolveLeadMagnetForSource("calc_impuesto-dividendos_lead_magnet");
     expect(dividendos.isCalculatorLead).toBe(true);
     expect(dividendos.leadMagnet.slug).toBe("guia-impuesto-dividendos-colombia");
+
+    const factoring = resolveLeadMagnetForSource("calc_factoring-vs-rotativo_lead_magnet");
+    expect(factoring.isCalculatorLead).toBe(true);
+    expect(factoring.leadMagnet.slug).toBe("guia-factoring-vs-credito-pyme-colombia");
+
+    const arriendoIpc = resolveLeadMagnetForSource("calc_incremento-arriendo-ipc_lead_magnet");
+    expect(arriendoIpc.isCalculatorLead).toBe(true);
+    expect(arriendoIpc.leadMagnet.slug).toBe("guia-incremento-arriendo-ipc-colombia");
   });
 
   it("escapa HTML en las plantillas de confirmación de /recursos y /anunciate", () => {

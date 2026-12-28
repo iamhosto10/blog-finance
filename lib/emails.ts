@@ -71,6 +71,27 @@ export function resolveLeadMagnetForSource(source: string): {
   }
 
   if (
+    normalized.includes("factoring") ||
+    normalized.includes("rotativo")
+  ) {
+    return {
+      leadMagnet: LEAD_MAGNETS["guia-factoring-vs-credito-pyme-colombia"],
+      isCalculatorLead,
+    };
+  }
+
+  if (
+    normalized.includes("incremento-arriendo") ||
+    normalized.includes("arriendo-ipc") ||
+    normalized.includes("ley-820")
+  ) {
+    return {
+      leadMagnet: LEAD_MAGNETS["guia-incremento-arriendo-ipc-colombia"],
+      isCalculatorLead,
+    };
+  }
+
+  if (
     normalized.includes("credito-educativo") ||
     normalized.includes("icetex")
   ) {

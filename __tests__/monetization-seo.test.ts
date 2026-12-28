@@ -225,7 +225,19 @@ describe("Lead Magnets y /api/files/[slug]", () => {
     expect(csvDividendos.startsWith("\uFEFF")).toBe(true);
     expect(csvDividendos).toContain("DIVIDENDOS EN COLOMBIA");
 
-    expect(FREE_LEAD_MAGNET_OPTIONS).toHaveLength(28);
+    const factoring = getLeadMagnetBySlug("guia-factoring-vs-credito-pyme-colombia");
+    expect(factoring).toBeDefined();
+    const csvFactoring = factoring!.buildContent();
+    expect(csvFactoring.startsWith("\uFEFF")).toBe(true);
+    expect(csvFactoring).toContain("FACTORING VS. CRÉDITO ROTATIVO");
+
+    const arriendoIpc = getLeadMagnetBySlug("guia-incremento-arriendo-ipc-colombia");
+    expect(arriendoIpc).toBeDefined();
+    const csvArriendoIpc = arriendoIpc!.buildContent();
+    expect(csvArriendoIpc.startsWith("\uFEFF")).toBe(true);
+    expect(csvArriendoIpc).toContain("LEY 820 DE 2003");
+
+    expect(FREE_LEAD_MAGNET_OPTIONS).toHaveLength(30);
 
     expect(getLeadMagnetBySlug("slug-que-no-existe")).toBeUndefined();
   });
@@ -268,6 +280,8 @@ describe("Lead Magnets y /api/files/[slug]", () => {
       "costo-empleado-vs-servicios",
       "credito-usd-vs-cop",
       "impuesto-dividendos",
+      "factoring-vs-rotativo",
+      "incremento-arriendo-ipc",
     ]);
 
     for (const id of ids) {

@@ -280,6 +280,13 @@ export const FINANCIAL_GOALS: FinancialGoalDefinition[] = [
         summary: "Mide riesgo cambiario TRM, punto de equilibrio de devaluación y prueba de estrés.",
         isFeatured: true,
       },
+      {
+        slug: "factoring-vs-credito-rotativo-colombia",
+        label: "Factoring vs. Crédito Rotativo PYME",
+        href: "/calculadoras/factoring-vs-credito-rotativo-colombia",
+        summary: "Calcula TEA real del descuento de facturas (IVA, 4x1000, reserva) vs. rotativo y caja EA.",
+        isFeatured: true,
+      },
     ],
     subcategories: [
       {
@@ -350,6 +357,13 @@ export const FINANCIAL_GOALS: FinancialGoalDefinition[] = [
         label: "Inversión Inmueble: Arriendo vs. Renta Corta",
         href: "/calculadoras/inversion-inmueble-arriendo-vs-renta-corta",
         summary: "Compara Cap Rate neto, Airbnb/Booking, hipoteca y patrimonio vs. cuenta EA y CDT.",
+        isFeatured: true,
+      },
+      {
+        slug: "incremento-arriendo-ipc-colombia",
+        label: "Incremento de Arriendo con IPC (Ley 820)",
+        href: "/calculadoras/incremento-arriendo-ipc-colombia",
+        summary: "Valida tope legal IPC DANE, límite 1% comercial (Art. 18) y si conviene negociar o mudarse.",
         isFeatured: true,
       },
     ],
@@ -499,7 +513,7 @@ export const GUIAS_FAQS: FaqEntry[] = [
       "Si necesitas disponibilidad inmediata (fondo de emergencia), una cuenta remunerada suele ser mejor; si no tocarás el dinero por 6 a 12 meses, compara ambos netos tras retención en la fuente (7% en cuentas vs. 4% en CDT) en nuestro comparador CDT vs. Cuenta.",
   },
   {
-    title: "¿Las 42 calculadoras y las guías del hub son gratuitas?",
+    title: "¿Las 44 calculadoras y las guías del hub son gratuitas?",
     description:
       "Sí. Todas las calculadoras, comparadores y artículos educativos de Monopolombiano son 100% gratuitos. Adicionalmente, en /recursos ofrecemos plantillas PRO en Excel/Google Sheets y diagnóstico financiero 1-a-1 opcional.",
   },

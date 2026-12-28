@@ -41,7 +41,9 @@ export type CalculatorCtaId =
   | "credito-educativo"
   | "costo-empleado-vs-servicios"
   | "credito-usd-vs-cop"
-  | "impuesto-dividendos";
+  | "impuesto-dividendos"
+  | "factoring-vs-rotativo"
+  | "incremento-arriendo-ipc";
 
 export interface CalculatorCtaConfig {
   id: CalculatorCtaId;
@@ -681,6 +683,44 @@ export const LEAD_MAGNETS: Record<string, BuiltInLeadMagnet> = {
         ["Simula tus dividendos en https://monopolombiano.com/calculadoras/impuesto-dividendos-colombia", "", "", "", ""],
       ]),
   },
+  "guia-factoring-vs-credito-pyme-colombia": {
+    slug: "guia-factoring-vs-credito-pyme-colombia",
+    title: "Matriz Gratis: Factoring vs. Crédito Rotativo y Liquidez PYME (Colombia)",
+    filename: "monopolombiano-factoring-vs-credito-rotativo-pyme-colombia.csv",
+    contentType: "text/csv; charset=utf-8",
+    buildContent: () =>
+      toCsv([
+        ["MONOPOLOMBIANO.COM — FACTORING VS. CRÉDITO ROTATIVO Y LIQUIDEZ PYME (COLOMBIA)", "", "", "", ""],
+        ["Instrucciones: Calcula el costo efectivo anual (TEA) real del factoring incluyendo descuento MV, comisión operativa, IVA 19% y 4x1000 frente al rotativo.", "", "", "", ""],
+        ["", "", "", "", ""],
+        ["Concepto / Parámetro", "Factoring Electrónico (RADIAN)", "Crédito Rotativo Empresarial", "Caja Propia (Cuenta EA)", "Qué revisar antes de firmar"],
+        ["Monto base de comparación", "Efectivo neto recibido hoy tras descuentos", "Mismo efectivo neto desembolsado", "Mismo efectivo usado de reserva", "Comparar siempre mismo neto hoy"],
+        ["Costo financiero principal", "Tasa descuento MV + comisión % + IVA 19%", "Tasa EA + cuota mensual administración", "Rendimiento dejado de ganar neto (7% ret.)", "Convertir todo a TEA real"],
+        ["Liquidez retenida / garantías", "10% - 20% reserva liberada al pago", "Cupo rotativo sin reserva", "Sin deuda ni pago de intereses", "Validar responsabilidad con/sin recurso"],
+        ["Uso recomendado", "Descuento pronto pago > costo TEA", "Cuando comisiones factoring > rotativo", "Si tasa EA caja < costo deuda", "Cuidar cupo exento 4x1000"],
+        ["", "", "", "", ""],
+        ["Simula tu factura en https://monopolombiano.com/calculadoras/factoring-vs-credito-rotativo-colombia o agenda un Diagnóstico 1-a-1 en https://monopolombiano.com/recursos", "", "", "", ""],
+      ]),
+  },
+  "guia-incremento-arriendo-ipc-colombia": {
+    slug: "guia-incremento-arriendo-ipc-colombia",
+    title: "Guía Gratis: Incremento de Arriendo con IPC y Ley 820 de 2003 (Colombia)",
+    filename: "monopolombiano-incremento-arriendo-ipc-ley-820-colombia.csv",
+    contentType: "text/csv; charset=utf-8",
+    buildContent: () =>
+      toCsv([
+        ["MONOPOLOMBIANO.COM — INCREMENTO DE ARRIENDO CON IPC Y LEY 820 DE 2003 (COLOMBIA)", "", "", "", ""],
+        ["Instrucciones: Verifica el tope legal de reajuste anual del canon de vivienda urbana, el límite del 1% del valor comercial y tu punto de equilibrio si decides mudarte.", "", "", "", ""],
+        ["", "", "", "", ""],
+        ["Regla Ley 820 de 2003", "Tope Legal", "Aplica sobre", "Excepción / Aclaración", "Acción recomendada"],
+        ["Art. 20 (Reajuste anual)", "Hasta 100% del IPC DANE año anterior", "Solo el canon de arrendamiento", "Solo tras cumplir 12 meses de ejecución", "Pedir soporte escrito del reajuste"],
+        ["Art. 18 (Tope comercial)", "Máximo 1% mensual del valor comercial", "Canon mensual vigente", "Valor comercial <= 2x avalúo catastral", "Revisar si el canon ya está cerca del 1%"],
+        ["Cuota de administración PH", "No se rige por IPC Ley 820", "Expensas comunes de copropiedad", "Lo fija la asamblea de copropietarios", "Separar canon de administración en recibo"],
+        ["Negociación o mudanza", "Contraoferta 1 - 1,5% menor al IPC", "Flujo de caja anual (12 meses)", "Dividir costo de mudanza / ahorro mensual", "Invertir ahorro en cuenta EA líder"],
+        ["", "", "", "", ""],
+        ["Calcula tu canon legal en https://monopolombiano.com/calculadoras/incremento-arriendo-ipc-colombia o descarga el Kit Vivienda PRO en https://monopolombiano.com/recursos", "", "", "", ""],
+      ]),
+  },
 };
 
 export interface FreeLeadMagnetOption {
@@ -858,6 +898,18 @@ export const FREE_LEAD_MAGNET_OPTIONS: FreeLeadMagnetOption[] = [
     badge: "Dividendos Ley 2277",
     title: "Matriz Impuesto y Retención por Dividendos (1.090 UVT)",
     summary: "Estima retención 15%, tabla Art. 241 ET, descuento 19% Art. 254-1 y neto en bolsillo.",
+  },
+  {
+    slug: "guia-factoring-vs-credito-pyme-colombia",
+    badge: "Factoring vs. Rotativo",
+    title: "Matriz Factoring Electrónico vs. Crédito Rotativo PYME",
+    summary: "Calcula TEA real con IVA, 4x1000, reserva, punto de equilibrio y ROI pronto pago.",
+  },
+  {
+    slug: "guia-incremento-arriendo-ipc-colombia",
+    badge: "Arriendo IPC Ley 820",
+    title: "Guía Incremento de Arriendo con IPC (Ley 820 de 2003)",
+    summary: "Valida tope IPC DANE, límite 1% comercial, regla 12 meses y ahorro al negociar o mudarse.",
   },
 ];
 
@@ -1281,6 +1333,30 @@ export const CALCULATOR_CTA_CONFIG: Record<CalculatorCtaId, CalculatorCtaConfig>
     proProductId: "diagnostico-financiero-1a1",
     proHref: "/recursos#diagnostico-financiero-1a1",
     proLabel: "Diagnóstico 1-a-1 tributario ($110.000 COP)",
+  },
+  "factoring-vs-rotativo": {
+    id: "factoring-vs-rotativo",
+    leadMagnetSlug: "guia-factoring-vs-credito-pyme-colombia",
+    badge: "Matriz PYME gratis",
+    headline: "Evalúa la TEA real del factoring y protege el flujo de tu empresa",
+    description:
+      "Descarga gratis la matriz en Excel/Sheets (.CSV) para comparar descuento de facturas (con IVA, reserva y 4x1000) frente a crédito rotativo o liquidez propia en cuenta EA.",
+    buttonLabel: "Descargar matriz factoring PYME (.CSV)",
+    proProductId: "diagnostico-financiero-1a1",
+    proHref: "/recursos#diagnostico-financiero-1a1",
+    proLabel: "Diagnóstico 1-a-1 para tu flujo ($110.000 COP)",
+  },
+  "incremento-arriendo-ipc": {
+    id: "incremento-arriendo-ipc",
+    leadMagnetSlug: "guia-incremento-arriendo-ipc-colombia",
+    badge: "Guía Ley 820 gratis",
+    headline: "Negocia tu renovación de arriendo con respaldo de la Ley 820",
+    description:
+      "Descarga gratis el checklist en Excel/Sheets (.CSV) con tope IPC DANE, regla de 12 meses, límite del 1% comercial (Art. 18) y cálculo de punto de equilibrio si evalúas mudarte.",
+    buttonLabel: "Descargar guía arriendo IPC (.CSV)",
+    proProductId: "kit-comprador-vivienda",
+    proHref: "/recursos#kit-comprador-vivienda",
+    proLabel: "Ver Kit PRO Comprador de Vivienda ($39.000 COP)",
   },
 };
 
