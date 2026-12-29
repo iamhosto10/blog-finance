@@ -212,6 +212,30 @@ const items = [
     icon: "/icons/calculadora.svg",
     href: "calculadoras/impuesto-dividendos-colombia",
   },
+  {
+    title: "Factoring vs. Rotativo PYME",
+    subtitle: "💼 TEA real factura, IVA y pronto pago",
+    icon: "/icons/credito.svg",
+    href: "calculadoras/factoring-vs-credito-rotativo-colombia",
+  },
+  {
+    title: "Arriendo con IPC (Ley 820)",
+    subtitle: "🏠 Tope legal DANE, 1% y mudanza",
+    icon: "/icons/calculadora.svg",
+    href: "calculadoras/incremento-arriendo-ipc-colombia",
+  },
+  {
+    title: "Leasing y Renting Vehicular",
+    subtitle: "🚗 Escudo fiscal SAS vs. crédito/contado",
+    icon: "/icons/credito.svg",
+    href: "calculadoras/leasing-renting-vehicular-colombia",
+  },
+  {
+    title: "Cesantías y Retiro Parcial",
+    subtitle: "🏦 Corto vs. Largo Plazo e intereses 12%",
+    icon: "/assets/calculadoras/calculadoraDeAhorro.png",
+    href: "calculadoras/cesantias-intereses-retiro-colombia",
+  },
 ];
 
 // Carrusel infinito animado solo con CSS (.animate-marquee): antes se hacía

@@ -41,7 +41,11 @@ export type CalculatorCtaId =
   | "credito-educativo"
   | "costo-empleado-vs-servicios"
   | "credito-usd-vs-cop"
-  | "impuesto-dividendos";
+  | "impuesto-dividendos"
+  | "factoring-vs-rotativo"
+  | "incremento-arriendo-ipc"
+  | "leasing-renting-vehicular"
+  | "cesantias-retiro";
 
 export interface CalculatorCtaConfig {
   id: CalculatorCtaId;
@@ -681,6 +685,82 @@ export const LEAD_MAGNETS: Record<string, BuiltInLeadMagnet> = {
         ["Simula tus dividendos en https://monopolombiano.com/calculadoras/impuesto-dividendos-colombia", "", "", "", ""],
       ]),
   },
+  "guia-factoring-vs-credito-pyme-colombia": {
+    slug: "guia-factoring-vs-credito-pyme-colombia",
+    title: "Matriz Gratis: Factoring vs. Crédito Rotativo y Liquidez PYME (Colombia)",
+    filename: "monopolombiano-factoring-vs-credito-rotativo-pyme-colombia.csv",
+    contentType: "text/csv; charset=utf-8",
+    buildContent: () =>
+      toCsv([
+        ["MONOPOLOMBIANO.COM — FACTORING VS. CRÉDITO ROTATIVO Y LIQUIDEZ PYME (COLOMBIA)", "", "", "", ""],
+        ["Instrucciones: Calcula el costo efectivo anual (TEA) real del factoring incluyendo descuento MV, comisión operativa, IVA 19% y 4x1000 frente al rotativo.", "", "", "", ""],
+        ["", "", "", "", ""],
+        ["Concepto / Parámetro", "Factoring Electrónico (RADIAN)", "Crédito Rotativo Empresarial", "Caja Propia (Cuenta EA)", "Qué revisar antes de firmar"],
+        ["Monto base de comparación", "Efectivo neto recibido hoy tras descuentos", "Mismo efectivo neto desembolsado", "Mismo efectivo usado de reserva", "Comparar siempre mismo neto hoy"],
+        ["Costo financiero principal", "Tasa descuento MV + comisión % + IVA 19%", "Tasa EA + cuota mensual administración", "Rendimiento dejado de ganar neto (7% ret.)", "Convertir todo a TEA real"],
+        ["Liquidez retenida / garantías", "10% - 20% reserva liberada al pago", "Cupo rotativo sin reserva", "Sin deuda ni pago de intereses", "Validar responsabilidad con/sin recurso"],
+        ["Uso recomendado", "Descuento pronto pago > costo TEA", "Cuando comisiones factoring > rotativo", "Si tasa EA caja < costo deuda", "Cuidar cupo exento 4x1000"],
+        ["", "", "", "", ""],
+        ["Simula tu factura en https://monopolombiano.com/calculadoras/factoring-vs-credito-rotativo-colombia o agenda un Diagnóstico 1-a-1 en https://monopolombiano.com/recursos", "", "", "", ""],
+      ]),
+  },
+  "guia-incremento-arriendo-ipc-colombia": {
+    slug: "guia-incremento-arriendo-ipc-colombia",
+    title: "Guía Gratis: Incremento de Arriendo con IPC y Ley 820 de 2003 (Colombia)",
+    filename: "monopolombiano-incremento-arriendo-ipc-ley-820-colombia.csv",
+    contentType: "text/csv; charset=utf-8",
+    buildContent: () =>
+      toCsv([
+        ["MONOPOLOMBIANO.COM — INCREMENTO DE ARRIENDO CON IPC Y LEY 820 DE 2003 (COLOMBIA)", "", "", "", ""],
+        ["Instrucciones: Verifica el tope legal de reajuste anual del canon de vivienda urbana, el límite del 1% del valor comercial y tu punto de equilibrio si decides mudarte.", "", "", "", ""],
+        ["", "", "", "", ""],
+        ["Regla Ley 820 de 2003", "Tope Legal", "Aplica sobre", "Excepción / Aclaración", "Acción recomendada"],
+        ["Art. 20 (Reajuste anual)", "Hasta 100% del IPC DANE año anterior", "Solo el canon de arrendamiento", "Solo tras cumplir 12 meses de ejecución", "Pedir soporte escrito del reajuste"],
+        ["Art. 18 (Tope comercial)", "Máximo 1% mensual del valor comercial", "Canon mensual vigente", "Valor comercial <= 2x avalúo catastral", "Revisar si el canon ya está cerca del 1%"],
+        ["Cuota de administración PH", "No se rige por IPC Ley 820", "Expensas comunes de copropiedad", "Lo fija la asamblea de copropietarios", "Separar canon de administración en recibo"],
+        ["Negociación o mudanza", "Contraoferta 1 - 1,5% menor al IPC", "Flujo de caja anual (12 meses)", "Dividir costo de mudanza / ahorro mensual", "Invertir ahorro en cuenta EA líder"],
+        ["", "", "", "", ""],
+        ["Calcula tu canon legal en https://monopolombiano.com/calculadoras/incremento-arriendo-ipc-colombia o descarga el Kit Vivienda PRO en https://monopolombiano.com/recursos", "", "", "", ""],
+      ]),
+  },
+  "guia-leasing-renting-vehicular-colombia": {
+    slug: "guia-leasing-renting-vehicular-colombia",
+    title: "Matriz Gratis: Leasing Financiero y Renting Vehicular vs. Compra (Colombia)",
+    filename: "monopolombiano-leasing-renting-vehicular-vs-compra-colombia.csv",
+    contentType: "text/csv; charset=utf-8",
+    buildContent: () =>
+      toCsv([
+        ["MONOPOLOMBIANO.COM — LEASING FINANCIERO Y RENTING VEHICULAR VS. COMPRA (COLOMBIA)", "", "", "", ""],
+        ["Instrucciones: Compara Contado, Crédito Bancario, Leasing Financiero (opción de compra) y Renting Vehicular con escudo fiscal y costo de oportunidad en cuenta EA.", "", "", "", ""],
+        ["", "", "", "", ""],
+        ["Variable de comparación", "Compra de Contado", "Crédito Vehicular", "Leasing Financiero", "Renting Vehicular"],
+        ["Desembolso inicial típico", "100% del vehículo + 4x1000", "20% - 30% cuota inicial", "10% - 20% canon inicial", "$0 inicial (canon mensual)"],
+        ["SOAT, todo riesgo, impuesto y mantenimiento", "Pagados aparte por el dueño", "Pagados aparte + seguro deuda", "Pagados aparte (o financiados)", "Incluidos en canon operativo"],
+        ["Escudo fiscal empresa SAS / Renta", "Depreciación 20%/año + gastos", "Intereses + depreciación + gastos", "Intereses + depreciación + gastos", "100% del canon deducible (Art. 107 ET)"],
+        ["Propiedad al final del plazo", "Sí (valor residual comercial)", "Sí (valor residual comercial)", "Sí al ejercer opción (1%-10%)", "No ($0 residual, devuelves carro)"],
+        ["", "", "", "", ""],
+        ["Simula tu vehículo en https://monopolombiano.com/calculadoras/leasing-renting-vehicular-colombia o agenda Diagnóstico 1-a-1 en https://monopolombiano.com/recursos", "", "", "", ""],
+      ]),
+  },
+  "guia-cesantias-retiro-inteligente-colombia": {
+    slug: "guia-cesantias-retiro-inteligente-colombia",
+    title: "Guía Gratis: Cesantías, Intereses 12% y Retiro Parcial Inteligente (Colombia)",
+    filename: "monopolombiano-cesantias-intereses-retiro-colombia.csv",
+    contentType: "text/csv; charset=utf-8",
+    buildContent: () =>
+      toCsv([
+        ["MONOPOLOMBIANO.COM — CESANTÍAS, INTERESES 12% Y RETIRO PARCIAL (COLOMBIA)", "", "", "", ""],
+        ["Instrucciones: Verifica tus fechas legales (31 enero intereses, 14 febrero consignación), revisa si estás en Portafolio Corto Plazo y evalúa retirar para vivienda o educación.", "", "", "", ""],
+        ["", "", "", "", ""],
+        ["Decisión / Concepto", "Regla en Colombia 2026", "Impacto en tu bolsillo", "Error frecuente", "Recomendación Monopolombiano"],
+        ["Intereses a las cesantías (12%)", "Pago directo al empleado hasta 31 enero", "Liquidez libre inmediata", "Gastar sin plan en febrero", "Mover a cuenta EA líder (>9% EA)"],
+        ["Consignación cesantías", "1 mes salario+auxilio hasta 14 febrero", "Base incluye auxilio si <= 2 SMMLV", "No revisar el extracto del fondo", "Validar consignación en marzo"],
+        ["Portafolio Corto vs. Largo Plazo", "Cambio gratuito en tu fondo", "Diferencia 3% - 4% EA anual", "Dejar saldo años en Corto Plazo", "Usar Largo Plazo si no retiras pronto"],
+        ["Retiro parcial vivienda / estudio", "Aplica si deuda evitada > tasa fondo", "Ahorra intereses del 13% - 21% EA", "Quedarse sin colchón (<3 meses)", "Conservar reserva de emergencia"],
+        ["", "", "", "", ""],
+        ["Simula tus cesantías en https://monopolombiano.com/calculadoras/cesantias-intereses-retiro-colombia o descarga Plantilla PRO en https://monopolombiano.com/recursos", "", "", "", ""],
+      ]),
+  },
 };
 
 export interface FreeLeadMagnetOption {
@@ -858,6 +938,30 @@ export const FREE_LEAD_MAGNET_OPTIONS: FreeLeadMagnetOption[] = [
     badge: "Dividendos Ley 2277",
     title: "Matriz Impuesto y Retención por Dividendos (1.090 UVT)",
     summary: "Estima retención 15%, tabla Art. 241 ET, descuento 19% Art. 254-1 y neto en bolsillo.",
+  },
+  {
+    slug: "guia-factoring-vs-credito-pyme-colombia",
+    badge: "Factoring vs. Rotativo",
+    title: "Matriz Factoring Electrónico vs. Crédito Rotativo PYME",
+    summary: "Calcula TEA real con IVA, 4x1000, reserva, punto de equilibrio y ROI pronto pago.",
+  },
+  {
+    slug: "guia-incremento-arriendo-ipc-colombia",
+    badge: "Arriendo IPC Ley 820",
+    title: "Guía Incremento de Arriendo con IPC (Ley 820 de 2003)",
+    summary: "Valida tope IPC DANE, límite 1% comercial, regla 12 meses y ahorro al negociar o mudarse.",
+  },
+  {
+    slug: "guia-leasing-renting-vehicular-colombia",
+    badge: "Leasing vs. Renting",
+    title: "Matriz Leasing Financiero y Renting Vehicular vs. Compra",
+    summary: "Compara contado, crédito, leasing y renting con escudo fiscal SAS, IVA y costo de oportunidad EA.",
+  },
+  {
+    slug: "guia-cesantias-retiro-inteligente-colombia",
+    badge: "Cesantías + Retiro",
+    title: "Guía Cesantías, Intereses 12% y Retiro Parcial Inteligente",
+    summary: "Liquida 31 ene / 14 feb, compara Corto vs. Largo Plazo y evalúa retirar para vivienda o educación.",
   },
 ];
 
@@ -1281,6 +1385,54 @@ export const CALCULATOR_CTA_CONFIG: Record<CalculatorCtaId, CalculatorCtaConfig>
     proProductId: "diagnostico-financiero-1a1",
     proHref: "/recursos#diagnostico-financiero-1a1",
     proLabel: "Diagnóstico 1-a-1 tributario ($110.000 COP)",
+  },
+  "factoring-vs-rotativo": {
+    id: "factoring-vs-rotativo",
+    leadMagnetSlug: "guia-factoring-vs-credito-pyme-colombia",
+    badge: "Matriz PYME gratis",
+    headline: "Evalúa la TEA real del factoring y protege el flujo de tu empresa",
+    description:
+      "Descarga gratis la matriz en Excel/Sheets (.CSV) para comparar descuento de facturas (con IVA, reserva y 4x1000) frente a crédito rotativo o liquidez propia en cuenta EA.",
+    buttonLabel: "Descargar matriz factoring PYME (.CSV)",
+    proProductId: "diagnostico-financiero-1a1",
+    proHref: "/recursos#diagnostico-financiero-1a1",
+    proLabel: "Diagnóstico 1-a-1 para tu flujo ($110.000 COP)",
+  },
+  "incremento-arriendo-ipc": {
+    id: "incremento-arriendo-ipc",
+    leadMagnetSlug: "guia-incremento-arriendo-ipc-colombia",
+    badge: "Guía Ley 820 gratis",
+    headline: "Negocia tu renovación de arriendo con respaldo de la Ley 820",
+    description:
+      "Descarga gratis el checklist en Excel/Sheets (.CSV) con tope IPC DANE, regla de 12 meses, límite del 1% comercial (Art. 18) y cálculo de punto de equilibrio si evalúas mudarte.",
+    buttonLabel: "Descargar guía arriendo IPC (.CSV)",
+    proProductId: "kit-comprador-vivienda",
+    proHref: "/recursos#kit-comprador-vivienda",
+    proLabel: "Ver Kit PRO Comprador de Vivienda ($39.000 COP)",
+  },
+  "leasing-renting-vehicular": {
+    id: "leasing-renting-vehicular",
+    leadMagnetSlug: "guia-leasing-renting-vehicular-colombia",
+    badge: "Matriz vehicular gratis",
+    headline: "Compara Renting, Leasing, Crédito y Contado antes de firmar",
+    description:
+      "Descarga gratis la matriz en Excel/Sheets (.CSV) con deducibilidad fiscal (Art. 107 / 137 ET), IVA del 19%, seguros, depreciación y costo de oportunidad en cuenta EA.",
+    buttonLabel: "Descargar matriz leasing vs. renting (.CSV)",
+    proProductId: "diagnostico-financiero-1a1",
+    proHref: "/recursos#diagnostico-financiero-1a1",
+    proLabel: "Diagnóstico 1-a-1 para tu compra ($110.000 COP)",
+  },
+  "cesantias-retiro": {
+    id: "cesantias-retiro",
+    leadMagnetSlug: "guia-cesantias-retiro-inteligente-colombia",
+    badge: "Guía cesantías gratis",
+    headline: "Sácale el máximo provecho a tus cesantías e intereses del 12%",
+    description:
+      "Descarga gratis la guía en Excel/Sheets (.CSV) con fechas 31 de enero / 14 de febrero, comparativa Corto vs. Largo Plazo y checklist para retiro parcial de vivienda o estudio.",
+    buttonLabel: "Descargar guía cesantías (.CSV)",
+    proProductId: "plantilla-finanzas-colombia",
+    proHref: "/recursos#plantilla-finanzas-colombia",
+    proLabel: "Ver Plantilla Maestra Finanzas PRO ($39.000 COP)",
   },
 };
 

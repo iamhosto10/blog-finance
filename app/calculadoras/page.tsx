@@ -339,6 +339,38 @@ const subcategories = [
     icon: "/assets/calculadoras/calculadora4x1000.png",
     buttonText: "Calcular",
   },
+  {
+    label: "Factoring vs. Crédito Rotativo PYME",
+    href: "/calculadoras/factoring-vs-credito-rotativo-colombia",
+    description:
+      "Compara la TEA real de descontar facturas electrónicas (tasa MV, anticipo, comisión, IVA y 4x1000) frente a crédito rotativo y caja propia EA.",
+    icon: "/assets/calculadoras/calculadoraDeCredito.png",
+    buttonText: "Simular",
+  },
+  {
+    label: "Incremento de Arriendo con IPC (Ley 820)",
+    href: "/calculadoras/incremento-arriendo-ipc-colombia",
+    description:
+      "Verifica el alza máxima legal del canon con IPC DANE, regla de 12 meses y tope del 1% comercial (Art. 18) para negociar o decidir si mudarte.",
+    icon: "/assets/calculadoras/simuladorDeLeasingYVivienda.png",
+    buttonText: "Calcular",
+  },
+  {
+    label: "Leasing y Renting Vehicular vs. Compra",
+    href: "/calculadoras/leasing-renting-vehicular-colombia",
+    description:
+      "Compara contado, crédito, leasing financiero con opción de compra y renting todo incluido con escudo fiscal SAS, IVA y cuenta EA.",
+    icon: "/assets/calculadoras/calculadoraDeCredito.png",
+    buttonText: "Simular",
+  },
+  {
+    label: "Cesantías, Intereses y Retiro Parcial",
+    href: "/calculadoras/cesantias-intereses-retiro-colombia",
+    description:
+      "Liquida cesantías (14 feb) e intereses 12% (31 ene) y compara retirar para vivienda/estudio vs. mantener en Portafolio Corto o Largo Plazo.",
+    icon: "/assets/calculadoras/calculadoraDeAhorro.png",
+    buttonText: "Calcular",
+  },
 ];
 
 async function fetchProfitabilitySafe(): Promise<Partial<ProfitabilityRatesMap> | null> {

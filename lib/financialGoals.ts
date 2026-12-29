@@ -133,6 +133,13 @@ export const FINANCIAL_GOALS: FinancialGoalDefinition[] = [
         isFeatured: true,
       },
       {
+        slug: "cesantias-intereses-retiro-colombia",
+        label: "Cesantías, Intereses y Retiro Parcial",
+        href: "/calculadoras/cesantias-intereses-retiro-colombia",
+        summary: "Compara Corto vs. Largo Plazo y evalúa retirar para vivienda o educación.",
+        isFeatured: true,
+      },
+      {
         slug: "liquidacion-laboral-colombia",
         label: "Liquidación Laboral e Indemnización",
         href: "/calculadoras/liquidacion-laboral-colombia",
@@ -267,6 +274,13 @@ export const FINANCIAL_GOALS: FinancialGoalDefinition[] = [
         isFeatured: true,
       },
       {
+        slug: "leasing-renting-vehicular-colombia",
+        label: "Leasing y Renting Vehicular vs. Compra",
+        href: "/calculadoras/leasing-renting-vehicular-colombia",
+        summary: "Compara contado, crédito, leasing financiero y renting con escudo fiscal SAS e IVA.",
+        isFeatured: true,
+      },
+      {
         slug: "credito-educativo-icetex-vs-banco",
         label: "Crédito Educativo ICETEX vs. Banco",
         href: "/calculadoras/credito-educativo-icetex-vs-banco",
@@ -278,6 +292,13 @@ export const FINANCIAL_GOALS: FinancialGoalDefinition[] = [
         label: "Crédito en Dólares (USD) vs. Pesos (COP)",
         href: "/calculadoras/credito-dolares-vs-pesos-colombia",
         summary: "Mide riesgo cambiario TRM, punto de equilibrio de devaluación y prueba de estrés.",
+        isFeatured: true,
+      },
+      {
+        slug: "factoring-vs-credito-rotativo-colombia",
+        label: "Factoring vs. Crédito Rotativo PYME",
+        href: "/calculadoras/factoring-vs-credito-rotativo-colombia",
+        summary: "Calcula TEA real del descuento de facturas (IVA, 4x1000, reserva) vs. rotativo y caja EA.",
         isFeatured: true,
       },
     ],
@@ -350,6 +371,13 @@ export const FINANCIAL_GOALS: FinancialGoalDefinition[] = [
         label: "Inversión Inmueble: Arriendo vs. Renta Corta",
         href: "/calculadoras/inversion-inmueble-arriendo-vs-renta-corta",
         summary: "Compara Cap Rate neto, Airbnb/Booking, hipoteca y patrimonio vs. cuenta EA y CDT.",
+        isFeatured: true,
+      },
+      {
+        slug: "incremento-arriendo-ipc-colombia",
+        label: "Incremento de Arriendo con IPC (Ley 820)",
+        href: "/calculadoras/incremento-arriendo-ipc-colombia",
+        summary: "Valida tope legal IPC DANE, límite 1% comercial (Art. 18) y si conviene negociar o mudarse.",
         isFeatured: true,
       },
     ],
@@ -499,7 +527,7 @@ export const GUIAS_FAQS: FaqEntry[] = [
       "Si necesitas disponibilidad inmediata (fondo de emergencia), una cuenta remunerada suele ser mejor; si no tocarás el dinero por 6 a 12 meses, compara ambos netos tras retención en la fuente (7% en cuentas vs. 4% en CDT) en nuestro comparador CDT vs. Cuenta.",
   },
   {
-    title: "¿Las 42 calculadoras y las guías del hub son gratuitas?",
+    title: "¿Las 46 calculadoras y las guías del hub son gratuitas?",
     description:
       "Sí. Todas las calculadoras, comparadores y artículos educativos de Monopolombiano son 100% gratuitos. Adicionalmente, en /recursos ofrecemos plantillas PRO en Excel/Google Sheets y diagnóstico financiero 1-a-1 opcional.",
   },

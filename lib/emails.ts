@@ -51,6 +51,26 @@ export function resolveLeadMagnetForSource(source: string): {
   const isCalculatorLead = normalized.startsWith("calc_");
 
   if (
+    normalized.includes("leasing-renting-vehicular") ||
+    normalized.includes("renting-vehicular")
+  ) {
+    return {
+      leadMagnet: LEAD_MAGNETS["guia-leasing-renting-vehicular-colombia"],
+      isCalculatorLead,
+    };
+  }
+
+  if (
+    normalized.includes("cesantias-retiro") ||
+    normalized.includes("retiro-cesantias")
+  ) {
+    return {
+      leadMagnet: LEAD_MAGNETS["guia-cesantias-retiro-inteligente-colombia"],
+      isCalculatorLead,
+    };
+  }
+
+  if (
     normalized.includes("credito-usd") ||
     normalized.includes("dolares-vs-pesos")
   ) {
@@ -66,6 +86,27 @@ export function resolveLeadMagnetForSource(source: string): {
   ) {
     return {
       leadMagnet: LEAD_MAGNETS["guia-impuesto-dividendos-colombia"],
+      isCalculatorLead,
+    };
+  }
+
+  if (
+    normalized.includes("factoring") ||
+    normalized.includes("rotativo")
+  ) {
+    return {
+      leadMagnet: LEAD_MAGNETS["guia-factoring-vs-credito-pyme-colombia"],
+      isCalculatorLead,
+    };
+  }
+
+  if (
+    normalized.includes("incremento-arriendo") ||
+    normalized.includes("arriendo-ipc") ||
+    normalized.includes("ley-820")
+  ) {
+    return {
+      leadMagnet: LEAD_MAGNETS["guia-incremento-arriendo-ipc-colombia"],
       isCalculatorLead,
     };
   }

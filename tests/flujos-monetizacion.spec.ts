@@ -1037,4 +1037,72 @@ test.describe("Flujos críticos de monetización y comparadores", () => {
       "$ 0",
     );
   });
+
+  test("Simulador Factoring vs. Crédito Rotativo PYME y Calculadora Incremento de Arriendo con IPC (Ley 820)", async ({
+    page,
+  }) => {
+    await page.goto(
+      "http://localhost:3000/calculadoras/factoring-vs-credito-rotativo-colombia",
+    );
+    await expect(page.getByTestId("factoring-winner-title")).toBeVisible();
+    await expect(page.getByTestId("factoring-net-cash")).toBeVisible();
+    await expect(page.getByTestId("factoring-total-cost")).toBeVisible();
+    await expect(page.getByTestId("rotativo-total-cost")).toBeVisible();
+
+    await page
+      .getByRole("button", { name: /Factura \$120M a 90 días/i })
+      .click();
+    await expect(page.getByTestId("factoring-winner-title")).toContainText(
+      /Factoring/i,
+    );
+
+    await page.goto(
+      "http://localhost:3000/calculadoras/incremento-arriendo-ipc-colombia",
+    );
+    await expect(page.getByTestId("rent-legal-max-output")).toBeVisible();
+    await expect(page.getByTestId("rent-annual-extra-legal")).toBeVisible();
+    await expect(page.getByTestId("rent-proposed-output")).toBeVisible();
+
+    await page
+      .getByRole("button", { name: /Alerta: propietario pide 8,5%/i })
+      .click();
+    await expect(page.locator("body")).toContainText(
+      /incremento fuera de tope legal/i,
+    );
+  });
+
+  test("Simulador Leasing y Renting Vehicular vs. Compra y Simulador Cesantías y Retiro Parcial", async ({
+    page,
+  }) => {
+    await page.goto(
+      "http://localhost:3000/calculadoras/leasing-renting-vehicular-colombia",
+    );
+    await expect(page.getByTestId("vehicle-leasing-winner-title")).toBeVisible();
+    await expect(page.getByTestId("vehicle-leasing-best-economic")).toBeVisible();
+    await expect(page.getByTestId("vehicle-renting-monthly")).toBeVisible();
+    await expect(page.getByTestId("vehicle-contado-opportunity")).toBeVisible();
+
+    await page
+      .getByRole("button", { name: /Camioneta SAS \$160M/i })
+      .click();
+    await expect(page.getByTestId("vehicle-leasing-winner-title")).toContainText(
+      /gana en costo económico neto/i,
+    );
+
+    await page.goto(
+      "http://localhost:3000/calculadoras/cesantias-intereses-retiro-colombia",
+    );
+    await expect(page.getByTestId("cesantias-verdict-title")).toBeVisible();
+    await expect(page.getByTestId("cesantias-annual-amount")).toBeVisible();
+    await expect(page.getByTestId("cesantias-intereses-amount")).toBeVisible();
+    await expect(page.getByTestId("cesantias-short-vs-long")).toBeVisible();
+    await expect(page.getByTestId("cesantias-net-benefit")).toBeVisible();
+
+    await page
+      .getByRole("button", { name: /1 SMMLV 2026/i })
+      .click();
+    await expect(page.getByTestId("cesantias-annual-amount")).toContainText(
+      "$ 2.000.000",
+    );
+  });
 });

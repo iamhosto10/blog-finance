@@ -224,6 +224,22 @@ const menuItems = [
         label: "Impuesto a dividendos",
         href: "/calculadoras/impuesto-dividendos-colombia",
       },
+      {
+        label: "Factoring vs. crédito rotativo",
+        href: "/calculadoras/factoring-vs-credito-rotativo-colombia",
+      },
+      {
+        label: "Incremento arriendo IPC (Ley 820)",
+        href: "/calculadoras/incremento-arriendo-ipc-colombia",
+      },
+      {
+        label: "Leasing y renting vehicular",
+        href: "/calculadoras/leasing-renting-vehicular-colombia",
+      },
+      {
+        label: "Cesantías e intereses (retiro)",
+        href: "/calculadoras/cesantias-intereses-retiro-colombia",
+      },
     ],
   },
   {

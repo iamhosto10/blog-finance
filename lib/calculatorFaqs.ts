@@ -34,7 +34,11 @@ export type NonBankCalculatorFaqKey =
   | "credito-educativo-icetex-vs-banco"
   | "costo-empleado-vs-prestacion-servicios"
   | "credito-dolares-vs-pesos-colombia"
-  | "impuesto-dividendos-colombia";
+  | "impuesto-dividendos-colombia"
+  | "factoring-vs-credito-rotativo-colombia"
+  | "incremento-arriendo-ipc-colombia"
+  | "leasing-renting-vehicular-colombia"
+  | "cesantias-intereses-retiro-colombia";
 
 export const CALCULATOR_FAQS: Record<NonBankCalculatorFaqKey, FaqEntry[]> = {
   "calculadora-de-rentabilidad": [
@@ -693,6 +697,74 @@ export const CALCULATOR_FAQS: Record<NonBankCalculatorFaqKey, FaqEntry[]> = {
       title: "¿Cómo tributan los dividendos de acciones o ETFs del exterior en Colombia?",
       description:
         "Un residente fiscal colombiano debe incluirlos en su declaración de renta bajo la tabla Art. 241 ET y puede descontar la retención efectivamente pagada en el exterior (Art. 254 ET) hasta el límite del impuesto colombiano atribuible a ese dividendo.",
+    },
+  ],
+  "factoring-vs-credito-rotativo-colombia": [
+    {
+      title: "¿Qué es más barato para una PYME en Colombia: factoring o crédito rotativo?",
+      description:
+        "Depende del plazo y las comisiones adicionales. Un factoring sin comisiones fijas altas al 1,3%–1,5% MV puede competir o superar a un crédito rotativo del 22%–24% EA; pero si el factoring cobra 1% de estructuración más IVA sobre el 100% de la factura a 30–45 días, su TEA efectiva suele superar el 35%–45% EA.",
+    },
+    {
+      title: "¿Por qué la comisión fija del factoring lleva IVA del 19% en Colombia?",
+      description:
+        "Aunque los intereses o el descuento puro de títulos valores suelen estar excluidos de IVA, las comisiones de estructuración, administración de cartera o plataforma operativa facturadas aparte sí causan IVA del 19%, reduciendo el efectivo neto desembolsado.",
+    },
+    {
+      title: "¿Conviene usar liquidez propia en cuenta EA en lugar de hacer factoring?",
+      description:
+        "Si tu empresa tiene reserva líquida que rinde 9%–10% EA (neto tras retención del 7%) y el factoring o crédito rotativo cuesta 22%–35% EA, usar tu caja propia ahorra un diferencial financiero muy alto siempre que mantengas un colchón operativo mínimo.",
+    },
+  ],
+  "incremento-arriendo-ipc-colombia": [
+    {
+      title: "¿Cuánto es lo máximo que puede subir el arriendo en Colombia según la Ley 820 de 2003?",
+      description:
+        "Para contratos de vivienda urbana, el canon solo puede incrementarse cada 12 meses de ejecución y máximo en un porcentaje igual al 100% del IPC certificado por el DANE para el año calendario inmediatamente anterior (Art. 20 Ley 820), respetando además que el canon no supere el 1% del valor comercial del inmueble (Art. 18).",
+    },
+    {
+      title: "¿Qué pasa si el propietario exige un aumento superior al IPC o antes de cumplir 12 meses?",
+      description:
+        "Ese aumento excede el límite legal para vivienda urbana. El arrendatario puede solicitar por escrito el ajuste estrictamente al IPC DANE al cumplir los 12 meses o, en caso de desacuerdo formal, acudir a la autoridad competente o terminar el contrato sin penalidad si se cumplen las causales legales.",
+    },
+    {
+      title: "¿La cuota de administración del conjunto sube el mismo porcentaje del IPC?",
+      description:
+        "No. El tope del IPC de la Ley 820 regula únicamente el canon de arrendamiento. La administración de propiedad horizontal la define la asamblea de copropietarios cada año según el presupuesto del edificio (usualmente influenciada por salario mínimo e IPC).",
+    },
+  ],
+  "leasing-renting-vehicular-colombia": [
+    {
+      title: "¿Qué es mejor en Colombia para adquirir vehículo: leasing financiero o renting?",
+      description:
+        "El leasing financiero suele convenir cuando deseas quedarte con el carro al final pagando una opción de compra baja (1%–10%) o eres persona natural sin deducción en renta. El renting suele ganar en empresas SAS e independientes que deducen el 100% del canon en renta, descuentan el IVA del 19% (si aplica) y evitan inmovilizar capital ni gestionar mantenimiento o reventa.",
+    },
+    {
+      title: "¿Qué incluye normalmente el canon mensual de renting vehicular?",
+      description:
+        "Por lo general cubre el uso del vehículo, SOAT, póliza todo riesgo, impuesto vehicular anual, revisiones preventivas de mantenimiento y asistencia en ruta; en nuestro simulador puedes activar o desactivar este bloque y el IVA del 19% según la cotización exacta.",
+    },
+    {
+      title: "¿Por qué la compra de contado puede salir más cara económicamente que financiar o usar renting?",
+      description:
+        "Porque al entregar $120M o $160M el día cero pierdes los rendimientos netos que ese capital habría generado durante 3 a 5 años en una cuenta remunerada EA o CDT, mientras el vehículo se deprecia cada año.",
+    },
+  ],
+  "cesantias-intereses-retiro-colombia": [
+    {
+      title: "¿Cuándo deben pagar los intereses a las cesantías y consignar las cesantías en 2026?",
+      description:
+        "El empleador debe pagar directamente al trabajador los intereses del 12% anual proporcional máximo el 31 de enero, y consignar el valor de las cesantías en el fondo elegido (Porvenir, Protección, Colfondos, Skandia o FNA) a más tardar el 14 de febrero.",
+    },
+    {
+      title: "¿Qué diferencia hay entre Portafolio Corto Plazo y Largo Plazo en el fondo de cesantías?",
+      description:
+        "El Portafolio Corto Plazo prioriza liquidez inmediata con rentabilidad conservadora cercana a la inflación, mientras que el Portafolio Largo Plazo busca mayor rendimiento compuesto a mediano y largo plazo. Si no vas a retirar tus cesantías pronto, dejarlas en Corto Plazo suele costar millones en rendimiento perdido.",
+    },
+    {
+      title: "¿Conviene retirar cesantías para abonar a una hipoteca o crédito de estudio?",
+      description:
+        "Sí suele convenir cuando la tasa Efectiva Anual de tu crédito hipotecario (12%–15% EA) o de consumo/educación (18%–22% EA) supera lo que rinde el Portafolio Largo Plazo de tu fondo, siempre que conserves un colchón líquido de al menos 3 meses de gastos esenciales ante eventual desempleo.",
     },
   ],
 };

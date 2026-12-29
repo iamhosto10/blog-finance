@@ -45,7 +45,11 @@ export type CalculatorSlug =
   | "credito-educativo-icetex-vs-banco"
   | "costo-empleado-vs-prestacion-servicios"
   | "credito-dolares-vs-pesos-colombia"
-  | "impuesto-dividendos-colombia";
+  | "impuesto-dividendos-colombia"
+  | "factoring-vs-credito-rotativo-colombia"
+  | "incremento-arriendo-ipc-colombia"
+  | "leasing-renting-vehicular-colombia"
+  | "cesantias-intereses-retiro-colombia";
 
 export interface GuideCategoryLink {
   label: string;
@@ -770,6 +774,78 @@ const CALCULATOR_GUIDE_PROFILES: Record<CalculatorSlug, CalculatorGuideProfile> 
       },
     ],
     keywords: ["impuesto", "renta", "dian", "uvt", "inversion", "retencion", "accion"],
+  },
+  "factoring-vs-credito-rotativo-colombia": {
+    sectionTitle: "Guías sobre crédito empresarial, tasas de interés y liquidez en Colombia",
+    sectionSubtitle:
+      "Optimiza tu capital de trabajo, compara tasas EA y aprovecha cuentas remuneradas para reservas PYME.",
+    categoryLinks: [
+      {
+        label: "Deudas y créditos",
+        href: "/finanzas-personales/deudas-y-creditos",
+        description: "Costos reales de financiación, tasas EA y manejo de flujo de caja.",
+      },
+      {
+        label: "Tasas de interés",
+        href: "/economia-hoy/tasas-de-interes",
+        description: "Evolución de tasas del Banco de la República y crédito comercial.",
+      },
+    ],
+    keywords: ["credito", "tasa", "deuda", "banco", "liquidez", "pyme", "rentabilidad"],
+  },
+  "incremento-arriendo-ipc-colombia": {
+    sectionTitle: "Guías sobre arriendo, inflación IPC y compra de vivienda en Colombia",
+    sectionSubtitle:
+      "Toma mejores decisiones entre renovar arriendo, negociar tu canon o dar el paso hacia vivienda propia.",
+    categoryLinks: [
+      {
+        label: "Comprar vivienda",
+        href: "/finanzas-personales/comprar-vivienda",
+        description: "Arriendo vs. compra, cuota inicial, leasing habitacional y subsidios.",
+      },
+      {
+        label: "Ahorro y presupuesto",
+        href: "/finanzas-personales/ahorro-y-presupuesto",
+        description: "Cómo ajustar tu presupuesto mensual ante subidas del IPC.",
+      },
+    ],
+    keywords: ["arriendo", "vivienda", "ipc", "inflacion", "presupuesto", "ahorro", "casa"],
+  },
+  "leasing-renting-vehicular-colombia": {
+    sectionTitle: "Guías sobre financiación vehicular, impuestos y decisiones patrimoniales en Colombia",
+    sectionSubtitle:
+      "Evalúa si te conviene inmovilizar capital, tomar crédito/leasing o deducir un canon operativo.",
+    categoryLinks: [
+      {
+        label: "Deudas y créditos",
+        href: "/finanzas-personales/deudas-y-creditos",
+        description: "Comparativas de tasas EA, compra de vehículo y manejo de flujo.",
+      },
+      {
+        label: "Impuestos en Colombia",
+        href: "/economia-hoy/impuestos",
+        description: "Deducciones en renta, IVA descontable y planeación para SAS e independientes.",
+      },
+    ],
+    keywords: ["vehiculo", "carro", "credito", "leasing", "impuesto", "tasa", "ahorro"],
+  },
+  "cesantias-intereses-retiro-colombia": {
+    sectionTitle: "Guías sobre cesantías, ahorro laboral, vivienda y metas en Colombia",
+    sectionSubtitle:
+      "Aprovecha tus prestaciones sociales, evita pérdidas en portafolio corto plazo y optimiza tu vivienda.",
+    categoryLinks: [
+      {
+        label: "Ahorro y presupuesto",
+        href: "/finanzas-personales/ahorro-y-presupuesto",
+        description: "Cómo usar primas, cesantías e intereses para construir tu fondo de emergencia.",
+      },
+      {
+        label: "Comprar vivienda",
+        href: "/finanzas-personales/comprar-vivienda",
+        description: "Retiro parcial de cesantías para cuota inicial, mejoras o abono a hipoteca.",
+      },
+    ],
+    keywords: ["cesantias", "prima", "ahorro", "vivienda", "fondo", "emergencia", "hipoteca"],
   },
 };
 

@@ -190,6 +190,22 @@ describe("Correos automáticos de bienvenida y confirmación (Resend)", () => {
     const dividendos = resolveLeadMagnetForSource("calc_impuesto-dividendos_lead_magnet");
     expect(dividendos.isCalculatorLead).toBe(true);
     expect(dividendos.leadMagnet.slug).toBe("guia-impuesto-dividendos-colombia");
+
+    const factoring = resolveLeadMagnetForSource("calc_factoring-vs-rotativo_lead_magnet");
+    expect(factoring.isCalculatorLead).toBe(true);
+    expect(factoring.leadMagnet.slug).toBe("guia-factoring-vs-credito-pyme-colombia");
+
+    const arriendoIpc = resolveLeadMagnetForSource("calc_incremento-arriendo-ipc_lead_magnet");
+    expect(arriendoIpc.isCalculatorLead).toBe(true);
+    expect(arriendoIpc.leadMagnet.slug).toBe("guia-incremento-arriendo-ipc-colombia");
+
+    const leasingVehicular = resolveLeadMagnetForSource("calc_leasing-renting-vehicular_lead_magnet");
+    expect(leasingVehicular.isCalculatorLead).toBe(true);
+    expect(leasingVehicular.leadMagnet.slug).toBe("guia-leasing-renting-vehicular-colombia");
+
+    const cesantiasRetiro = resolveLeadMagnetForSource("calc_cesantias-retiro_lead_magnet");
+    expect(cesantiasRetiro.isCalculatorLead).toBe(true);
+    expect(cesantiasRetiro.leadMagnet.slug).toBe("guia-cesantias-retiro-inteligente-colombia");
   });
 
   it("escapa HTML en las plantillas de confirmación de /recursos y /anunciate", () => {
