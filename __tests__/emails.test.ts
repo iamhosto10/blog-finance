@@ -198,6 +198,14 @@ describe("Correos automáticos de bienvenida y confirmación (Resend)", () => {
     const arriendoIpc = resolveLeadMagnetForSource("calc_incremento-arriendo-ipc_lead_magnet");
     expect(arriendoIpc.isCalculatorLead).toBe(true);
     expect(arriendoIpc.leadMagnet.slug).toBe("guia-incremento-arriendo-ipc-colombia");
+
+    const leasingVehicular = resolveLeadMagnetForSource("calc_leasing-renting-vehicular_lead_magnet");
+    expect(leasingVehicular.isCalculatorLead).toBe(true);
+    expect(leasingVehicular.leadMagnet.slug).toBe("guia-leasing-renting-vehicular-colombia");
+
+    const cesantiasRetiro = resolveLeadMagnetForSource("calc_cesantias-retiro_lead_magnet");
+    expect(cesantiasRetiro.isCalculatorLead).toBe(true);
+    expect(cesantiasRetiro.leadMagnet.slug).toBe("guia-cesantias-retiro-inteligente-colombia");
   });
 
   it("escapa HTML en las plantillas de confirmación de /recursos y /anunciate", () => {

@@ -51,6 +51,26 @@ export function resolveLeadMagnetForSource(source: string): {
   const isCalculatorLead = normalized.startsWith("calc_");
 
   if (
+    normalized.includes("leasing-renting-vehicular") ||
+    normalized.includes("renting-vehicular")
+  ) {
+    return {
+      leadMagnet: LEAD_MAGNETS["guia-leasing-renting-vehicular-colombia"],
+      isCalculatorLead,
+    };
+  }
+
+  if (
+    normalized.includes("cesantias-retiro") ||
+    normalized.includes("retiro-cesantias")
+  ) {
+    return {
+      leadMagnet: LEAD_MAGNETS["guia-cesantias-retiro-inteligente-colombia"],
+      isCalculatorLead,
+    };
+  }
+
+  if (
     normalized.includes("credito-usd") ||
     normalized.includes("dolares-vs-pesos")
   ) {

@@ -133,6 +133,13 @@ export const FINANCIAL_GOALS: FinancialGoalDefinition[] = [
         isFeatured: true,
       },
       {
+        slug: "cesantias-intereses-retiro-colombia",
+        label: "Cesantías, Intereses y Retiro Parcial",
+        href: "/calculadoras/cesantias-intereses-retiro-colombia",
+        summary: "Compara Corto vs. Largo Plazo y evalúa retirar para vivienda o educación.",
+        isFeatured: true,
+      },
+      {
         slug: "liquidacion-laboral-colombia",
         label: "Liquidación Laboral e Indemnización",
         href: "/calculadoras/liquidacion-laboral-colombia",
@@ -264,6 +271,13 @@ export const FINANCIAL_GOALS: FinancialGoalDefinition[] = [
         label: "Compra de Vehículo (Crédito vs. Contado)",
         href: "/calculadoras/compra-vehiculo-colombia",
         summary: "Calcula cuota, SOAT, todo riesgo, impuesto, depreciación y costo de oportunidad.",
+        isFeatured: true,
+      },
+      {
+        slug: "leasing-renting-vehicular-colombia",
+        label: "Leasing y Renting Vehicular vs. Compra",
+        href: "/calculadoras/leasing-renting-vehicular-colombia",
+        summary: "Compara contado, crédito, leasing financiero y renting con escudo fiscal SAS e IVA.",
         isFeatured: true,
       },
       {
@@ -513,7 +527,7 @@ export const GUIAS_FAQS: FaqEntry[] = [
       "Si necesitas disponibilidad inmediata (fondo de emergencia), una cuenta remunerada suele ser mejor; si no tocarás el dinero por 6 a 12 meses, compara ambos netos tras retención en la fuente (7% en cuentas vs. 4% en CDT) en nuestro comparador CDT vs. Cuenta.",
   },
   {
-    title: "¿Las 44 calculadoras y las guías del hub son gratuitas?",
+    title: "¿Las 46 calculadoras y las guías del hub son gratuitas?",
     description:
       "Sí. Todas las calculadoras, comparadores y artículos educativos de Monopolombiano son 100% gratuitos. Adicionalmente, en /recursos ofrecemos plantillas PRO en Excel/Google Sheets y diagnóstico financiero 1-a-1 opcional.",
   },

@@ -36,7 +36,9 @@ export type NonBankCalculatorFaqKey =
   | "credito-dolares-vs-pesos-colombia"
   | "impuesto-dividendos-colombia"
   | "factoring-vs-credito-rotativo-colombia"
-  | "incremento-arriendo-ipc-colombia";
+  | "incremento-arriendo-ipc-colombia"
+  | "leasing-renting-vehicular-colombia"
+  | "cesantias-intereses-retiro-colombia";
 
 export const CALCULATOR_FAQS: Record<NonBankCalculatorFaqKey, FaqEntry[]> = {
   "calculadora-de-rentabilidad": [
@@ -729,6 +731,40 @@ export const CALCULATOR_FAQS: Record<NonBankCalculatorFaqKey, FaqEntry[]> = {
       title: "¿La cuota de administración del conjunto sube el mismo porcentaje del IPC?",
       description:
         "No. El tope del IPC de la Ley 820 regula únicamente el canon de arrendamiento. La administración de propiedad horizontal la define la asamblea de copropietarios cada año según el presupuesto del edificio (usualmente influenciada por salario mínimo e IPC).",
+    },
+  ],
+  "leasing-renting-vehicular-colombia": [
+    {
+      title: "¿Qué es mejor en Colombia para adquirir vehículo: leasing financiero o renting?",
+      description:
+        "El leasing financiero suele convenir cuando deseas quedarte con el carro al final pagando una opción de compra baja (1%–10%) o eres persona natural sin deducción en renta. El renting suele ganar en empresas SAS e independientes que deducen el 100% del canon en renta, descuentan el IVA del 19% (si aplica) y evitan inmovilizar capital ni gestionar mantenimiento o reventa.",
+    },
+    {
+      title: "¿Qué incluye normalmente el canon mensual de renting vehicular?",
+      description:
+        "Por lo general cubre el uso del vehículo, SOAT, póliza todo riesgo, impuesto vehicular anual, revisiones preventivas de mantenimiento y asistencia en ruta; en nuestro simulador puedes activar o desactivar este bloque y el IVA del 19% según la cotización exacta.",
+    },
+    {
+      title: "¿Por qué la compra de contado puede salir más cara económicamente que financiar o usar renting?",
+      description:
+        "Porque al entregar $120M o $160M el día cero pierdes los rendimientos netos que ese capital habría generado durante 3 a 5 años en una cuenta remunerada EA o CDT, mientras el vehículo se deprecia cada año.",
+    },
+  ],
+  "cesantias-intereses-retiro-colombia": [
+    {
+      title: "¿Cuándo deben pagar los intereses a las cesantías y consignar las cesantías en 2026?",
+      description:
+        "El empleador debe pagar directamente al trabajador los intereses del 12% anual proporcional máximo el 31 de enero, y consignar el valor de las cesantías en el fondo elegido (Porvenir, Protección, Colfondos, Skandia o FNA) a más tardar el 14 de febrero.",
+    },
+    {
+      title: "¿Qué diferencia hay entre Portafolio Corto Plazo y Largo Plazo en el fondo de cesantías?",
+      description:
+        "El Portafolio Corto Plazo prioriza liquidez inmediata con rentabilidad conservadora cercana a la inflación, mientras que el Portafolio Largo Plazo busca mayor rendimiento compuesto a mediano y largo plazo. Si no vas a retirar tus cesantías pronto, dejarlas en Corto Plazo suele costar millones en rendimiento perdido.",
+    },
+    {
+      title: "¿Conviene retirar cesantías para abonar a una hipoteca o crédito de estudio?",
+      description:
+        "Sí suele convenir cuando la tasa Efectiva Anual de tu crédito hipotecario (12%–15% EA) o de consumo/educación (18%–22% EA) supera lo que rinde el Portafolio Largo Plazo de tu fondo, siempre que conserves un colchón líquido de al menos 3 meses de gastos esenciales ante eventual desempleo.",
     },
   ],
 };

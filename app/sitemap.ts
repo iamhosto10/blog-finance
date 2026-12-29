@@ -77,6 +77,8 @@ const structure = {
     "impuesto-dividendos-colombia",
     "factoring-vs-credito-rotativo-colombia",
     "incremento-arriendo-ipc-colombia",
+    "leasing-renting-vehicular-colombia",
+    "cesantias-intereses-retiro-colombia",
   ],
 };
 

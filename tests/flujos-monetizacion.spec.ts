@@ -1070,4 +1070,39 @@ test.describe("Flujos críticos de monetización y comparadores", () => {
       /incremento fuera de tope legal/i,
     );
   });
+
+  test("Simulador Leasing y Renting Vehicular vs. Compra y Simulador Cesantías y Retiro Parcial", async ({
+    page,
+  }) => {
+    await page.goto(
+      "http://localhost:3000/calculadoras/leasing-renting-vehicular-colombia",
+    );
+    await expect(page.getByTestId("vehicle-leasing-winner-title")).toBeVisible();
+    await expect(page.getByTestId("vehicle-leasing-best-economic")).toBeVisible();
+    await expect(page.getByTestId("vehicle-renting-monthly")).toBeVisible();
+    await expect(page.getByTestId("vehicle-contado-opportunity")).toBeVisible();
+
+    await page
+      .getByRole("button", { name: /Camioneta SAS \$160M/i })
+      .click();
+    await expect(page.getByTestId("vehicle-leasing-winner-title")).toContainText(
+      /gana en costo económico neto/i,
+    );
+
+    await page.goto(
+      "http://localhost:3000/calculadoras/cesantias-intereses-retiro-colombia",
+    );
+    await expect(page.getByTestId("cesantias-verdict-title")).toBeVisible();
+    await expect(page.getByTestId("cesantias-annual-amount")).toBeVisible();
+    await expect(page.getByTestId("cesantias-intereses-amount")).toBeVisible();
+    await expect(page.getByTestId("cesantias-short-vs-long")).toBeVisible();
+    await expect(page.getByTestId("cesantias-net-benefit")).toBeVisible();
+
+    await page
+      .getByRole("button", { name: /1 SMMLV 2026/i })
+      .click();
+    await expect(page.getByTestId("cesantias-annual-amount")).toContainText(
+      "$ 2.000.000",
+    );
+  });
 });

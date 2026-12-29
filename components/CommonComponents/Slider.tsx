@@ -224,6 +224,18 @@ const items = [
     icon: "/icons/calculadora.svg",
     href: "calculadoras/incremento-arriendo-ipc-colombia",
   },
+  {
+    title: "Leasing y Renting Vehicular",
+    subtitle: "🚗 Escudo fiscal SAS vs. crédito/contado",
+    icon: "/icons/credito.svg",
+    href: "calculadoras/leasing-renting-vehicular-colombia",
+  },
+  {
+    title: "Cesantías y Retiro Parcial",
+    subtitle: "🏦 Corto vs. Largo Plazo e intereses 12%",
+    icon: "/assets/calculadoras/calculadoraDeAhorro.png",
+    href: "calculadoras/cesantias-intereses-retiro-colombia",
+  },
 ];
 
 // Carrusel infinito animado solo con CSS (.animate-marquee): antes se hacía

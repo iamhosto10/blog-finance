@@ -237,7 +237,19 @@ describe("Lead Magnets y /api/files/[slug]", () => {
     expect(csvArriendoIpc.startsWith("\uFEFF")).toBe(true);
     expect(csvArriendoIpc).toContain("LEY 820 DE 2003");
 
-    expect(FREE_LEAD_MAGNET_OPTIONS).toHaveLength(30);
+    const leasingVehicular = getLeadMagnetBySlug("guia-leasing-renting-vehicular-colombia");
+    expect(leasingVehicular).toBeDefined();
+    const csvLeasingVehicular = leasingVehicular!.buildContent();
+    expect(csvLeasingVehicular.startsWith("\uFEFF")).toBe(true);
+    expect(csvLeasingVehicular).toContain("RENTING VEHICULAR");
+
+    const cesantiasRetiro = getLeadMagnetBySlug("guia-cesantias-retiro-inteligente-colombia");
+    expect(cesantiasRetiro).toBeDefined();
+    const csvCesantiasRetiro = cesantiasRetiro!.buildContent();
+    expect(csvCesantiasRetiro.startsWith("\uFEFF")).toBe(true);
+    expect(csvCesantiasRetiro).toContain("CESANTÍAS");
+
+    expect(FREE_LEAD_MAGNET_OPTIONS).toHaveLength(32);
 
     expect(getLeadMagnetBySlug("slug-que-no-existe")).toBeUndefined();
   });
@@ -282,6 +294,8 @@ describe("Lead Magnets y /api/files/[slug]", () => {
       "impuesto-dividendos",
       "factoring-vs-rotativo",
       "incremento-arriendo-ipc",
+      "leasing-renting-vehicular",
+      "cesantias-retiro",
     ]);
 
     for (const id of ids) {
@@ -514,6 +528,8 @@ describe("Copy dinámico de tasas (profitabilityCopy) y validación de URLs de a
       "ganancia-ocasional-e-inmuebles-colombia",
       "libertad-financiera-colombia",
       "inversion-inmueble-arriendo-vs-renta-corta",
+      "leasing-renting-vehicular-colombia",
+      "cesantias-intereses-retiro-colombia",
     ];
 
     for (const key of keys) {
